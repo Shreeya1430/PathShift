@@ -1,0 +1,19 @@
+{
+  "sha256": "a6e3528cf47b59396817749cf40c664730814bbf107fa42ed37951280484ab58",
+  "full": {
+    "train": 302436,
+    "test": 85054,
+    "val": 34904,
+    "id_val": 33560
+  },
+  "matched": 1200,
+  "pilot": {
+    "train": 581,
+    "val": 240,
+    "test": 240,
+    "id_val": 139
+  },
+  "former_train_id_val": 139,
+  "shared_id_slide": 28,
+  "shared_id_patient": 24
+}

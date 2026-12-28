@@ -1,0 +1,9 @@
+:root {
+ --bg-obsidian:#f7f5ef;--bg-deep:#efece3;--bg-graphite:#f7f5ef;--bg-surface:white;--bg-elevated:#efece3;--bg-contrast:#191c19;--bg-oxblood:#401823;--bg-nav:#f7f5ef;--bg-nav-home:#f7f5ef;
+ --ink-primary:#191c19;--ink-bone:#191c19;--ink-muted:#57594f;--ink-dim:#62645f;--ink-on-dark:#f7f5ef;--ink-on-dark-muted:#d8ccb5;--ink-on-accent:#fff;
+ --glass-bg:#efece3;--glass-bg-soft:#fff;
+ --accent-primary:#642538;--accent-primary-hover:#401823;--accent-primary-soft:#eadeda;--accent-burgundy:#642538;--accent-oxblood:#401823;--accent-rose:#8e4457;--accent-coral:#642538;--accent-teal:#42583e;--accent-sage:#496044;--accent-gold:#72592b;--accent-stone:#827e75;--accent-hema:#642538;
+ --line-hairline:#d6d3c9;--line-strong:#b3b0a5;--line-ink:#191c19;--line-accent:#642538;
+ --font-heading:"Times New Roman",Times,serif;--font-serif:var(--font-heading);--font-body:Aptos,Calibri,Arial,sans-serif;--font-sans:var(--font-body);--font-mono:var(--font-body);
+ --nav-height:68px;--max-width:1640px;--gutter:clamp(20px,5vw,100px);--radius-xs:0px;--radius-sm:0px;--ease-editorial:cubic-bezier(.22,1,.36,1);--shadow-subtle:none;--shadow-elevated:none
+}

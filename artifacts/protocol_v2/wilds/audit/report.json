@@ -1,0 +1,44 @@
+{
+  "metadata_sha256": "a6e3528cf47b59396817749cf40c664730814bbf107fa42ed37951280484ab58",
+  "counts": {
+    "train": 302436,
+    "id_val": 33560,
+    "val": 34904,
+    "test": 85054
+  },
+  "slides": 50,
+  "patients": 43,
+  "loco": {
+    "0": {
+      "train": 396518,
+      "held_out": 59436
+    },
+    "1": {
+      "train": 421050,
+      "held_out": 34904
+    },
+    "2": {
+      "train": 370900,
+      "held_out": 85054
+    },
+    "3": {
+      "train": 326116,
+      "held_out": 129838
+    },
+    "4": {
+      "train": 309232,
+      "held_out": 146722
+    }
+  },
+  "id_val_shared_with_train": {
+    "patient": 26,
+    "slide_uid": 30,
+    "image_id": 0
+  },
+  "shared_patients_with_planned_wsi": 34,
+  "nonempty_files": 455954,
+  "sample_modes": {
+    "RGBA": 156
+  },
+  "decoded_sample": 156
+}

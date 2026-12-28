@@ -1,0 +1,2465 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-12-20T13:00:41.708048+00:00",
+    "command": "C:\\Pathology_Foundation_Model\\ml\\experiments\\run_experiments.py --backbones phikon densenet121_imagenet resnet50_imagenet --seeds 42 123 2024",
+    "elapsed_seconds": 632.13,
+    "seeds": [
+      42,
+      123,
+      2024
+    ],
+    "few_shot_k_values": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "available_backbones": [
+      "phikon",
+      "densenet121_imagenet",
+      "resnet50_imagenet"
+    ],
+    "skipped_backbones": [
+      {
+        "backbone": "uni",
+        "status": "gated_requires_token",
+        "reason": "Gated model (MahmoodLab/UNI). Requires institutional-email approval on HuggingFace and HF_TOKEN env var."
+      },
+      {
+        "backbone": "conch",
+        "status": "gated_requires_token",
+        "reason": "Gated model (MahmoodLab/CONCH). Requires institutional-email approval on HuggingFace and HF_TOKEN env var."
+      }
+    ],
+    "saved_live_models": [
+      {
+        "backbone": "phikon",
+        "strategy_id": "raw_linear",
+        "head": "linear_probe",
+        "train_mode": "raw",
+        "eval_mode": "raw",
+        "checkpoint": "checkpoints\\phikon\\raw_linear.pkl"
+      },
+      {
+        "backbone": "phikon",
+        "strategy_id": "macenko_linear",
+        "head": "linear_probe",
+        "train_mode": "macenko_norm",
+        "eval_mode": "macenko_norm",
+        "checkpoint": "checkpoints\\phikon\\macenko_linear.pkl"
+      },
+      {
+        "backbone": "phikon",
+        "strategy_id": "reinhard_linear",
+        "head": "linear_probe",
+        "train_mode": "reinhard_norm",
+        "eval_mode": "reinhard_norm",
+        "checkpoint": "checkpoints\\phikon\\reinhard_linear.pkl"
+      },
+      {
+        "backbone": "phikon",
+        "strategy_id": "stain_aug_linear",
+        "head": "linear_probe",
+        "train_mode": "raw",
+        "eval_mode": "raw",
+        "checkpoint": "checkpoints\\phikon\\stain_aug_linear.pkl"
+      },
+      {
+        "backbone": "phikon",
+        "strategy_id": "raw_adapter",
+        "head": "adapter",
+        "train_mode": "raw",
+        "eval_mode": "raw",
+        "checkpoint": "checkpoints\\phikon\\raw_adapter.pt"
+      },
+      {
+        "backbone": "phikon",
+        "strategy_id": "stain_aug_adapter",
+        "head": "adapter",
+        "train_mode": "raw",
+        "eval_mode": "raw",
+        "checkpoint": "checkpoints\\phikon\\stain_aug_adapter.pt"
+      },
+      {
+        "backbone": "densenet121_imagenet",
+        "strategy_id": "raw_linear",
+        "head": "linear_probe",
+        "train_mode": "raw",
+        "eval_mode": "raw",
+        "checkpoint": "checkpoints\\densenet121_imagenet\\raw_linear.pkl"
+      },
+      {
+        "backbone": "densenet121_imagenet",
+        "strategy_id": "macenko_linear",
+        "head": "linear_probe",
+        "train_mode": "macenko_norm",
+        "eval_mode": "macenko_norm",
+        "checkpoint": "checkpoints\\densenet121_imagenet\\macenko_linear.pkl"
+      },
+      {
+        "backbone": "densenet121_imagenet",
+        "strategy_id": "reinhard_linear",
+        "head": "linear_probe",
+        "train_mode": "reinhard_norm",
+        "eval_mode": "reinhard_norm",
+        "checkpoint": "checkpoints\\densenet121_imagenet\\reinhard_linear.pkl"
+      },
+      {
+        "backbone": "densenet121_imagenet",
+        "strategy_id": "stain_aug_linear",
+        "head": "linear_probe",
+        "train_mode": "raw",
+        "eval_mode": "raw",
+        "checkpoint": "checkpoints\\densenet121_imagenet\\stain_aug_linear.pkl"
+      },
+      {
+        "backbone": "densenet121_imagenet",
+        "strategy_id": "raw_adapter",
+        "head": "adapter",
+        "train_mode": "raw",
+        "eval_mode": "raw",
+        "checkpoint": "checkpoints\\densenet121_imagenet\\raw_adapter.pt"
+      },
+      {
+        "backbone": "densenet121_imagenet",
+        "strategy_id": "stain_aug_adapter",
+        "head": "adapter",
+        "train_mode": "raw",
+        "eval_mode": "raw",
+        "checkpoint": "checkpoints\\densenet121_imagenet\\stain_aug_adapter.pt"
+      },
+      {
+        "backbone": "resnet50_imagenet",
+        "strategy_id": "raw_linear",
+        "head": "linear_probe",
+        "train_mode": "raw",
+        "eval_mode": "raw",
+        "checkpoint": "checkpoints\\resnet50_imagenet\\raw_linear.pkl"
+      },
+      {
+        "backbone": "resnet50_imagenet",
+        "strategy_id": "macenko_linear",
+        "head": "linear_probe",
+        "train_mode": "macenko_norm",
+        "eval_mode": "macenko_norm",
+        "checkpoint": "checkpoints\\resnet50_imagenet\\macenko_linear.pkl"
+      },
+      {
+        "backbone": "resnet50_imagenet",
+        "strategy_id": "reinhard_linear",
+        "head": "linear_probe",
+        "train_mode": "reinhard_norm",
+        "eval_mode": "reinhard_norm",
+        "checkpoint": "checkpoints\\resnet50_imagenet\\reinhard_linear.pkl"
+      },
+      {
+        "backbone": "resnet50_imagenet",
+        "strategy_id": "stain_aug_linear",
+        "head": "linear_probe",
+        "train_mode": "raw",
+        "eval_mode": "raw",
+        "checkpoint": "checkpoints\\resnet50_imagenet\\stain_aug_linear.pkl"
+      },
+      {
+        "backbone": "resnet50_imagenet",
+        "strategy_id": "raw_adapter",
+        "head": "adapter",
+        "train_mode": "raw",
+        "eval_mode": "raw",
+        "checkpoint": "checkpoints\\resnet50_imagenet\\raw_adapter.pt"
+      },
+      {
+        "backbone": "resnet50_imagenet",
+        "strategy_id": "stain_aug_adapter",
+        "head": "adapter",
+        "train_mode": "raw",
+        "eval_mode": "raw",
+        "checkpoint": "checkpoints\\resnet50_imagenet\\stain_aug_adapter.pt"
+      }
+    ],
+    "cohort_patches": 1200,
+    "cohort_slides": 50,
+    "cohort_centres": 5,
+    "leakage_verified": true
+  },
+  "results": [
+    {
+      "backbone": "phikon",
+      "backbone_name": "Phikon",
+      "strategy_id": "raw_linear",
+      "strategy_label": "Raw + Linear Probe",
+      "head": "linear_probe",
+      "train_mode": "raw",
+      "eval_mode": "raw",
+      "use_stain_aug": false,
+      "trainable_params": 769,
+      "val_accuracy": {
+        "mean": 0.9708,
+        "std": 0.0,
+        "values": [
+          0.9708,
+          0.9708,
+          0.9708
+        ]
+      },
+      "val_auroc": {
+        "mean": 0.9965,
+        "std": 0.0,
+        "values": [
+          0.9965,
+          0.9965,
+          0.9965
+        ]
+      },
+      "test_accuracy": {
+        "mean": 0.9458,
+        "std": 0.0,
+        "values": [
+          0.9458,
+          0.9458,
+          0.9458
+        ]
+      },
+      "test_auroc": {
+        "mean": 0.9901,
+        "std": 0.0,
+        "values": [
+          0.9901,
+          0.9901,
+          0.9901
+        ]
+      },
+      "test_f1": {
+        "mean": 0.9432,
+        "std": 0.0,
+        "values": [
+          0.9432,
+          0.9432,
+          0.9432
+        ]
+      },
+      "test_ece": {
+        "mean": 0.5025,
+        "std": 0.0,
+        "values": [
+          0.5025,
+          0.5025,
+          0.5025
+        ]
+      },
+      "seeds": [
+        {
+          "seed": 42,
+          "val": {
+            "accuracy": 0.9708,
+            "auroc": 0.9965,
+            "f1": 0.9714,
+            "ece": 0.4671,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.9458,
+            "auroc": 0.9901,
+            "f1": 0.9432,
+            "ece": 0.5025,
+            "n_samples": 240
+          }
+        },
+        {
+          "seed": 123,
+          "val": {
+            "accuracy": 0.9708,
+            "auroc": 0.9965,
+            "f1": 0.9714,
+            "ece": 0.4671,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.9458,
+            "auroc": 0.9901,
+            "f1": 0.9432,
+            "ece": 0.5025,
+            "n_samples": 240
+          }
+        },
+        {
+          "seed": 2024,
+          "val": {
+            "accuracy": 0.9708,
+            "auroc": 0.9965,
+            "f1": 0.9714,
+            "ece": 0.4671,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.9458,
+            "auroc": 0.9901,
+            "f1": 0.9432,
+            "ece": 0.5025,
+            "n_samples": 240
+          }
+        }
+      ]
+    },
+    {
+      "backbone": "phikon",
+      "backbone_name": "Phikon",
+      "strategy_id": "macenko_linear",
+      "strategy_label": "Macenko Norm + Linear Probe",
+      "head": "linear_probe",
+      "train_mode": "macenko_norm",
+      "eval_mode": "macenko_norm",
+      "use_stain_aug": false,
+      "trainable_params": 769,
+      "val_accuracy": {
+        "mean": 0.95,
+        "std": 0.0,
+        "values": [
+          0.95,
+          0.95,
+          0.95
+        ]
+      },
+      "val_auroc": {
+        "mean": 0.9838,
+        "std": 0.0,
+        "values": [
+          0.9838,
+          0.9838,
+          0.9838
+        ]
+      },
+      "test_accuracy": {
+        "mean": 0.8208,
+        "std": 0.0,
+        "values": [
+          0.8208,
+          0.8208,
+          0.8208
+        ]
+      },
+      "test_auroc": {
+        "mean": 0.9597,
+        "std": 0.0,
+        "values": [
+          0.9597,
+          0.9597,
+          0.9597
+        ]
+      },
+      "test_f1": {
+        "mean": 0.7882,
+        "std": 0.0,
+        "values": [
+          0.7882,
+          0.7882,
+          0.7882
+        ]
+      },
+      "test_ece": {
+        "mean": 0.5013,
+        "std": 0.0,
+        "values": [
+          0.5013,
+          0.5013,
+          0.5013
+        ]
+      },
+      "seeds": [
+        {
+          "seed": 42,
+          "val": {
+            "accuracy": 0.95,
+            "auroc": 0.9838,
+            "f1": 0.9478,
+            "ece": 0.5106,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.8208,
+            "auroc": 0.9597,
+            "f1": 0.7882,
+            "ece": 0.5013,
+            "n_samples": 240
+          }
+        },
+        {
+          "seed": 123,
+          "val": {
+            "accuracy": 0.95,
+            "auroc": 0.9838,
+            "f1": 0.9478,
+            "ece": 0.5106,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.8208,
+            "auroc": 0.9597,
+            "f1": 0.7882,
+            "ece": 0.5013,
+            "n_samples": 240
+          }
+        },
+        {
+          "seed": 2024,
+          "val": {
+            "accuracy": 0.95,
+            "auroc": 0.9838,
+            "f1": 0.9478,
+            "ece": 0.5106,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.8208,
+            "auroc": 0.9597,
+            "f1": 0.7882,
+            "ece": 0.5013,
+            "n_samples": 240
+          }
+        }
+      ]
+    },
+    {
+      "backbone": "phikon",
+      "backbone_name": "Phikon",
+      "strategy_id": "reinhard_linear",
+      "strategy_label": "Reinhard Norm + Linear Probe",
+      "head": "linear_probe",
+      "train_mode": "reinhard_norm",
+      "eval_mode": "reinhard_norm",
+      "use_stain_aug": false,
+      "trainable_params": 769,
+      "val_accuracy": {
+        "mean": 0.9667,
+        "std": 0.0,
+        "values": [
+          0.9667,
+          0.9667,
+          0.9667
+        ]
+      },
+      "val_auroc": {
+        "mean": 0.9855,
+        "std": 0.0,
+        "values": [
+          0.9855,
+          0.9855,
+          0.9855
+        ]
+      },
+      "test_accuracy": {
+        "mean": 0.9333,
+        "std": 0.0,
+        "values": [
+          0.9333,
+          0.9333,
+          0.9333
+        ]
+      },
+      "test_auroc": {
+        "mean": 0.9826,
+        "std": 0.0,
+        "values": [
+          0.9826,
+          0.9826,
+          0.9826
+        ]
+      },
+      "test_f1": {
+        "mean": 0.9292,
+        "std": 0.0,
+        "values": [
+          0.9292,
+          0.9292,
+          0.9292
+        ]
+      },
+      "test_ece": {
+        "mean": 0.4979,
+        "std": 0.0,
+        "values": [
+          0.4979,
+          0.4979,
+          0.4979
+        ]
+      },
+      "seeds": [
+        {
+          "seed": 42,
+          "val": {
+            "accuracy": 0.9667,
+            "auroc": 0.9855,
+            "f1": 0.9664,
+            "ece": 0.4779,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.9333,
+            "auroc": 0.9826,
+            "f1": 0.9292,
+            "ece": 0.4979,
+            "n_samples": 240
+          }
+        },
+        {
+          "seed": 123,
+          "val": {
+            "accuracy": 0.9667,
+            "auroc": 0.9855,
+            "f1": 0.9664,
+            "ece": 0.4779,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.9333,
+            "auroc": 0.9826,
+            "f1": 0.9292,
+            "ece": 0.4979,
+            "n_samples": 240
+          }
+        },
+        {
+          "seed": 2024,
+          "val": {
+            "accuracy": 0.9667,
+            "auroc": 0.9855,
+            "f1": 0.9664,
+            "ece": 0.4779,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.9333,
+            "auroc": 0.9826,
+            "f1": 0.9292,
+            "ece": 0.4979,
+            "n_samples": 240
+          }
+        }
+      ]
+    },
+    {
+      "backbone": "phikon",
+      "backbone_name": "Phikon",
+      "strategy_id": "stain_aug_linear",
+      "strategy_label": "Stain Aug + Linear Probe",
+      "head": "linear_probe",
+      "train_mode": "raw",
+      "eval_mode": "raw",
+      "use_stain_aug": true,
+      "trainable_params": 769,
+      "val_accuracy": {
+        "mean": 0.975,
+        "std": 0.0,
+        "values": [
+          0.975,
+          0.975,
+          0.975
+        ]
+      },
+      "val_auroc": {
+        "mean": 0.9978,
+        "std": 0.0,
+        "values": [
+          0.9978,
+          0.9978,
+          0.9978
+        ]
+      },
+      "test_accuracy": {
+        "mean": 0.85,
+        "std": 0.0,
+        "values": [
+          0.85,
+          0.85,
+          0.85
+        ]
+      },
+      "test_auroc": {
+        "mean": 0.9674,
+        "std": 0.0,
+        "values": [
+          0.9674,
+          0.9674,
+          0.9674
+        ]
+      },
+      "test_f1": {
+        "mean": 0.8286,
+        "std": 0.0,
+        "values": [
+          0.8286,
+          0.8286,
+          0.8286
+        ]
+      },
+      "test_ece": {
+        "mean": 0.516,
+        "std": 0.0,
+        "values": [
+          0.516,
+          0.516,
+          0.516
+        ]
+      },
+      "seeds": [
+        {
+          "seed": 42,
+          "val": {
+            "accuracy": 0.975,
+            "auroc": 0.9978,
+            "f1": 0.9748,
+            "ece": 0.4897,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.85,
+            "auroc": 0.9674,
+            "f1": 0.8286,
+            "ece": 0.516,
+            "n_samples": 240
+          }
+        },
+        {
+          "seed": 123,
+          "val": {
+            "accuracy": 0.975,
+            "auroc": 0.9978,
+            "f1": 0.9748,
+            "ece": 0.4897,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.85,
+            "auroc": 0.9674,
+            "f1": 0.8286,
+            "ece": 0.516,
+            "n_samples": 240
+          }
+        },
+        {
+          "seed": 2024,
+          "val": {
+            "accuracy": 0.975,
+            "auroc": 0.9978,
+            "f1": 0.9748,
+            "ece": 0.4897,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.85,
+            "auroc": 0.9674,
+            "f1": 0.8286,
+            "ece": 0.516,
+            "n_samples": 240
+          }
+        }
+      ]
+    },
+    {
+      "backbone": "phikon",
+      "backbone_name": "Phikon",
+      "strategy_id": "raw_adapter",
+      "strategy_label": "Raw + Residual Adapter",
+      "head": "adapter",
+      "train_mode": "raw",
+      "eval_mode": "raw",
+      "use_stain_aug": false,
+      "trainable_params": 201346,
+      "val_accuracy": {
+        "mean": 0.9778,
+        "std": 0.0039,
+        "values": [
+          0.975,
+          0.975,
+          0.9833
+        ]
+      },
+      "val_auroc": {
+        "mean": 0.9973,
+        "std": 0.001,
+        "values": [
+          0.9982,
+          0.996,
+          0.9978
+        ]
+      },
+      "test_accuracy": {
+        "mean": 0.9361,
+        "std": 0.004,
+        "values": [
+          0.9417,
+          0.9333,
+          0.9333
+        ]
+      },
+      "test_auroc": {
+        "mean": 0.9912,
+        "std": 0.0005,
+        "values": [
+          0.9907,
+          0.9918,
+          0.9911
+        ]
+      },
+      "test_f1": {
+        "mean": 0.9318,
+        "std": 0.0045,
+        "values": [
+          0.9381,
+          0.9286,
+          0.9286
+        ]
+      },
+      "test_ece": {
+        "mean": 0.5189,
+        "std": 0.0061,
+        "values": [
+          0.5142,
+          0.515,
+          0.5275
+        ]
+      },
+      "seeds": [
+        {
+          "seed": 42,
+          "val": {
+            "accuracy": 0.975,
+            "auroc": 0.9982,
+            "f1": 0.9748,
+            "ece": 0.4915,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.9417,
+            "auroc": 0.9907,
+            "f1": 0.9381,
+            "ece": 0.5142,
+            "n_samples": 240
+          }
+        },
+        {
+          "seed": 123,
+          "val": {
+            "accuracy": 0.975,
+            "auroc": 0.996,
+            "f1": 0.9746,
+            "ece": 0.4967,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.9333,
+            "auroc": 0.9918,
+            "f1": 0.9286,
+            "ece": 0.515,
+            "n_samples": 240
+          }
+        },
+        {
+          "seed": 2024,
+          "val": {
+            "accuracy": 0.9833,
+            "auroc": 0.9978,
+            "f1": 0.9832,
+            "ece": 0.4962,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.9333,
+            "auroc": 0.9911,
+            "f1": 0.9286,
+            "ece": 0.5275,
+            "n_samples": 240
+          }
+        }
+      ]
+    },
+    {
+      "backbone": "phikon",
+      "backbone_name": "Phikon",
+      "strategy_id": "stain_aug_adapter",
+      "strategy_label": "Stain Aug + Residual Adapter",
+      "head": "adapter",
+      "train_mode": "raw",
+      "eval_mode": "raw",
+      "use_stain_aug": true,
+      "trainable_params": 201346,
+      "val_accuracy": {
+        "mean": 0.9778,
+        "std": 0.002,
+        "values": [
+          0.975,
+          0.9792,
+          0.9792
+        ]
+      },
+      "val_auroc": {
+        "mean": 0.9978,
+        "std": 0.0004,
+        "values": [
+          0.9984,
+          0.9973,
+          0.9978
+        ]
+      },
+      "test_accuracy": {
+        "mean": 0.9125,
+        "std": 0.0059,
+        "values": [
+          0.9042,
+          0.9167,
+          0.9167
+        ]
+      },
+      "test_auroc": {
+        "mean": 0.9825,
+        "std": 0.0013,
+        "values": [
+          0.9808,
+          0.9826,
+          0.9841
+        ]
+      },
+      "test_f1": {
+        "mean": 0.9041,
+        "std": 0.0071,
+        "values": [
+          0.894,
+          0.9091,
+          0.9091
+        ]
+      },
+      "test_ece": {
+        "mean": 0.515,
+        "std": 0.0002,
+        "values": [
+          0.515,
+          0.5153,
+          0.5148
+        ]
+      },
+      "seeds": [
+        {
+          "seed": 42,
+          "val": {
+            "accuracy": 0.975,
+            "auroc": 0.9984,
+            "f1": 0.9746,
+            "ece": 0.5009,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.9042,
+            "auroc": 0.9808,
+            "f1": 0.894,
+            "ece": 0.515,
+            "n_samples": 240
+          }
+        },
+        {
+          "seed": 123,
+          "val": {
+            "accuracy": 0.9792,
+            "auroc": 0.9973,
+            "f1": 0.9787,
+            "ece": 0.4985,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.9167,
+            "auroc": 0.9826,
+            "f1": 0.9091,
+            "ece": 0.5153,
+            "n_samples": 240
+          }
+        },
+        {
+          "seed": 2024,
+          "val": {
+            "accuracy": 0.9792,
+            "auroc": 0.9978,
+            "f1": 0.9787,
+            "ece": 0.5002,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.9167,
+            "auroc": 0.9841,
+            "f1": 0.9091,
+            "ece": 0.5148,
+            "n_samples": 240
+          }
+        }
+      ]
+    },
+    {
+      "backbone": "densenet121_imagenet",
+      "backbone_name": "DenseNet-121 (ImageNet)",
+      "strategy_id": "raw_linear",
+      "strategy_label": "Raw + Linear Probe",
+      "head": "linear_probe",
+      "train_mode": "raw",
+      "eval_mode": "raw",
+      "use_stain_aug": false,
+      "trainable_params": 1025,
+      "val_accuracy": {
+        "mean": 0.8458,
+        "std": 0.0,
+        "values": [
+          0.8458,
+          0.8458,
+          0.8458
+        ]
+      },
+      "val_auroc": {
+        "mean": 0.9265,
+        "std": 0.0,
+        "values": [
+          0.9265,
+          0.9265,
+          0.9265
+        ]
+      },
+      "test_accuracy": {
+        "mean": 0.8417,
+        "std": 0.0,
+        "values": [
+          0.8417,
+          0.8417,
+          0.8417
+        ]
+      },
+      "test_auroc": {
+        "mean": 0.9232,
+        "std": 0.0,
+        "values": [
+          0.9232,
+          0.9232,
+          0.9232
+        ]
+      },
+      "test_f1": {
+        "mean": 0.8561,
+        "std": 0.0,
+        "values": [
+          0.8561,
+          0.8561,
+          0.8561
+        ]
+      },
+      "test_ece": {
+        "mean": 0.4394,
+        "std": 0.0,
+        "values": [
+          0.4394,
+          0.4394,
+          0.4394
+        ]
+      },
+      "seeds": [
+        {
+          "seed": 42,
+          "val": {
+            "accuracy": 0.8458,
+            "auroc": 0.9265,
+            "f1": 0.856,
+            "ece": 0.4476,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.8417,
+            "auroc": 0.9232,
+            "f1": 0.8561,
+            "ece": 0.4394,
+            "n_samples": 240
+          }
+        },
+        {
+          "seed": 123,
+          "val": {
+            "accuracy": 0.8458,
+            "auroc": 0.9265,
+            "f1": 0.856,
+            "ece": 0.4476,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.8417,
+            "auroc": 0.9232,
+            "f1": 0.8561,
+            "ece": 0.4394,
+            "n_samples": 240
+          }
+        },
+        {
+          "seed": 2024,
+          "val": {
+            "accuracy": 0.8458,
+            "auroc": 0.9265,
+            "f1": 0.856,
+            "ece": 0.4476,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.8417,
+            "auroc": 0.9232,
+            "f1": 0.8561,
+            "ece": 0.4394,
+            "n_samples": 240
+          }
+        }
+      ]
+    },
+    {
+      "backbone": "densenet121_imagenet",
+      "backbone_name": "DenseNet-121 (ImageNet)",
+      "strategy_id": "macenko_linear",
+      "strategy_label": "Macenko Norm + Linear Probe",
+      "head": "linear_probe",
+      "train_mode": "macenko_norm",
+      "eval_mode": "macenko_norm",
+      "use_stain_aug": false,
+      "trainable_params": 1025,
+      "val_accuracy": {
+        "mean": 0.8333,
+        "std": 0.0,
+        "values": [
+          0.8333,
+          0.8333,
+          0.8333
+        ]
+      },
+      "val_auroc": {
+        "mean": 0.9025,
+        "std": 0.0,
+        "values": [
+          0.9025,
+          0.9025,
+          0.9025
+        ]
+      },
+      "test_accuracy": {
+        "mean": 0.8375,
+        "std": 0.0,
+        "values": [
+          0.8375,
+          0.8375,
+          0.8375
+        ]
+      },
+      "test_auroc": {
+        "mean": 0.9247,
+        "std": 0.0,
+        "values": [
+          0.9247,
+          0.9247,
+          0.9247
+        ]
+      },
+      "test_f1": {
+        "mean": 0.8382,
+        "std": 0.0,
+        "values": [
+          0.8382,
+          0.8382,
+          0.8382
+        ]
+      },
+      "test_ece": {
+        "mean": 0.471,
+        "std": 0.0,
+        "values": [
+          0.471,
+          0.471,
+          0.471
+        ]
+      },
+      "seeds": [
+        {
+          "seed": 42,
+          "val": {
+            "accuracy": 0.8333,
+            "auroc": 0.9025,
+            "f1": 0.8148,
+            "ece": 0.4721,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.8375,
+            "auroc": 0.9247,
+            "f1": 0.8382,
+            "ece": 0.471,
+            "n_samples": 240
+          }
+        },
+        {
+          "seed": 123,
+          "val": {
+            "accuracy": 0.8333,
+            "auroc": 0.9025,
+            "f1": 0.8148,
+            "ece": 0.4721,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.8375,
+            "auroc": 0.9247,
+            "f1": 0.8382,
+            "ece": 0.471,
+            "n_samples": 240
+          }
+        },
+        {
+          "seed": 2024,
+          "val": {
+            "accuracy": 0.8333,
+            "auroc": 0.9025,
+            "f1": 0.8148,
+            "ece": 0.4721,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.8375,
+            "auroc": 0.9247,
+            "f1": 0.8382,
+            "ece": 0.471,
+            "n_samples": 240
+          }
+        }
+      ]
+    },
+    {
+      "backbone": "densenet121_imagenet",
+      "backbone_name": "DenseNet-121 (ImageNet)",
+      "strategy_id": "reinhard_linear",
+      "strategy_label": "Reinhard Norm + Linear Probe",
+      "head": "linear_probe",
+      "train_mode": "reinhard_norm",
+      "eval_mode": "reinhard_norm",
+      "use_stain_aug": false,
+      "trainable_params": 1025,
+      "val_accuracy": {
+        "mean": 0.7958,
+        "std": 0.0,
+        "values": [
+          0.7958,
+          0.7958,
+          0.7958
+        ]
+      },
+      "val_auroc": {
+        "mean": 0.8881,
+        "std": 0.0,
+        "values": [
+          0.8881,
+          0.8881,
+          0.8881
+        ]
+      },
+      "test_accuracy": {
+        "mean": 0.8542,
+        "std": 0.0,
+        "values": [
+          0.8542,
+          0.8542,
+          0.8542
+        ]
+      },
+      "test_auroc": {
+        "mean": 0.932,
+        "std": 0.0,
+        "values": [
+          0.932,
+          0.932,
+          0.932
+        ]
+      },
+      "test_f1": {
+        "mean": 0.8548,
+        "std": 0.0,
+        "values": [
+          0.8548,
+          0.8548,
+          0.8548
+        ]
+      },
+      "test_ece": {
+        "mean": 0.456,
+        "std": 0.0,
+        "values": [
+          0.456,
+          0.456,
+          0.456
+        ]
+      },
+      "seeds": [
+        {
+          "seed": 42,
+          "val": {
+            "accuracy": 0.7958,
+            "auroc": 0.8881,
+            "f1": 0.7783,
+            "ece": 0.4706,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.8542,
+            "auroc": 0.932,
+            "f1": 0.8548,
+            "ece": 0.456,
+            "n_samples": 240
+          }
+        },
+        {
+          "seed": 123,
+          "val": {
+            "accuracy": 0.7958,
+            "auroc": 0.8881,
+            "f1": 0.7783,
+            "ece": 0.4706,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.8542,
+            "auroc": 0.932,
+            "f1": 0.8548,
+            "ece": 0.456,
+            "n_samples": 240
+          }
+        },
+        {
+          "seed": 2024,
+          "val": {
+            "accuracy": 0.7958,
+            "auroc": 0.8881,
+            "f1": 0.7783,
+            "ece": 0.4706,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.8542,
+            "auroc": 0.932,
+            "f1": 0.8548,
+            "ece": 0.456,
+            "n_samples": 240
+          }
+        }
+      ]
+    },
+    {
+      "backbone": "densenet121_imagenet",
+      "backbone_name": "DenseNet-121 (ImageNet)",
+      "strategy_id": "stain_aug_linear",
+      "strategy_label": "Stain Aug + Linear Probe",
+      "head": "linear_probe",
+      "train_mode": "raw",
+      "eval_mode": "raw",
+      "use_stain_aug": true,
+      "trainable_params": 1025,
+      "val_accuracy": {
+        "mean": 0.8167,
+        "std": 0.0,
+        "values": [
+          0.8167,
+          0.8167,
+          0.8167
+        ]
+      },
+      "val_auroc": {
+        "mean": 0.9083,
+        "std": 0.0,
+        "values": [
+          0.9083,
+          0.9083,
+          0.9083
+        ]
+      },
+      "test_accuracy": {
+        "mean": 0.8375,
+        "std": 0.0,
+        "values": [
+          0.8375,
+          0.8375,
+          0.8375
+        ]
+      },
+      "test_auroc": {
+        "mean": 0.9193,
+        "std": 0.0,
+        "values": [
+          0.9193,
+          0.9193,
+          0.9193
+        ]
+      },
+      "test_f1": {
+        "mean": 0.8282,
+        "std": 0.0,
+        "values": [
+          0.8282,
+          0.8282,
+          0.8282
+        ]
+      },
+      "test_ece": {
+        "mean": 0.4682,
+        "std": 0.0,
+        "values": [
+          0.4682,
+          0.4682,
+          0.4682
+        ]
+      },
+      "seeds": [
+        {
+          "seed": 42,
+          "val": {
+            "accuracy": 0.8167,
+            "auroc": 0.9083,
+            "f1": 0.7944,
+            "ece": 0.4729,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.8375,
+            "auroc": 0.9193,
+            "f1": 0.8282,
+            "ece": 0.4682,
+            "n_samples": 240
+          }
+        },
+        {
+          "seed": 123,
+          "val": {
+            "accuracy": 0.8167,
+            "auroc": 0.9083,
+            "f1": 0.7944,
+            "ece": 0.4729,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.8375,
+            "auroc": 0.9193,
+            "f1": 0.8282,
+            "ece": 0.4682,
+            "n_samples": 240
+          }
+        },
+        {
+          "seed": 2024,
+          "val": {
+            "accuracy": 0.8167,
+            "auroc": 0.9083,
+            "f1": 0.7944,
+            "ece": 0.4729,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.8375,
+            "auroc": 0.9193,
+            "f1": 0.8282,
+            "ece": 0.4682,
+            "n_samples": 240
+          }
+        }
+      ]
+    },
+    {
+      "backbone": "densenet121_imagenet",
+      "backbone_name": "DenseNet-121 (ImageNet)",
+      "strategy_id": "raw_adapter",
+      "strategy_label": "Raw + Residual Adapter",
+      "head": "adapter",
+      "train_mode": "raw",
+      "eval_mode": "raw",
+      "use_stain_aug": false,
+      "trainable_params": 268418,
+      "val_accuracy": {
+        "mean": 0.8597,
+        "std": 0.0109,
+        "values": [
+          0.875,
+          0.85,
+          0.8542
+        ]
+      },
+      "val_auroc": {
+        "mean": 0.9303,
+        "std": 0.002,
+        "values": [
+          0.9316,
+          0.9275,
+          0.9318
+        ]
+      },
+      "test_accuracy": {
+        "mean": 0.8805,
+        "std": 0.0109,
+        "values": [
+          0.8708,
+          0.8958,
+          0.875
+        ]
+      },
+      "test_auroc": {
+        "mean": 0.9366,
+        "std": 0.0034,
+        "values": [
+          0.9326,
+          0.9409,
+          0.9363
+        ]
+      },
+      "test_f1": {
+        "mean": 0.8834,
+        "std": 0.0109,
+        "values": [
+          0.8745,
+          0.8988,
+          0.877
+        ]
+      },
+      "test_ece": {
+        "mean": 0.4594,
+        "std": 0.0019,
+        "values": [
+          0.4578,
+          0.4583,
+          0.462
+        ]
+      },
+      "seeds": [
+        {
+          "seed": 42,
+          "val": {
+            "accuracy": 0.875,
+            "auroc": 0.9316,
+            "f1": 0.877,
+            "ece": 0.4773,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.8708,
+            "auroc": 0.9326,
+            "f1": 0.8745,
+            "ece": 0.4578,
+            "n_samples": 240
+          }
+        },
+        {
+          "seed": 123,
+          "val": {
+            "accuracy": 0.85,
+            "auroc": 0.9275,
+            "f1": 0.85,
+            "ece": 0.474,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.8958,
+            "auroc": 0.9409,
+            "f1": 0.8988,
+            "ece": 0.4583,
+            "n_samples": 240
+          }
+        },
+        {
+          "seed": 2024,
+          "val": {
+            "accuracy": 0.8542,
+            "auroc": 0.9318,
+            "f1": 0.856,
+            "ece": 0.4546,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.875,
+            "auroc": 0.9363,
+            "f1": 0.877,
+            "ece": 0.462,
+            "n_samples": 240
+          }
+        }
+      ]
+    },
+    {
+      "backbone": "densenet121_imagenet",
+      "backbone_name": "DenseNet-121 (ImageNet)",
+      "strategy_id": "stain_aug_adapter",
+      "strategy_label": "Stain Aug + Residual Adapter",
+      "head": "adapter",
+      "train_mode": "raw",
+      "eval_mode": "raw",
+      "use_stain_aug": true,
+      "trainable_params": 268418,
+      "val_accuracy": {
+        "mean": 0.8236,
+        "std": 0.002,
+        "values": [
+          0.8208,
+          0.825,
+          0.825
+        ]
+      },
+      "val_auroc": {
+        "mean": 0.933,
+        "std": 0.0054,
+        "values": [
+          0.9402,
+          0.9271,
+          0.9316
+        ]
+      },
+      "test_accuracy": {
+        "mean": 0.8528,
+        "std": 0.0052,
+        "values": [
+          0.8458,
+          0.8583,
+          0.8542
+        ]
+      },
+      "test_auroc": {
+        "mean": 0.9254,
+        "std": 0.0029,
+        "values": [
+          0.9215,
+          0.9285,
+          0.9263
+        ]
+      },
+      "test_f1": {
+        "mean": 0.8432,
+        "std": 0.0066,
+        "values": [
+          0.8341,
+          0.8496,
+          0.8458
+        ]
+      },
+      "test_ece": {
+        "mean": 0.4803,
+        "std": 0.0032,
+        "values": [
+          0.4845,
+          0.4768,
+          0.4796
+        ]
+      },
+      "seeds": [
+        {
+          "seed": 42,
+          "val": {
+            "accuracy": 0.8208,
+            "auroc": 0.9402,
+            "f1": 0.7943,
+            "ece": 0.4849,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.8458,
+            "auroc": 0.9215,
+            "f1": 0.8341,
+            "ece": 0.4845,
+            "n_samples": 240
+          }
+        },
+        {
+          "seed": 123,
+          "val": {
+            "accuracy": 0.825,
+            "auroc": 0.9271,
+            "f1": 0.8019,
+            "ece": 0.4667,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.8583,
+            "auroc": 0.9285,
+            "f1": 0.8496,
+            "ece": 0.4768,
+            "n_samples": 240
+          }
+        },
+        {
+          "seed": 2024,
+          "val": {
+            "accuracy": 0.825,
+            "auroc": 0.9316,
+            "f1": 0.8,
+            "ece": 0.4826,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.8542,
+            "auroc": 0.9263,
+            "f1": 0.8458,
+            "ece": 0.4796,
+            "n_samples": 240
+          }
+        }
+      ]
+    },
+    {
+      "backbone": "resnet50_imagenet",
+      "backbone_name": "ResNet-50 (ImageNet)",
+      "strategy_id": "raw_linear",
+      "strategy_label": "Raw + Linear Probe",
+      "head": "linear_probe",
+      "train_mode": "raw",
+      "eval_mode": "raw",
+      "use_stain_aug": false,
+      "trainable_params": 2049,
+      "val_accuracy": {
+        "mean": 0.8583,
+        "std": 0.0,
+        "values": [
+          0.8583,
+          0.8583,
+          0.8583
+        ]
+      },
+      "val_auroc": {
+        "mean": 0.908,
+        "std": 0.0,
+        "values": [
+          0.908,
+          0.908,
+          0.908
+        ]
+      },
+      "test_accuracy": {
+        "mean": 0.8542,
+        "std": 0.0,
+        "values": [
+          0.8542,
+          0.8542,
+          0.8542
+        ]
+      },
+      "test_auroc": {
+        "mean": 0.9213,
+        "std": 0.0,
+        "values": [
+          0.9213,
+          0.9213,
+          0.9213
+        ]
+      },
+      "test_f1": {
+        "mean": 0.856,
+        "std": 0.0,
+        "values": [
+          0.856,
+          0.856,
+          0.856
+        ]
+      },
+      "test_ece": {
+        "mean": 0.4375,
+        "std": 0.0,
+        "values": [
+          0.4375,
+          0.4375,
+          0.4375
+        ]
+      },
+      "seeds": [
+        {
+          "seed": 42,
+          "val": {
+            "accuracy": 0.8583,
+            "auroc": 0.908,
+            "f1": 0.8547,
+            "ece": 0.444,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.8542,
+            "auroc": 0.9213,
+            "f1": 0.856,
+            "ece": 0.4375,
+            "n_samples": 240
+          }
+        },
+        {
+          "seed": 123,
+          "val": {
+            "accuracy": 0.8583,
+            "auroc": 0.908,
+            "f1": 0.8547,
+            "ece": 0.444,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.8542,
+            "auroc": 0.9213,
+            "f1": 0.856,
+            "ece": 0.4375,
+            "n_samples": 240
+          }
+        },
+        {
+          "seed": 2024,
+          "val": {
+            "accuracy": 0.8583,
+            "auroc": 0.908,
+            "f1": 0.8547,
+            "ece": 0.444,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.8542,
+            "auroc": 0.9213,
+            "f1": 0.856,
+            "ece": 0.4375,
+            "n_samples": 240
+          }
+        }
+      ]
+    },
+    {
+      "backbone": "resnet50_imagenet",
+      "backbone_name": "ResNet-50 (ImageNet)",
+      "strategy_id": "macenko_linear",
+      "strategy_label": "Macenko Norm + Linear Probe",
+      "head": "linear_probe",
+      "train_mode": "macenko_norm",
+      "eval_mode": "macenko_norm",
+      "use_stain_aug": false,
+      "trainable_params": 2049,
+      "val_accuracy": {
+        "mean": 0.7417,
+        "std": 0.0,
+        "values": [
+          0.7417,
+          0.7417,
+          0.7417
+        ]
+      },
+      "val_auroc": {
+        "mean": 0.8395,
+        "std": 0.0,
+        "values": [
+          0.8395,
+          0.8395,
+          0.8395
+        ]
+      },
+      "test_accuracy": {
+        "mean": 0.8292,
+        "std": 0.0,
+        "values": [
+          0.8292,
+          0.8292,
+          0.8292
+        ]
+      },
+      "test_auroc": {
+        "mean": 0.9188,
+        "std": 0.0,
+        "values": [
+          0.9188,
+          0.9188,
+          0.9188
+        ]
+      },
+      "test_f1": {
+        "mean": 0.8111,
+        "std": 0.0,
+        "values": [
+          0.8111,
+          0.8111,
+          0.8111
+        ]
+      },
+      "test_ece": {
+        "mean": 0.4772,
+        "std": 0.0,
+        "values": [
+          0.4772,
+          0.4772,
+          0.4772
+        ]
+      },
+      "seeds": [
+        {
+          "seed": 42,
+          "val": {
+            "accuracy": 0.7417,
+            "auroc": 0.8395,
+            "f1": 0.699,
+            "ece": 0.4484,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.8292,
+            "auroc": 0.9188,
+            "f1": 0.8111,
+            "ece": 0.4772,
+            "n_samples": 240
+          }
+        },
+        {
+          "seed": 123,
+          "val": {
+            "accuracy": 0.7417,
+            "auroc": 0.8395,
+            "f1": 0.699,
+            "ece": 0.4484,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.8292,
+            "auroc": 0.9188,
+            "f1": 0.8111,
+            "ece": 0.4772,
+            "n_samples": 240
+          }
+        },
+        {
+          "seed": 2024,
+          "val": {
+            "accuracy": 0.7417,
+            "auroc": 0.8395,
+            "f1": 0.699,
+            "ece": 0.4484,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.8292,
+            "auroc": 0.9188,
+            "f1": 0.8111,
+            "ece": 0.4772,
+            "n_samples": 240
+          }
+        }
+      ]
+    },
+    {
+      "backbone": "resnet50_imagenet",
+      "backbone_name": "ResNet-50 (ImageNet)",
+      "strategy_id": "reinhard_linear",
+      "strategy_label": "Reinhard Norm + Linear Probe",
+      "head": "linear_probe",
+      "train_mode": "reinhard_norm",
+      "eval_mode": "reinhard_norm",
+      "use_stain_aug": false,
+      "trainable_params": 2049,
+      "val_accuracy": {
+        "mean": 0.7792,
+        "std": 0.0,
+        "values": [
+          0.7792,
+          0.7792,
+          0.7792
+        ]
+      },
+      "val_auroc": {
+        "mean": 0.8433,
+        "std": 0.0,
+        "values": [
+          0.8433,
+          0.8433,
+          0.8433
+        ]
+      },
+      "test_accuracy": {
+        "mean": 0.8833,
+        "std": 0.0,
+        "values": [
+          0.8833,
+          0.8833,
+          0.8833
+        ]
+      },
+      "test_auroc": {
+        "mean": 0.9393,
+        "std": 0.0,
+        "values": [
+          0.9393,
+          0.9393,
+          0.9393
+        ]
+      },
+      "test_f1": {
+        "mean": 0.8803,
+        "std": 0.0,
+        "values": [
+          0.8803,
+          0.8803,
+          0.8803
+        ]
+      },
+      "test_ece": {
+        "mean": 0.4644,
+        "std": 0.0,
+        "values": [
+          0.4644,
+          0.4644,
+          0.4644
+        ]
+      },
+      "seeds": [
+        {
+          "seed": 42,
+          "val": {
+            "accuracy": 0.7792,
+            "auroc": 0.8433,
+            "f1": 0.7665,
+            "ece": 0.4529,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.8833,
+            "auroc": 0.9393,
+            "f1": 0.8803,
+            "ece": 0.4644,
+            "n_samples": 240
+          }
+        },
+        {
+          "seed": 123,
+          "val": {
+            "accuracy": 0.7792,
+            "auroc": 0.8433,
+            "f1": 0.7665,
+            "ece": 0.4529,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.8833,
+            "auroc": 0.9393,
+            "f1": 0.8803,
+            "ece": 0.4644,
+            "n_samples": 240
+          }
+        },
+        {
+          "seed": 2024,
+          "val": {
+            "accuracy": 0.7792,
+            "auroc": 0.8433,
+            "f1": 0.7665,
+            "ece": 0.4529,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.8833,
+            "auroc": 0.9393,
+            "f1": 0.8803,
+            "ece": 0.4644,
+            "n_samples": 240
+          }
+        }
+      ]
+    },
+    {
+      "backbone": "resnet50_imagenet",
+      "backbone_name": "ResNet-50 (ImageNet)",
+      "strategy_id": "stain_aug_linear",
+      "strategy_label": "Stain Aug + Linear Probe",
+      "head": "linear_probe",
+      "train_mode": "raw",
+      "eval_mode": "raw",
+      "use_stain_aug": true,
+      "trainable_params": 2049,
+      "val_accuracy": {
+        "mean": 0.8208,
+        "std": 0.0,
+        "values": [
+          0.8208,
+          0.8208,
+          0.8208
+        ]
+      },
+      "val_auroc": {
+        "mean": 0.9152,
+        "std": 0.0,
+        "values": [
+          0.9152,
+          0.9152,
+          0.9152
+        ]
+      },
+      "test_accuracy": {
+        "mean": 0.8708,
+        "std": 0.0,
+        "values": [
+          0.8708,
+          0.8708,
+          0.8708
+        ]
+      },
+      "test_auroc": {
+        "mean": 0.9386,
+        "std": 0.0,
+        "values": [
+          0.9386,
+          0.9386,
+          0.9386
+        ]
+      },
+      "test_f1": {
+        "mean": 0.8692,
+        "std": 0.0,
+        "values": [
+          0.8692,
+          0.8692,
+          0.8692
+        ]
+      },
+      "test_ece": {
+        "mean": 0.4594,
+        "std": 0.0,
+        "values": [
+          0.4594,
+          0.4594,
+          0.4594
+        ]
+      },
+      "seeds": [
+        {
+          "seed": 42,
+          "val": {
+            "accuracy": 0.8208,
+            "auroc": 0.9152,
+            "f1": 0.8,
+            "ece": 0.4892,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.8708,
+            "auroc": 0.9386,
+            "f1": 0.8692,
+            "ece": 0.4594,
+            "n_samples": 240
+          }
+        },
+        {
+          "seed": 123,
+          "val": {
+            "accuracy": 0.8208,
+            "auroc": 0.9152,
+            "f1": 0.8,
+            "ece": 0.4892,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.8708,
+            "auroc": 0.9386,
+            "f1": 0.8692,
+            "ece": 0.4594,
+            "n_samples": 240
+          }
+        },
+        {
+          "seed": 2024,
+          "val": {
+            "accuracy": 0.8208,
+            "auroc": 0.9152,
+            "f1": 0.8,
+            "ece": 0.4892,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.8708,
+            "auroc": 0.9386,
+            "f1": 0.8692,
+            "ece": 0.4594,
+            "n_samples": 240
+          }
+        }
+      ]
+    },
+    {
+      "backbone": "resnet50_imagenet",
+      "backbone_name": "ResNet-50 (ImageNet)",
+      "strategy_id": "raw_adapter",
+      "strategy_label": "Raw + Residual Adapter",
+      "head": "adapter",
+      "train_mode": "raw",
+      "eval_mode": "raw",
+      "use_stain_aug": false,
+      "trainable_params": 536706,
+      "val_accuracy": {
+        "mean": 0.8236,
+        "std": 0.0104,
+        "values": [
+          0.8375,
+          0.8208,
+          0.8125
+        ]
+      },
+      "val_auroc": {
+        "mean": 0.9118,
+        "std": 0.0056,
+        "values": [
+          0.9135,
+          0.9043,
+          0.9177
+        ]
+      },
+      "test_accuracy": {
+        "mean": 0.8625,
+        "std": 0.0136,
+        "values": [
+          0.8792,
+          0.8625,
+          0.8458
+        ]
+      },
+      "test_auroc": {
+        "mean": 0.956,
+        "std": 0.0011,
+        "values": [
+          0.9567,
+          0.9568,
+          0.9544
+        ]
+      },
+      "test_f1": {
+        "mean": 0.8632,
+        "std": 0.0122,
+        "values": [
+          0.8776,
+          0.8642,
+          0.8477
+        ]
+      },
+      "test_ece": {
+        "mean": 0.4588,
+        "std": 0.0043,
+        "values": [
+          0.4643,
+          0.4584,
+          0.4537
+        ]
+      },
+      "seeds": [
+        {
+          "seed": 42,
+          "val": {
+            "accuracy": 0.8375,
+            "auroc": 0.9135,
+            "f1": 0.8282,
+            "ece": 0.4626,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.8792,
+            "auroc": 0.9567,
+            "f1": 0.8776,
+            "ece": 0.4643,
+            "n_samples": 240
+          }
+        },
+        {
+          "seed": 123,
+          "val": {
+            "accuracy": 0.8208,
+            "auroc": 0.9043,
+            "f1": 0.8072,
+            "ece": 0.4634,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.8625,
+            "auroc": 0.9568,
+            "f1": 0.8642,
+            "ece": 0.4584,
+            "n_samples": 240
+          }
+        },
+        {
+          "seed": 2024,
+          "val": {
+            "accuracy": 0.8125,
+            "auroc": 0.9177,
+            "f1": 0.8018,
+            "ece": 0.4551,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.8458,
+            "auroc": 0.9544,
+            "f1": 0.8477,
+            "ece": 0.4537,
+            "n_samples": 240
+          }
+        }
+      ]
+    },
+    {
+      "backbone": "resnet50_imagenet",
+      "backbone_name": "ResNet-50 (ImageNet)",
+      "strategy_id": "stain_aug_adapter",
+      "strategy_label": "Stain Aug + Residual Adapter",
+      "head": "adapter",
+      "train_mode": "raw",
+      "eval_mode": "raw",
+      "use_stain_aug": true,
+      "trainable_params": 536706,
+      "val_accuracy": {
+        "mean": 0.8083,
+        "std": 0.0059,
+        "values": [
+          0.8125,
+          0.8125,
+          0.8
+        ]
+      },
+      "val_auroc": {
+        "mean": 0.9047,
+        "std": 0.0044,
+        "values": [
+          0.9098,
+          0.899,
+          0.9054
+        ]
+      },
+      "test_accuracy": {
+        "mean": 0.8903,
+        "std": 0.002,
+        "values": [
+          0.8917,
+          0.8875,
+          0.8917
+        ]
+      },
+      "test_auroc": {
+        "mean": 0.9635,
+        "std": 0.0019,
+        "values": [
+          0.966,
+          0.9614,
+          0.9632
+        ]
+      },
+      "test_f1": {
+        "mean": 0.8876,
+        "std": 0.0025,
+        "values": [
+          0.8889,
+          0.8841,
+          0.8898
+        ]
+      },
+      "test_ece": {
+        "mean": 0.4814,
+        "std": 0.0009,
+        "values": [
+          0.4802,
+          0.4825,
+          0.4814
+        ]
+      },
+      "seeds": [
+        {
+          "seed": 42,
+          "val": {
+            "accuracy": 0.8125,
+            "auroc": 0.9098,
+            "f1": 0.7867,
+            "ece": 0.4986,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.8917,
+            "auroc": 0.966,
+            "f1": 0.8889,
+            "ece": 0.4802,
+            "n_samples": 240
+          }
+        },
+        {
+          "seed": 123,
+          "val": {
+            "accuracy": 0.8125,
+            "auroc": 0.899,
+            "f1": 0.7847,
+            "ece": 0.4895,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.8875,
+            "auroc": 0.9614,
+            "f1": 0.8841,
+            "ece": 0.4825,
+            "n_samples": 240
+          }
+        },
+        {
+          "seed": 2024,
+          "val": {
+            "accuracy": 0.8,
+            "auroc": 0.9054,
+            "f1": 0.7692,
+            "ece": 0.4762,
+            "n_samples": 240
+          },
+          "test": {
+            "accuracy": 0.8917,
+            "auroc": 0.9632,
+            "f1": 0.8898,
+            "ece": 0.4814,
+            "n_samples": 240
+          }
+        }
+      ]
+    }
+  ],
+  "significance": [
+    {
+      "backbone": "phikon",
+      "baseline": "raw_linear",
+      "comparison": "macenko_linear",
+      "mean_delta_acc": -0.0433,
+      "t_statistic": -4.7122,
+      "p_value": 0.0092,
+      "significant_005": true,
+      "n_centres": 5
+    },
+    {
+      "backbone": "phikon",
+      "baseline": "raw_linear",
+      "comparison": "reinhard_linear",
+      "mean_delta_acc": 0.0083,
+      "t_statistic": 0.2625,
+      "p_value": 0.8059,
+      "significant_005": false,
+      "n_centres": 5
+    },
+    {
+      "backbone": "phikon",
+      "baseline": "raw_linear",
+      "comparison": "stain_aug_linear",
+      "mean_delta_acc": -0.0034,
+      "t_statistic": -0.2494,
+      "p_value": 0.8153,
+      "significant_005": false,
+      "n_centres": 5
+    },
+    {
+      "backbone": "phikon",
+      "baseline": "raw_linear",
+      "comparison": "raw_adapter",
+      "mean_delta_acc": 0.0133,
+      "t_statistic": 0.7227,
+      "p_value": 0.5099,
+      "significant_005": false,
+      "n_centres": 5
+    },
+    {
+      "backbone": "phikon",
+      "baseline": "raw_linear",
+      "comparison": "stain_aug_adapter",
+      "mean_delta_acc": 0.0105,
+      "t_statistic": 0.6725,
+      "p_value": 0.5381,
+      "significant_005": false,
+      "n_centres": 5
+    },
+    {
+      "backbone": "densenet121_imagenet",
+      "baseline": "raw_linear",
+      "comparison": "macenko_linear",
+      "mean_delta_acc": -0.0592,
+      "t_statistic": -1.2076,
+      "p_value": 0.2937,
+      "significant_005": false,
+      "n_centres": 5
+    },
+    {
+      "backbone": "densenet121_imagenet",
+      "baseline": "raw_linear",
+      "comparison": "reinhard_linear",
+      "mean_delta_acc": 0.0,
+      "t_statistic": 0.0,
+      "p_value": 1.0,
+      "significant_005": false,
+      "n_centres": 5
+    },
+    {
+      "backbone": "densenet121_imagenet",
+      "baseline": "raw_linear",
+      "comparison": "stain_aug_linear",
+      "mean_delta_acc": 0.0158,
+      "t_statistic": 1.5092,
+      "p_value": 0.2057,
+      "significant_005": false,
+      "n_centres": 5
+    },
+    {
+      "backbone": "densenet121_imagenet",
+      "baseline": "raw_linear",
+      "comparison": "raw_adapter",
+      "mean_delta_acc": 0.0186,
+      "t_statistic": 1.5572,
+      "p_value": 0.1944,
+      "significant_005": false,
+      "n_centres": 5
+    },
+    {
+      "backbone": "densenet121_imagenet",
+      "baseline": "raw_linear",
+      "comparison": "stain_aug_adapter",
+      "mean_delta_acc": 0.0239,
+      "t_statistic": 1.4605,
+      "p_value": 0.2179,
+      "significant_005": false,
+      "n_centres": 5
+    },
+    {
+      "backbone": "resnet50_imagenet",
+      "baseline": "raw_linear",
+      "comparison": "macenko_linear",
+      "mean_delta_acc": -0.0567,
+      "t_statistic": -2.8958,
+      "p_value": 0.0443,
+      "significant_005": true,
+      "n_centres": 5
+    },
+    {
+      "backbone": "resnet50_imagenet",
+      "baseline": "raw_linear",
+      "comparison": "reinhard_linear",
+      "mean_delta_acc": -0.0183,
+      "t_statistic": -1.4956,
+      "p_value": 0.2091,
+      "significant_005": false,
+      "n_centres": 5
+    },
+    {
+      "backbone": "resnet50_imagenet",
+      "baseline": "raw_linear",
+      "comparison": "stain_aug_linear",
+      "mean_delta_acc": 0.01,
+      "t_statistic": 2.0568,
+      "p_value": 0.1089,
+      "significant_005": false,
+      "n_centres": 5
+    },
+    {
+      "backbone": "resnet50_imagenet",
+      "baseline": "raw_linear",
+      "comparison": "raw_adapter",
+      "mean_delta_acc": 0.0033,
+      "t_statistic": 0.3859,
+      "p_value": 0.7192,
+      "significant_005": false,
+      "n_centres": 5
+    },
+    {
+      "backbone": "resnet50_imagenet",
+      "baseline": "raw_linear",
+      "comparison": "stain_aug_adapter",
+      "mean_delta_acc": 0.008,
+      "t_statistic": 0.7419,
+      "p_value": 0.4994,
+      "significant_005": false,
+      "n_centres": 5
+    }
+  ]
+}

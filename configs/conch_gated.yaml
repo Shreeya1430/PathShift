@@ -1,0 +1,11 @@
+name: conch_gated_official
+description: MahmoodLab/CONCH (ViT-B/16 VLM, gated — requires approved institutional HF_TOKEN) + Linear Probe
+backbone: conch
+head: linear_probe
+stain_strategy: reinhard_norm
+use_stain_aug: false
+split_mode: official
+target_center: 2
+few_shot_k: 8
+seed: 42
+C: 0.5

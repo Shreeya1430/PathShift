@@ -1,0 +1,84 @@
+{
+  "exp_id": "ps_20261220_145302_f172fe",
+  "name": "baseline_resnet50_official",
+  "description": "ImageNet-1K ResNet-50 frozen features + Linear Probe on official WILDS split (Train C0,3,4 -> Test C2)",
+  "timestamp_utc": "2026-12-20T14:53:02.890216+00:00",
+  "status": "completed",
+  "command": "C:\\Pathology_Foundation_Model\\ml\\run_experiment.py --config configs/baseline_resnet50.yaml",
+  "config": {
+    "backbone": "resnet50_imagenet",
+    "backbone_name": "ResNet-50 (ImageNet)",
+    "head": "linear_probe",
+    "stain_strategy": "raw",
+    "use_stain_aug": false,
+    "split_mode": "official",
+    "target_center": 2,
+    "few_shot_k": null,
+    "seed": 42,
+    "C": 0.5,
+    "bottleneck_dim": 128,
+    "epochs": 30,
+    "lr": 0.001
+  },
+  "logs": [
+    "[14:53:02] Starting experiment ps_20261220_145302_f172fe (resnet50_imagenet / linear_probe / stain=raw / aug=False)",
+    "[14:53:03] Loaded 1200 real WILDS-Camelyon17 patches & (1200, 2048) embeddings from raw.npz",
+    "[14:53:03] Leakage barrier verified: 0 shared groups across ['center', 'patient', 'slide']",
+    "[14:53:03] Training L2 Linear Probe (C=0.5, seed=42) ...",
+    "[14:53:03] COMPLETED in 0.8s -> Centre 2 Acc=0.8542 | AUROC=0.9213 | F1=0.8560 | ECE=0.0942"
+  ],
+  "metrics": {
+    "accuracy": 0.8542,
+    "auroc": 0.9213,
+    "f1": 0.856,
+    "ece": 0.0942,
+    "n_eval_patches": 240,
+    "n_train_patches": 720
+  },
+  "confusion_matrix": {
+    "labels": [
+      "non-tumor",
+      "tumor"
+    ],
+    "matrix": [
+      [
+        101,
+        19
+      ],
+      [
+        16,
+        104
+      ]
+    ],
+    "tn": 101,
+    "fp": 19,
+    "fn": 16,
+    "tp": 104
+  },
+  "leakage_check": {
+    "verified": true,
+    "group_cols": [
+      "center",
+      "patient",
+      "slide"
+    ],
+    "n_train_groups": 30,
+    "n_eval_groups": 10,
+    "overlap_count": 0
+  },
+  "runtime_seconds": 0.8,
+  "error": null,
+  "sampling": {
+    "mode": "full_split",
+    "n_train_patches": 720
+  },
+  "eval_center": 2,
+  "eval_center_name": "Centre 2",
+  "train_centers": [
+    0,
+    3,
+    4
+  ],
+  "trainable_params": 2049,
+  "output_path": "artifacts\\experiment_runs\\ps_20261220_145302_f172fe.json"
+}

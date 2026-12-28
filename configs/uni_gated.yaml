@@ -1,0 +1,13 @@
+name: uni_gated_official
+description: MahmoodLab/UNI (ViT-L/16, gated — requires approved institutional HF_TOKEN) + Residual Adapter
+backbone: uni
+head: adapter
+stain_strategy: raw
+use_stain_aug: true
+split_mode: official
+target_center: 2
+few_shot_k: 8
+seed: 42
+bottleneck_dim: 128
+epochs: 30
+lr: 0.001

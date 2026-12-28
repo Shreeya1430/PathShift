@@ -1,0 +1,13 @@
+[project]
+name = "pathshift-md6"
+version = "1.0.0"
+description = "PathShift (MD6): Pathology foundation models under stain and scanner shift, with few labels."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT (code); CC0-1.0 (CAMELYON17 dataset)" }
+authors = [{ name = "Shreeya Khanal", email = "team53@md6-pathshift.local" }]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v"

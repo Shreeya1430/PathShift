@@ -1,0 +1,61 @@
+# Python & Virtual Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+
+# Secrets & Environment
+.env
+.env.local
+*.token
+huggingface_token*
+
+# Large Datasets & Gated Model Weights (never commit to Git)
+data/patches/
+data/wilds_full/
+data/camelyon17/
+artifacts/protocol_v2/**/features/
+artifacts/protocol_v2/**/checkpoints/
+artifacts/protocol_v2/wilds/shared_features/
+data/*.tar.gz
+data/*.tif
+data/*.svs
+artifacts/features/
+artifacts/checkpoints/
+artifacts/logs/*.tmp
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.local-checkpoints/
+*.log
+*.tsbuildinfo
+*.part
+artifacts/**/features/
+artifacts/**/checkpoints/
+artifacts/**/logs/
+artifacts/**/prediction_history.json
+frontend/public/samples/
+.env.*
+!.env.example
+*.safetensors
+*.pt
+*.pkl
+*.npz
+.gated/
+*.err
+*.pth
+*.ckpt
+screenshots/

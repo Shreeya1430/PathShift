@@ -1,0 +1,13 @@
+name: phikon_adapter_loco
+description: Owkin Phikon (open-access ViT-B/16 pathology FM) + Residual Bottleneck Adapter under LOCO shift
+backbone: phikon
+head: adapter
+stain_strategy: raw
+use_stain_aug: false
+split_mode: loco
+target_center: 4
+few_shot_k: null
+seed: 42
+bottleneck_dim: 128
+epochs: 30
+lr: 0.001

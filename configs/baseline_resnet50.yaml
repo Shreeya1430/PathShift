@@ -1,0 +1,11 @@
+name: baseline_resnet50_official
+description: ImageNet-1K ResNet-50 frozen features + Linear Probe on official WILDS split (Train C0,3,4 -> Test C2)
+backbone: resnet50_imagenet
+head: linear_probe
+stain_strategy: raw
+use_stain_aug: false
+split_mode: official
+target_center: 2
+few_shot_k: null
+seed: 42
+C: 0.5

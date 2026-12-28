@@ -1,0 +1,132 @@
+{
+  "cohort_name": "WILDS-Camelyon17 Real Multi-Centre Cohort (Downloaded via HF datasets-server)",
+  "is_full_corpus": false,
+  "total_patches": 1200,
+  "verified_on_disk": 1200,
+  "total_tumor_patches": 600,
+  "total_normal_patches": 600,
+  "overall_tumor_ratio": 0.5,
+  "total_slides": 50,
+  "total_positive_slides": 20,
+  "total_negative_slides": 30,
+  "total_patients": 43,
+  "total_centres": 5,
+  "per_centre": [
+    {
+      "center": 0,
+      "name": "Centre 0",
+      "institution": "Radboud University Medical Center (RUMC)",
+      "scanner": "3DHistech Pannoramic Flash II 250",
+      "wilds_split": "train",
+      "n_patches": 240,
+      "n_tumor": 120,
+      "n_normal": 120,
+      "tumor_ratio": 0.5,
+      "n_slides": 10,
+      "n_patients": 7,
+      "n_positive_slides": 7,
+      "n_negative_slides": 3
+    },
+    {
+      "center": 1,
+      "name": "Centre 1",
+      "institution": "Canisius Wilhelmina Hospital (CWZ)",
+      "scanner": "3DHistech Pannoramic Flash II 250",
+      "wilds_split": "val_ood",
+      "n_patches": 240,
+      "n_tumor": 120,
+      "n_normal": 120,
+      "tumor_ratio": 0.5,
+      "n_slides": 10,
+      "n_patients": 8,
+      "n_positive_slides": 4,
+      "n_negative_slides": 6
+    },
+    {
+      "center": 2,
+      "name": "Centre 2",
+      "institution": "University Medical Center Utrecht (UMCU)",
+      "scanner": "Hamamatsu NanoZoomer-XR C12000-01",
+      "wilds_split": "test_ood",
+      "n_patches": 240,
+      "n_tumor": 120,
+      "n_normal": 120,
+      "tumor_ratio": 0.5,
+      "n_slides": 10,
+      "n_patients": 9,
+      "n_positive_slides": 3,
+      "n_negative_slides": 7
+    },
+    {
+      "center": 3,
+      "name": "Centre 3",
+      "institution": "Rijnstate Hospital (RH)",
+      "scanner": "Philips Ultra Fast Scanner",
+      "wilds_split": "train",
+      "n_patches": 240,
+      "n_tumor": 120,
+      "n_normal": 120,
+      "tumor_ratio": 0.5,
+      "n_slides": 10,
+      "n_patients": 10,
+      "n_positive_slides": 3,
+      "n_negative_slides": 7
+    },
+    {
+      "center": 4,
+      "name": "Centre 4",
+      "institution": "LabPON (Laboratory of Pathology East Netherlands)",
+      "scanner": "Philips Ultra Fast Scanner",
+      "wilds_split": "train",
+      "n_patches": 240,
+      "n_tumor": 120,
+      "n_normal": 120,
+      "tumor_ratio": 0.5,
+      "n_slides": 10,
+      "n_patients": 9,
+      "n_positive_slides": 3,
+      "n_negative_slides": 7
+    }
+  ],
+  "max_few_shot_k_available": 20,
+  "official_stages_metadata": {
+    "total_patients": 100,
+    "total_slides": 500,
+    "patient_stages": {
+      "pN1": 30,
+      "pN0": 24,
+      "pN1mi": 21,
+      "pN2": 14,
+      "pN0(i+)": 11
+    },
+    "slide_labels": {
+      "negative": 318,
+      "macro": 87,
+      "micro": 59,
+      "itc": 36
+    },
+    "slides_per_centre": {
+      "0": 100,
+      "1": 100,
+      "2": 100,
+      "3": 100,
+      "4": 100
+    }
+  },
+  "leakage_checks": {
+    "official_split": {
+      "train_centers": [
+        0,
+        3,
+        4
+      ],
+      "val_centers": [
+        1
+      ],
+      "test_centers": [
+        2
+      ],
+      "status": "verified_zero_overlap"
+    }
+  }
+}

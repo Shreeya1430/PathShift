@@ -1,0 +1,161 @@
+{
+  "protocol_version": 2,
+  "split_info": {
+    "train_centers": [
+      0,
+      3,
+      4
+    ],
+    "val_centers": [
+      1
+    ],
+    "test_centers": [
+      2
+    ],
+    "counts": {
+      "train": 581,
+      "id_val": 139,
+      "val": 240,
+      "test": 240
+    },
+    "source": "HF pilot",
+    "status": "patch_disjoint_ood_patient_disjoint"
+  },
+  "slide_supervision": "stages.csv, ITC positive, no instance loss",
+  "mil_status": "unavailable: insufficient classes in training slides",
+  "timestamp_utc": "2026-12-26T16:08:39.723394+00:00",
+  "command": "python -m ml.experiments.run_experiments --backbones phikon resnet50_imagenet densenet121_imagenet --seeds 42 123 2024",
+  "elapsed_seconds": 438.84,
+  "seeds": [
+    42,
+    123,
+    2024
+  ],
+  "few_shot_k_values": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "available_backbones": [
+    "phikon",
+    "resnet50_imagenet",
+    "densenet121_imagenet"
+  ],
+  "skipped_backbones": [
+    {
+      "backbone": "uni",
+      "status": "gated_requires_token",
+      "reason": "Gated model (MahmoodLab/UNI). Requires institutional-email approval on HuggingFace and HF_TOKEN env var."
+    },
+    {
+      "backbone": "conch",
+      "status": "gated_requires_token",
+      "reason": "Gated model (MahmoodLab/CONCH). Requires institutional-email approval on HuggingFace and HF_TOKEN env var."
+    }
+  ],
+  "saved_live_models": [
+    {
+      "backbone": "phikon",
+      "strategy_id": "raw_linear",
+      "head": "linear_probe",
+      "train_mode": "raw",
+      "eval_mode": "raw",
+      "checkpoint": "checkpoints\\phikon\\raw_linear.pkl"
+    },
+    {
+      "backbone": "phikon",
+      "strategy_id": "stain_aug_linear",
+      "head": "linear_probe",
+      "train_mode": "raw",
+      "eval_mode": "raw",
+      "checkpoint": "checkpoints\\phikon\\stain_aug_linear.pkl"
+    },
+    {
+      "backbone": "phikon",
+      "strategy_id": "raw_adapter",
+      "head": "adapter",
+      "train_mode": "raw",
+      "eval_mode": "raw",
+      "checkpoint": "checkpoints\\phikon\\raw_adapter.pt"
+    },
+    {
+      "backbone": "phikon",
+      "strategy_id": "stain_aug_adapter",
+      "head": "adapter",
+      "train_mode": "raw",
+      "eval_mode": "raw",
+      "checkpoint": "checkpoints\\phikon\\stain_aug_adapter.pt"
+    },
+    {
+      "backbone": "resnet50_imagenet",
+      "strategy_id": "raw_linear",
+      "head": "linear_probe",
+      "train_mode": "raw",
+      "eval_mode": "raw",
+      "checkpoint": "checkpoints\\resnet50_imagenet\\raw_linear.pkl"
+    },
+    {
+      "backbone": "resnet50_imagenet",
+      "strategy_id": "stain_aug_linear",
+      "head": "linear_probe",
+      "train_mode": "raw",
+      "eval_mode": "raw",
+      "checkpoint": "checkpoints\\resnet50_imagenet\\stain_aug_linear.pkl"
+    },
+    {
+      "backbone": "resnet50_imagenet",
+      "strategy_id": "raw_adapter",
+      "head": "adapter",
+      "train_mode": "raw",
+      "eval_mode": "raw",
+      "checkpoint": "checkpoints\\resnet50_imagenet\\raw_adapter.pt"
+    },
+    {
+      "backbone": "resnet50_imagenet",
+      "strategy_id": "stain_aug_adapter",
+      "head": "adapter",
+      "train_mode": "raw",
+      "eval_mode": "raw",
+      "checkpoint": "checkpoints\\resnet50_imagenet\\stain_aug_adapter.pt"
+    },
+    {
+      "backbone": "densenet121_imagenet",
+      "strategy_id": "raw_linear",
+      "head": "linear_probe",
+      "train_mode": "raw",
+      "eval_mode": "raw",
+      "checkpoint": "checkpoints\\densenet121_imagenet\\raw_linear.pkl"
+    },
+    {
+      "backbone": "densenet121_imagenet",
+      "strategy_id": "stain_aug_linear",
+      "head": "linear_probe",
+      "train_mode": "raw",
+      "eval_mode": "raw",
+      "checkpoint": "checkpoints\\densenet121_imagenet\\stain_aug_linear.pkl"
+    },
+    {
+      "backbone": "densenet121_imagenet",
+      "strategy_id": "raw_adapter",
+      "head": "adapter",
+      "train_mode": "raw",
+      "eval_mode": "raw",
+      "checkpoint": "checkpoints\\densenet121_imagenet\\raw_adapter.pt"
+    },
+    {
+      "backbone": "densenet121_imagenet",
+      "strategy_id": "stain_aug_adapter",
+      "head": "adapter",
+      "train_mode": "raw",
+      "eval_mode": "raw",
+      "checkpoint": "checkpoints\\densenet121_imagenet\\stain_aug_adapter.pt"
+    }
+  ],
+  "cohort_patches": 1200,
+  "cohort_slides": 50,
+  "cohort_centres": 5,
+  "leakage_verified": true
+}

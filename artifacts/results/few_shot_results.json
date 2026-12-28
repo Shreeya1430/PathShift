@@ -1,0 +1,2227 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-12-20T13:00:41.708048+00:00",
+    "command": "C:\\Pathology_Foundation_Model\\ml\\experiments\\run_experiments.py --backbones phikon densenet121_imagenet resnet50_imagenet --seeds 42 123 2024",
+    "elapsed_seconds": 632.13,
+    "seeds": [
+      42,
+      123,
+      2024
+    ],
+    "few_shot_k_values": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "available_backbones": [
+      "phikon",
+      "densenet121_imagenet",
+      "resnet50_imagenet"
+    ],
+    "skipped_backbones": [
+      {
+        "backbone": "uni",
+        "status": "gated_requires_token",
+        "reason": "Gated model (MahmoodLab/UNI). Requires institutional-email approval on HuggingFace and HF_TOKEN env var."
+      },
+      {
+        "backbone": "conch",
+        "status": "gated_requires_token",
+        "reason": "Gated model (MahmoodLab/CONCH). Requires institutional-email approval on HuggingFace and HF_TOKEN env var."
+      }
+    ],
+    "saved_live_models": [
+      {
+        "backbone": "phikon",
+        "strategy_id": "raw_linear",
+        "head": "linear_probe",
+        "train_mode": "raw",
+        "eval_mode": "raw",
+        "checkpoint": "checkpoints\\phikon\\raw_linear.pkl"
+      },
+      {
+        "backbone": "phikon",
+        "strategy_id": "macenko_linear",
+        "head": "linear_probe",
+        "train_mode": "macenko_norm",
+        "eval_mode": "macenko_norm",
+        "checkpoint": "checkpoints\\phikon\\macenko_linear.pkl"
+      },
+      {
+        "backbone": "phikon",
+        "strategy_id": "reinhard_linear",
+        "head": "linear_probe",
+        "train_mode": "reinhard_norm",
+        "eval_mode": "reinhard_norm",
+        "checkpoint": "checkpoints\\phikon\\reinhard_linear.pkl"
+      },
+      {
+        "backbone": "phikon",
+        "strategy_id": "stain_aug_linear",
+        "head": "linear_probe",
+        "train_mode": "raw",
+        "eval_mode": "raw",
+        "checkpoint": "checkpoints\\phikon\\stain_aug_linear.pkl"
+      },
+      {
+        "backbone": "phikon",
+        "strategy_id": "raw_adapter",
+        "head": "adapter",
+        "train_mode": "raw",
+        "eval_mode": "raw",
+        "checkpoint": "checkpoints\\phikon\\raw_adapter.pt"
+      },
+      {
+        "backbone": "phikon",
+        "strategy_id": "stain_aug_adapter",
+        "head": "adapter",
+        "train_mode": "raw",
+        "eval_mode": "raw",
+        "checkpoint": "checkpoints\\phikon\\stain_aug_adapter.pt"
+      },
+      {
+        "backbone": "densenet121_imagenet",
+        "strategy_id": "raw_linear",
+        "head": "linear_probe",
+        "train_mode": "raw",
+        "eval_mode": "raw",
+        "checkpoint": "checkpoints\\densenet121_imagenet\\raw_linear.pkl"
+      },
+      {
+        "backbone": "densenet121_imagenet",
+        "strategy_id": "macenko_linear",
+        "head": "linear_probe",
+        "train_mode": "macenko_norm",
+        "eval_mode": "macenko_norm",
+        "checkpoint": "checkpoints\\densenet121_imagenet\\macenko_linear.pkl"
+      },
+      {
+        "backbone": "densenet121_imagenet",
+        "strategy_id": "reinhard_linear",
+        "head": "linear_probe",
+        "train_mode": "reinhard_norm",
+        "eval_mode": "reinhard_norm",
+        "checkpoint": "checkpoints\\densenet121_imagenet\\reinhard_linear.pkl"
+      },
+      {
+        "backbone": "densenet121_imagenet",
+        "strategy_id": "stain_aug_linear",
+        "head": "linear_probe",
+        "train_mode": "raw",
+        "eval_mode": "raw",
+        "checkpoint": "checkpoints\\densenet121_imagenet\\stain_aug_linear.pkl"
+      },
+      {
+        "backbone": "densenet121_imagenet",
+        "strategy_id": "raw_adapter",
+        "head": "adapter",
+        "train_mode": "raw",
+        "eval_mode": "raw",
+        "checkpoint": "checkpoints\\densenet121_imagenet\\raw_adapter.pt"
+      },
+      {
+        "backbone": "densenet121_imagenet",
+        "strategy_id": "stain_aug_adapter",
+        "head": "adapter",
+        "train_mode": "raw",
+        "eval_mode": "raw",
+        "checkpoint": "checkpoints\\densenet121_imagenet\\stain_aug_adapter.pt"
+      },
+      {
+        "backbone": "resnet50_imagenet",
+        "strategy_id": "raw_linear",
+        "head": "linear_probe",
+        "train_mode": "raw",
+        "eval_mode": "raw",
+        "checkpoint": "checkpoints\\resnet50_imagenet\\raw_linear.pkl"
+      },
+      {
+        "backbone": "resnet50_imagenet",
+        "strategy_id": "macenko_linear",
+        "head": "linear_probe",
+        "train_mode": "macenko_norm",
+        "eval_mode": "macenko_norm",
+        "checkpoint": "checkpoints\\resnet50_imagenet\\macenko_linear.pkl"
+      },
+      {
+        "backbone": "resnet50_imagenet",
+        "strategy_id": "reinhard_linear",
+        "head": "linear_probe",
+        "train_mode": "reinhard_norm",
+        "eval_mode": "reinhard_norm",
+        "checkpoint": "checkpoints\\resnet50_imagenet\\reinhard_linear.pkl"
+      },
+      {
+        "backbone": "resnet50_imagenet",
+        "strategy_id": "stain_aug_linear",
+        "head": "linear_probe",
+        "train_mode": "raw",
+        "eval_mode": "raw",
+        "checkpoint": "checkpoints\\resnet50_imagenet\\stain_aug_linear.pkl"
+      },
+      {
+        "backbone": "resnet50_imagenet",
+        "strategy_id": "raw_adapter",
+        "head": "adapter",
+        "train_mode": "raw",
+        "eval_mode": "raw",
+        "checkpoint": "checkpoints\\resnet50_imagenet\\raw_adapter.pt"
+      },
+      {
+        "backbone": "resnet50_imagenet",
+        "strategy_id": "stain_aug_adapter",
+        "head": "adapter",
+        "train_mode": "raw",
+        "eval_mode": "raw",
+        "checkpoint": "checkpoints\\resnet50_imagenet\\stain_aug_adapter.pt"
+      }
+    ],
+    "cohort_patches": 1200,
+    "cohort_slides": 50,
+    "cohort_centres": 5,
+    "leakage_verified": true
+  },
+  "curves": [
+    {
+      "backbone": "phikon",
+      "backbone_name": "Phikon",
+      "strategy_id": "raw_linear",
+      "head": "linear_probe",
+      "eval_center": 2,
+      "train_centers": [
+        0,
+        3,
+        4
+      ],
+      "max_feasible_k": 13,
+      "points": [
+        {
+          "k_slides_per_class": 1,
+          "status": "completed",
+          "avg_train_patches": 47.7,
+          "accuracy": {
+            "mean": 0.5639,
+            "std": 0.0511,
+            "values": [
+              0.5,
+              0.625,
+              0.5667
+            ]
+          },
+          "auroc": {
+            "mean": 0.9393,
+            "std": 0.0242,
+            "values": [
+              0.9308,
+              0.9722,
+              0.9148
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 2,
+          "status": "completed",
+          "avg_train_patches": 112.7,
+          "accuracy": {
+            "mean": 0.8084,
+            "std": 0.0358,
+            "values": [
+              0.8542,
+              0.8042,
+              0.7667
+            ]
+          },
+          "auroc": {
+            "mean": 0.9528,
+            "std": 0.0225,
+            "values": [
+              0.9846,
+              0.9379,
+              0.9359
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 4,
+          "status": "completed",
+          "avg_train_patches": 200.7,
+          "accuracy": {
+            "mean": 0.5903,
+            "std": 0.075,
+            "values": [
+              0.5667,
+              0.6917,
+              0.5125
+            ]
+          },
+          "auroc": {
+            "mean": 0.9732,
+            "std": 0.0091,
+            "values": [
+              0.9604,
+              0.9802,
+              0.979
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 8,
+          "status": "completed",
+          "avg_train_patches": 426.3,
+          "accuracy": {
+            "mean": 0.8403,
+            "std": 0.114,
+            "values": [
+              0.925,
+              0.6792,
+              0.9167
+            ]
+          },
+          "auroc": {
+            "mean": 0.9836,
+            "std": 0.0016,
+            "values": [
+              0.985,
+              0.9813,
+              0.9845
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 16,
+          "status": "insufficient_slides_in_cohort",
+          "note": "Requires 16 positive & 16 negative slides in source centres (0,3,4); current cohort has 13 pos / 17 neg. Run full 50-slide WILDS downloader for K=16.",
+          "accuracy": null,
+          "auroc": null
+        },
+        {
+          "k_slides_per_class": 32,
+          "status": "insufficient_slides_in_cohort",
+          "note": "Requires 32 positive & 32 negative slides in source centres (0,3,4); current cohort has 13 pos / 17 neg. Run full 50-slide WILDS downloader for K=32.",
+          "accuracy": null,
+          "auroc": null
+        }
+      ]
+    },
+    {
+      "backbone": "phikon",
+      "backbone_name": "Phikon",
+      "strategy_id": "macenko_linear",
+      "head": "linear_probe",
+      "eval_center": 2,
+      "train_centers": [
+        0,
+        3,
+        4
+      ],
+      "max_feasible_k": 13,
+      "points": [
+        {
+          "k_slides_per_class": 1,
+          "status": "completed",
+          "avg_train_patches": 47.7,
+          "accuracy": {
+            "mean": 0.6847,
+            "std": 0.1077,
+            "values": [
+              0.5458,
+              0.8083,
+              0.7
+            ]
+          },
+          "auroc": {
+            "mean": 0.893,
+            "std": 0.0072,
+            "values": [
+              0.9,
+              0.8958,
+              0.8831
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 2,
+          "status": "completed",
+          "avg_train_patches": 112.7,
+          "accuracy": {
+            "mean": 0.7514,
+            "std": 0.1015,
+            "values": [
+              0.8125,
+              0.6083,
+              0.8333
+            ]
+          },
+          "auroc": {
+            "mean": 0.9057,
+            "std": 0.0292,
+            "values": [
+              0.9294,
+              0.9231,
+              0.8646
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 4,
+          "status": "completed",
+          "avg_train_patches": 200.7,
+          "accuracy": {
+            "mean": 0.7736,
+            "std": 0.0601,
+            "values": [
+              0.7375,
+              0.725,
+              0.8583
+            ]
+          },
+          "auroc": {
+            "mean": 0.9318,
+            "std": 0.0389,
+            "values": [
+              0.9649,
+              0.8771,
+              0.9533
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 8,
+          "status": "completed",
+          "avg_train_patches": 426.3,
+          "accuracy": {
+            "mean": 0.782,
+            "std": 0.0505,
+            "values": [
+              0.7292,
+              0.7667,
+              0.85
+            ]
+          },
+          "auroc": {
+            "mean": 0.9488,
+            "std": 0.0065,
+            "values": [
+              0.9553,
+              0.9511,
+              0.9399
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 16,
+          "status": "insufficient_slides_in_cohort",
+          "note": "Requires 16 positive & 16 negative slides in source centres (0,3,4); current cohort has 13 pos / 17 neg. Run full 50-slide WILDS downloader for K=16.",
+          "accuracy": null,
+          "auroc": null
+        },
+        {
+          "k_slides_per_class": 32,
+          "status": "insufficient_slides_in_cohort",
+          "note": "Requires 32 positive & 32 negative slides in source centres (0,3,4); current cohort has 13 pos / 17 neg. Run full 50-slide WILDS downloader for K=32.",
+          "accuracy": null,
+          "auroc": null
+        }
+      ]
+    },
+    {
+      "backbone": "phikon",
+      "backbone_name": "Phikon",
+      "strategy_id": "stain_aug_linear",
+      "head": "linear_probe",
+      "eval_center": 2,
+      "train_centers": [
+        0,
+        3,
+        4
+      ],
+      "max_feasible_k": 13,
+      "points": [
+        {
+          "k_slides_per_class": 1,
+          "status": "completed",
+          "avg_train_patches": 47.7,
+          "accuracy": {
+            "mean": 0.5583,
+            "std": 0.0425,
+            "values": [
+              0.5,
+              0.575,
+              0.6
+            ]
+          },
+          "auroc": {
+            "mean": 0.9512,
+            "std": 0.0137,
+            "values": [
+              0.946,
+              0.9699,
+              0.9376
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 2,
+          "status": "completed",
+          "avg_train_patches": 112.7,
+          "accuracy": {
+            "mean": 0.7222,
+            "std": 0.0909,
+            "values": [
+              0.6458,
+              0.6708,
+              0.85
+            ]
+          },
+          "auroc": {
+            "mean": 0.9547,
+            "std": 0.0265,
+            "values": [
+              0.9803,
+              0.9183,
+              0.9656
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 4,
+          "status": "completed",
+          "avg_train_patches": 200.7,
+          "accuracy": {
+            "mean": 0.625,
+            "std": 0.036,
+            "values": [
+              0.575,
+              0.6583,
+              0.6417
+            ]
+          },
+          "auroc": {
+            "mean": 0.9703,
+            "std": 0.0094,
+            "values": [
+              0.9573,
+              0.9743,
+              0.9794
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 8,
+          "status": "completed",
+          "avg_train_patches": 426.3,
+          "accuracy": {
+            "mean": 0.7722,
+            "std": 0.1384,
+            "values": [
+              0.9208,
+              0.5875,
+              0.8083
+            ]
+          },
+          "auroc": {
+            "mean": 0.964,
+            "std": 0.0114,
+            "values": [
+              0.9788,
+              0.9512,
+              0.9621
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 16,
+          "status": "insufficient_slides_in_cohort",
+          "note": "Requires 16 positive & 16 negative slides in source centres (0,3,4); current cohort has 13 pos / 17 neg. Run full 50-slide WILDS downloader for K=16.",
+          "accuracy": null,
+          "auroc": null
+        },
+        {
+          "k_slides_per_class": 32,
+          "status": "insufficient_slides_in_cohort",
+          "note": "Requires 32 positive & 32 negative slides in source centres (0,3,4); current cohort has 13 pos / 17 neg. Run full 50-slide WILDS downloader for K=32.",
+          "accuracy": null,
+          "auroc": null
+        }
+      ]
+    },
+    {
+      "backbone": "phikon",
+      "backbone_name": "Phikon",
+      "strategy_id": "stain_aug_adapter",
+      "head": "adapter",
+      "eval_center": 2,
+      "train_centers": [
+        0,
+        3,
+        4
+      ],
+      "max_feasible_k": 13,
+      "points": [
+        {
+          "k_slides_per_class": 1,
+          "status": "completed",
+          "avg_train_patches": 47.7,
+          "accuracy": {
+            "mean": 0.6319,
+            "std": 0.1473,
+            "values": [
+              0.8375,
+              0.5,
+              0.5583
+            ]
+          },
+          "auroc": {
+            "mean": 0.9245,
+            "std": 0.0352,
+            "values": [
+              0.8984,
+              0.9742,
+              0.9008
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 2,
+          "status": "completed",
+          "avg_train_patches": 112.7,
+          "accuracy": {
+            "mean": 0.6528,
+            "std": 0.0129,
+            "values": [
+              0.6417,
+              0.6458,
+              0.6708
+            ]
+          },
+          "auroc": {
+            "mean": 0.9562,
+            "std": 0.0189,
+            "values": [
+              0.976,
+              0.9619,
+              0.9307
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 4,
+          "status": "completed",
+          "avg_train_patches": 200.7,
+          "accuracy": {
+            "mean": 0.6097,
+            "std": 0.0515,
+            "values": [
+              0.5375,
+              0.6542,
+              0.6375
+            ]
+          },
+          "auroc": {
+            "mean": 0.9743,
+            "std": 0.0063,
+            "values": [
+              0.9664,
+              0.9818,
+              0.9748
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 8,
+          "status": "completed",
+          "avg_train_patches": 426.3,
+          "accuracy": {
+            "mean": 0.8139,
+            "std": 0.1183,
+            "values": [
+              0.925,
+              0.65,
+              0.8667
+            ]
+          },
+          "auroc": {
+            "mean": 0.9781,
+            "std": 0.0058,
+            "values": [
+              0.9838,
+              0.9701,
+              0.9803
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 16,
+          "status": "insufficient_slides_in_cohort",
+          "note": "Requires 16 positive & 16 negative slides in source centres (0,3,4); current cohort has 13 pos / 17 neg. Run full 50-slide WILDS downloader for K=16.",
+          "accuracy": null,
+          "auroc": null
+        },
+        {
+          "k_slides_per_class": 32,
+          "status": "insufficient_slides_in_cohort",
+          "note": "Requires 32 positive & 32 negative slides in source centres (0,3,4); current cohort has 13 pos / 17 neg. Run full 50-slide WILDS downloader for K=32.",
+          "accuracy": null,
+          "auroc": null
+        }
+      ]
+    },
+    {
+      "backbone": "densenet121_imagenet",
+      "backbone_name": "DenseNet-121 (ImageNet)",
+      "strategy_id": "raw_linear",
+      "head": "linear_probe",
+      "eval_center": 2,
+      "train_centers": [
+        0,
+        3,
+        4
+      ],
+      "max_feasible_k": 13,
+      "points": [
+        {
+          "k_slides_per_class": 1,
+          "status": "completed",
+          "avg_train_patches": 47.7,
+          "accuracy": {
+            "mean": 0.7639,
+            "std": 0.0251,
+            "values": [
+              0.7875,
+              0.775,
+              0.7292
+            ]
+          },
+          "auroc": {
+            "mean": 0.8777,
+            "std": 0.0457,
+            "values": [
+              0.938,
+              0.8676,
+              0.8274
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 2,
+          "status": "completed",
+          "avg_train_patches": 112.7,
+          "accuracy": {
+            "mean": 0.8042,
+            "std": 0.0534,
+            "values": [
+              0.85,
+              0.8333,
+              0.7292
+            ]
+          },
+          "auroc": {
+            "mean": 0.8914,
+            "std": 0.0427,
+            "values": [
+              0.9234,
+              0.9198,
+              0.831
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 4,
+          "status": "completed",
+          "avg_train_patches": 200.7,
+          "accuracy": {
+            "mean": 0.8278,
+            "std": 0.0297,
+            "values": [
+              0.8375,
+              0.7875,
+              0.8583
+            ]
+          },
+          "auroc": {
+            "mean": 0.9104,
+            "std": 0.0315,
+            "values": [
+              0.9209,
+              0.8676,
+              0.9426
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 8,
+          "status": "completed",
+          "avg_train_patches": 426.3,
+          "accuracy": {
+            "mean": 0.8389,
+            "std": 0.0142,
+            "values": [
+              0.825,
+              0.8583,
+              0.8333
+            ]
+          },
+          "auroc": {
+            "mean": 0.9224,
+            "std": 0.0065,
+            "values": [
+              0.9278,
+              0.926,
+              0.9133
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 16,
+          "status": "insufficient_slides_in_cohort",
+          "note": "Requires 16 positive & 16 negative slides in source centres (0,3,4); current cohort has 13 pos / 17 neg. Run full 50-slide WILDS downloader for K=16.",
+          "accuracy": null,
+          "auroc": null
+        },
+        {
+          "k_slides_per_class": 32,
+          "status": "insufficient_slides_in_cohort",
+          "note": "Requires 32 positive & 32 negative slides in source centres (0,3,4); current cohort has 13 pos / 17 neg. Run full 50-slide WILDS downloader for K=32.",
+          "accuracy": null,
+          "auroc": null
+        }
+      ]
+    },
+    {
+      "backbone": "densenet121_imagenet",
+      "backbone_name": "DenseNet-121 (ImageNet)",
+      "strategy_id": "macenko_linear",
+      "head": "linear_probe",
+      "eval_center": 2,
+      "train_centers": [
+        0,
+        3,
+        4
+      ],
+      "max_feasible_k": 13,
+      "points": [
+        {
+          "k_slides_per_class": 1,
+          "status": "completed",
+          "avg_train_patches": 47.7,
+          "accuracy": {
+            "mean": 0.7653,
+            "std": 0.0199,
+            "values": [
+              0.7375,
+              0.775,
+              0.7833
+            ]
+          },
+          "auroc": {
+            "mean": 0.8774,
+            "std": 0.0335,
+            "values": [
+              0.9148,
+              0.8335,
+              0.884
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 2,
+          "status": "completed",
+          "avg_train_patches": 112.7,
+          "accuracy": {
+            "mean": 0.8083,
+            "std": 0.0302,
+            "values": [
+              0.85,
+              0.7958,
+              0.7792
+            ]
+          },
+          "auroc": {
+            "mean": 0.893,
+            "std": 0.0178,
+            "values": [
+              0.916,
+              0.8901,
+              0.8728
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 4,
+          "status": "completed",
+          "avg_train_patches": 200.7,
+          "accuracy": {
+            "mean": 0.8306,
+            "std": 0.0482,
+            "values": [
+              0.8625,
+              0.7625,
+              0.8667
+            ]
+          },
+          "auroc": {
+            "mean": 0.9143,
+            "std": 0.0377,
+            "values": [
+              0.9377,
+              0.8611,
+              0.9441
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 8,
+          "status": "completed",
+          "avg_train_patches": 426.3,
+          "accuracy": {
+            "mean": 0.8139,
+            "std": 0.02,
+            "values": [
+              0.7958,
+              0.8417,
+              0.8042
+            ]
+          },
+          "auroc": {
+            "mean": 0.9098,
+            "std": 0.0234,
+            "values": [
+              0.8971,
+              0.9426,
+              0.8898
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 16,
+          "status": "insufficient_slides_in_cohort",
+          "note": "Requires 16 positive & 16 negative slides in source centres (0,3,4); current cohort has 13 pos / 17 neg. Run full 50-slide WILDS downloader for K=16.",
+          "accuracy": null,
+          "auroc": null
+        },
+        {
+          "k_slides_per_class": 32,
+          "status": "insufficient_slides_in_cohort",
+          "note": "Requires 32 positive & 32 negative slides in source centres (0,3,4); current cohort has 13 pos / 17 neg. Run full 50-slide WILDS downloader for K=32.",
+          "accuracy": null,
+          "auroc": null
+        }
+      ]
+    },
+    {
+      "backbone": "densenet121_imagenet",
+      "backbone_name": "DenseNet-121 (ImageNet)",
+      "strategy_id": "stain_aug_linear",
+      "head": "linear_probe",
+      "eval_center": 2,
+      "train_centers": [
+        0,
+        3,
+        4
+      ],
+      "max_feasible_k": 13,
+      "points": [
+        {
+          "k_slides_per_class": 1,
+          "status": "completed",
+          "avg_train_patches": 47.7,
+          "accuracy": {
+            "mean": 0.7403,
+            "std": 0.0336,
+            "values": [
+              0.7125,
+              0.7875,
+              0.7208
+            ]
+          },
+          "auroc": {
+            "mean": 0.8697,
+            "std": 0.0478,
+            "values": [
+              0.9319,
+              0.8615,
+              0.8156
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 2,
+          "status": "completed",
+          "avg_train_patches": 112.7,
+          "accuracy": {
+            "mean": 0.8236,
+            "std": 0.0129,
+            "values": [
+              0.8417,
+              0.8125,
+              0.8167
+            ]
+          },
+          "auroc": {
+            "mean": 0.9018,
+            "std": 0.0284,
+            "values": [
+              0.928,
+              0.9151,
+              0.8623
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 4,
+          "status": "completed",
+          "avg_train_patches": 200.7,
+          "accuracy": {
+            "mean": 0.8111,
+            "std": 0.0527,
+            "values": [
+              0.8375,
+              0.7375,
+              0.8583
+            ]
+          },
+          "auroc": {
+            "mean": 0.9134,
+            "std": 0.037,
+            "values": [
+              0.9321,
+              0.8617,
+              0.9464
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 8,
+          "status": "completed",
+          "avg_train_patches": 426.3,
+          "accuracy": {
+            "mean": 0.8389,
+            "std": 0.0153,
+            "values": [
+              0.8375,
+              0.8583,
+              0.8208
+            ]
+          },
+          "auroc": {
+            "mean": 0.9211,
+            "std": 0.0175,
+            "values": [
+              0.9329,
+              0.934,
+              0.8964
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 16,
+          "status": "insufficient_slides_in_cohort",
+          "note": "Requires 16 positive & 16 negative slides in source centres (0,3,4); current cohort has 13 pos / 17 neg. Run full 50-slide WILDS downloader for K=16.",
+          "accuracy": null,
+          "auroc": null
+        },
+        {
+          "k_slides_per_class": 32,
+          "status": "insufficient_slides_in_cohort",
+          "note": "Requires 32 positive & 32 negative slides in source centres (0,3,4); current cohort has 13 pos / 17 neg. Run full 50-slide WILDS downloader for K=32.",
+          "accuracy": null,
+          "auroc": null
+        }
+      ]
+    },
+    {
+      "backbone": "densenet121_imagenet",
+      "backbone_name": "DenseNet-121 (ImageNet)",
+      "strategy_id": "stain_aug_adapter",
+      "head": "adapter",
+      "eval_center": 2,
+      "train_centers": [
+        0,
+        3,
+        4
+      ],
+      "max_feasible_k": 13,
+      "points": [
+        {
+          "k_slides_per_class": 1,
+          "status": "completed",
+          "avg_train_patches": 47.7,
+          "accuracy": {
+            "mean": 0.7653,
+            "std": 0.0343,
+            "values": [
+              0.8042,
+              0.7708,
+              0.7208
+            ]
+          },
+          "auroc": {
+            "mean": 0.8535,
+            "std": 0.0549,
+            "values": [
+              0.9064,
+              0.8764,
+              0.7778
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 2,
+          "status": "completed",
+          "avg_train_patches": 112.7,
+          "accuracy": {
+            "mean": 0.8208,
+            "std": 0.0379,
+            "values": [
+              0.8708,
+              0.8125,
+              0.7792
+            ]
+          },
+          "auroc": {
+            "mean": 0.8939,
+            "std": 0.0526,
+            "values": [
+              0.9405,
+              0.9209,
+              0.8204
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 4,
+          "status": "completed",
+          "avg_train_patches": 200.7,
+          "accuracy": {
+            "mean": 0.8389,
+            "std": 0.0364,
+            "values": [
+              0.8625,
+              0.7875,
+              0.8667
+            ]
+          },
+          "auroc": {
+            "mean": 0.905,
+            "std": 0.0525,
+            "values": [
+              0.9427,
+              0.8307,
+              0.9415
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 8,
+          "status": "completed",
+          "avg_train_patches": 426.3,
+          "accuracy": {
+            "mean": 0.8403,
+            "std": 0.0187,
+            "values": [
+              0.8417,
+              0.8625,
+              0.8167
+            ]
+          },
+          "auroc": {
+            "mean": 0.9147,
+            "std": 0.0103,
+            "values": [
+              0.9213,
+              0.9226,
+              0.9002
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 16,
+          "status": "insufficient_slides_in_cohort",
+          "note": "Requires 16 positive & 16 negative slides in source centres (0,3,4); current cohort has 13 pos / 17 neg. Run full 50-slide WILDS downloader for K=16.",
+          "accuracy": null,
+          "auroc": null
+        },
+        {
+          "k_slides_per_class": 32,
+          "status": "insufficient_slides_in_cohort",
+          "note": "Requires 32 positive & 32 negative slides in source centres (0,3,4); current cohort has 13 pos / 17 neg. Run full 50-slide WILDS downloader for K=32.",
+          "accuracy": null,
+          "auroc": null
+        }
+      ]
+    },
+    {
+      "backbone": "resnet50_imagenet",
+      "backbone_name": "ResNet-50 (ImageNet)",
+      "strategy_id": "raw_linear",
+      "head": "linear_probe",
+      "eval_center": 2,
+      "train_centers": [
+        0,
+        3,
+        4
+      ],
+      "max_feasible_k": 13,
+      "points": [
+        {
+          "k_slides_per_class": 1,
+          "status": "completed",
+          "avg_train_patches": 47.7,
+          "accuracy": {
+            "mean": 0.682,
+            "std": 0.0443,
+            "values": [
+              0.7375,
+              0.6792,
+              0.6292
+            ]
+          },
+          "auroc": {
+            "mean": 0.7865,
+            "std": 0.1073,
+            "values": [
+              0.9167,
+              0.789,
+              0.6539
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 2,
+          "status": "completed",
+          "avg_train_patches": 112.7,
+          "accuracy": {
+            "mean": 0.8389,
+            "std": 0.0336,
+            "values": [
+              0.8583,
+              0.8667,
+              0.7917
+            ]
+          },
+          "auroc": {
+            "mean": 0.8924,
+            "std": 0.0452,
+            "values": [
+              0.9129,
+              0.9347,
+              0.8297
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 4,
+          "status": "completed",
+          "avg_train_patches": 200.7,
+          "accuracy": {
+            "mean": 0.8583,
+            "std": 0.0122,
+            "values": [
+              0.8708,
+              0.8417,
+              0.8625
+            ]
+          },
+          "auroc": {
+            "mean": 0.9181,
+            "std": 0.0181,
+            "values": [
+              0.9416,
+              0.8976,
+              0.9151
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 8,
+          "status": "completed",
+          "avg_train_patches": 426.3,
+          "accuracy": {
+            "mean": 0.8556,
+            "std": 0.0221,
+            "values": [
+              0.8542,
+              0.8833,
+              0.8292
+            ]
+          },
+          "auroc": {
+            "mean": 0.9324,
+            "std": 0.0194,
+            "values": [
+              0.9125,
+              0.9588,
+              0.926
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 16,
+          "status": "insufficient_slides_in_cohort",
+          "note": "Requires 16 positive & 16 negative slides in source centres (0,3,4); current cohort has 13 pos / 17 neg. Run full 50-slide WILDS downloader for K=16.",
+          "accuracy": null,
+          "auroc": null
+        },
+        {
+          "k_slides_per_class": 32,
+          "status": "insufficient_slides_in_cohort",
+          "note": "Requires 32 positive & 32 negative slides in source centres (0,3,4); current cohort has 13 pos / 17 neg. Run full 50-slide WILDS downloader for K=32.",
+          "accuracy": null,
+          "auroc": null
+        }
+      ]
+    },
+    {
+      "backbone": "resnet50_imagenet",
+      "backbone_name": "ResNet-50 (ImageNet)",
+      "strategy_id": "macenko_linear",
+      "head": "linear_probe",
+      "eval_center": 2,
+      "train_centers": [
+        0,
+        3,
+        4
+      ],
+      "max_feasible_k": 13,
+      "points": [
+        {
+          "k_slides_per_class": 1,
+          "status": "completed",
+          "avg_train_patches": 47.7,
+          "accuracy": {
+            "mean": 0.6445,
+            "std": 0.0953,
+            "values": [
+              0.5292,
+              0.6417,
+              0.7625
+            ]
+          },
+          "auroc": {
+            "mean": 0.7523,
+            "std": 0.0547,
+            "values": [
+              0.7193,
+              0.7083,
+              0.8294
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 2,
+          "status": "completed",
+          "avg_train_patches": 112.7,
+          "accuracy": {
+            "mean": 0.7847,
+            "std": 0.0071,
+            "values": [
+              0.7917,
+              0.7875,
+              0.775
+            ]
+          },
+          "auroc": {
+            "mean": 0.8584,
+            "std": 0.0249,
+            "values": [
+              0.8712,
+              0.8803,
+              0.8236
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 4,
+          "status": "completed",
+          "avg_train_patches": 200.7,
+          "accuracy": {
+            "mean": 0.8194,
+            "std": 0.0104,
+            "values": [
+              0.8167,
+              0.8083,
+              0.8333
+            ]
+          },
+          "auroc": {
+            "mean": 0.9099,
+            "std": 0.0136,
+            "values": [
+              0.9215,
+              0.8908,
+              0.9175
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 8,
+          "status": "completed",
+          "avg_train_patches": 426.3,
+          "accuracy": {
+            "mean": 0.8028,
+            "std": 0.0492,
+            "values": [
+              0.7333,
+              0.8417,
+              0.8333
+            ]
+          },
+          "auroc": {
+            "mean": 0.8837,
+            "std": 0.0368,
+            "values": [
+              0.8367,
+              0.9265,
+              0.888
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 16,
+          "status": "insufficient_slides_in_cohort",
+          "note": "Requires 16 positive & 16 negative slides in source centres (0,3,4); current cohort has 13 pos / 17 neg. Run full 50-slide WILDS downloader for K=16.",
+          "accuracy": null,
+          "auroc": null
+        },
+        {
+          "k_slides_per_class": 32,
+          "status": "insufficient_slides_in_cohort",
+          "note": "Requires 32 positive & 32 negative slides in source centres (0,3,4); current cohort has 13 pos / 17 neg. Run full 50-slide WILDS downloader for K=32.",
+          "accuracy": null,
+          "auroc": null
+        }
+      ]
+    },
+    {
+      "backbone": "resnet50_imagenet",
+      "backbone_name": "ResNet-50 (ImageNet)",
+      "strategy_id": "stain_aug_linear",
+      "head": "linear_probe",
+      "eval_center": 2,
+      "train_centers": [
+        0,
+        3,
+        4
+      ],
+      "max_feasible_k": 13,
+      "points": [
+        {
+          "k_slides_per_class": 1,
+          "status": "completed",
+          "avg_train_patches": 47.7,
+          "accuracy": {
+            "mean": 0.693,
+            "std": 0.0208,
+            "values": [
+              0.6708,
+              0.7208,
+              0.6875
+            ]
+          },
+          "auroc": {
+            "mean": 0.7592,
+            "std": 0.0105,
+            "values": [
+              0.7494,
+              0.7738,
+              0.7544
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 2,
+          "status": "completed",
+          "avg_train_patches": 112.7,
+          "accuracy": {
+            "mean": 0.8583,
+            "std": 0.0325,
+            "values": [
+              0.8792,
+              0.8833,
+              0.8125
+            ]
+          },
+          "auroc": {
+            "mean": 0.9227,
+            "std": 0.0307,
+            "values": [
+              0.9551,
+              0.9317,
+              0.8814
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 4,
+          "status": "completed",
+          "avg_train_patches": 200.7,
+          "accuracy": {
+            "mean": 0.8569,
+            "std": 0.0221,
+            "values": [
+              0.8833,
+              0.8292,
+              0.8583
+            ]
+          },
+          "auroc": {
+            "mean": 0.9334,
+            "std": 0.0117,
+            "values": [
+              0.9467,
+              0.9182,
+              0.9354
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 8,
+          "status": "completed",
+          "avg_train_patches": 426.3,
+          "accuracy": {
+            "mean": 0.8444,
+            "std": 0.0354,
+            "values": [
+              0.7958,
+              0.8792,
+              0.8583
+            ]
+          },
+          "auroc": {
+            "mean": 0.9331,
+            "std": 0.024,
+            "values": [
+              0.9035,
+              0.9624,
+              0.9335
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 16,
+          "status": "insufficient_slides_in_cohort",
+          "note": "Requires 16 positive & 16 negative slides in source centres (0,3,4); current cohort has 13 pos / 17 neg. Run full 50-slide WILDS downloader for K=16.",
+          "accuracy": null,
+          "auroc": null
+        },
+        {
+          "k_slides_per_class": 32,
+          "status": "insufficient_slides_in_cohort",
+          "note": "Requires 32 positive & 32 negative slides in source centres (0,3,4); current cohort has 13 pos / 17 neg. Run full 50-slide WILDS downloader for K=32.",
+          "accuracy": null,
+          "auroc": null
+        }
+      ]
+    },
+    {
+      "backbone": "resnet50_imagenet",
+      "backbone_name": "ResNet-50 (ImageNet)",
+      "strategy_id": "stain_aug_adapter",
+      "head": "adapter",
+      "eval_center": 2,
+      "train_centers": [
+        0,
+        3,
+        4
+      ],
+      "max_feasible_k": 13,
+      "points": [
+        {
+          "k_slides_per_class": 1,
+          "status": "completed",
+          "avg_train_patches": 47.7,
+          "accuracy": {
+            "mean": 0.5792,
+            "std": 0.0515,
+            "values": [
+              0.5083,
+              0.6292,
+              0.6
+            ]
+          },
+          "auroc": {
+            "mean": 0.6572,
+            "std": 0.0638,
+            "values": [
+              0.5673,
+              0.7094,
+              0.6948
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 2,
+          "status": "completed",
+          "avg_train_patches": 112.7,
+          "accuracy": {
+            "mean": 0.7847,
+            "std": 0.0444,
+            "values": [
+              0.7667,
+              0.8458,
+              0.7417
+            ]
+          },
+          "auroc": {
+            "mean": 0.9009,
+            "std": 0.0338,
+            "values": [
+              0.921,
+              0.9285,
+              0.8533
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 4,
+          "status": "completed",
+          "avg_train_patches": 200.7,
+          "accuracy": {
+            "mean": 0.8542,
+            "std": 0.0123,
+            "values": [
+              0.8583,
+              0.8375,
+              0.8667
+            ]
+          },
+          "auroc": {
+            "mean": 0.9296,
+            "std": 0.0114,
+            "values": [
+              0.9451,
+              0.9178,
+              0.9259
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 8,
+          "status": "completed",
+          "avg_train_patches": 426.3,
+          "accuracy": {
+            "mean": 0.8805,
+            "std": 0.0232,
+            "values": [
+              0.8583,
+              0.9125,
+              0.8708
+            ]
+          },
+          "auroc": {
+            "mean": 0.9495,
+            "std": 0.014,
+            "values": [
+              0.9354,
+              0.9686,
+              0.9446
+            ]
+          }
+        },
+        {
+          "k_slides_per_class": 16,
+          "status": "insufficient_slides_in_cohort",
+          "note": "Requires 16 positive & 16 negative slides in source centres (0,3,4); current cohort has 13 pos / 17 neg. Run full 50-slide WILDS downloader for K=16.",
+          "accuracy": null,
+          "auroc": null
+        },
+        {
+          "k_slides_per_class": 32,
+          "status": "insufficient_slides_in_cohort",
+          "note": "Requires 32 positive & 32 negative slides in source centres (0,3,4); current cohort has 13 pos / 17 neg. Run full 50-slide WILDS downloader for K=32.",
+          "accuracy": null,
+          "auroc": null
+        }
+      ]
+    }
+  ],
+  "patch_level_curves": [
+    {
+      "backbone": "phikon",
+      "backbone_name": "Phikon",
+      "strategy_id": "raw_linear",
+      "unit": "patches_per_class",
+      "eval_center": 2,
+      "train_centers": [
+        0,
+        3,
+        4
+      ],
+      "points": [
+        {
+          "k_per_class": 1,
+          "status": "completed",
+          "accuracy": {
+            "mean": 0.5014,
+            "std": 0.0694,
+            "values": [
+              0.575,
+              0.5208,
+              0.4083
+            ]
+          },
+          "auroc": {
+            "mean": 0.5058,
+            "std": 0.113,
+            "values": [
+              0.6571,
+              0.4747,
+              0.3856
+            ]
+          }
+        },
+        {
+          "k_per_class": 2,
+          "status": "completed",
+          "accuracy": {
+            "mean": 0.6389,
+            "std": 0.0769,
+            "values": [
+              0.6292,
+              0.7375,
+              0.55
+            ]
+          },
+          "auroc": {
+            "mean": 0.8783,
+            "std": 0.0243,
+            "values": [
+              0.8829,
+              0.8464,
+              0.9055
+            ]
+          }
+        },
+        {
+          "k_per_class": 4,
+          "status": "completed",
+          "accuracy": {
+            "mean": 0.8069,
+            "std": 0.0277,
+            "values": [
+              0.8458,
+              0.7833,
+              0.7917
+            ]
+          },
+          "auroc": {
+            "mean": 0.9291,
+            "std": 0.0178,
+            "values": [
+              0.9353,
+              0.9471,
+              0.9048
+            ]
+          }
+        },
+        {
+          "k_per_class": 8,
+          "status": "completed",
+          "accuracy": {
+            "mean": 0.8181,
+            "std": 0.0676,
+            "values": [
+              0.725,
+              0.8833,
+              0.8458
+            ]
+          },
+          "auroc": {
+            "mean": 0.9488,
+            "std": 0.0123,
+            "values": [
+              0.9472,
+              0.9647,
+              0.9346
+            ]
+          }
+        },
+        {
+          "k_per_class": 16,
+          "status": "completed",
+          "accuracy": {
+            "mean": 0.8792,
+            "std": 0.0312,
+            "values": [
+              0.8375,
+              0.9125,
+              0.8875
+            ]
+          },
+          "auroc": {
+            "mean": 0.9573,
+            "std": 0.0288,
+            "values": [
+              0.9167,
+              0.9808,
+              0.9744
+            ]
+          }
+        },
+        {
+          "k_per_class": 32,
+          "status": "completed",
+          "accuracy": {
+            "mean": 0.8806,
+            "std": 0.0406,
+            "values": [
+              0.8958,
+              0.9208,
+              0.825
+            ]
+          },
+          "auroc": {
+            "mean": 0.9776,
+            "std": 0.0089,
+            "values": [
+              0.9901,
+              0.9706,
+              0.9721
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "backbone": "phikon",
+      "backbone_name": "Phikon",
+      "strategy_id": "macenko_linear",
+      "unit": "patches_per_class",
+      "eval_center": 2,
+      "train_centers": [
+        0,
+        3,
+        4
+      ],
+      "points": [
+        {
+          "k_per_class": 1,
+          "status": "completed",
+          "accuracy": {
+            "mean": 0.5556,
+            "std": 0.1401,
+            "values": [
+              0.3583,
+              0.6708,
+              0.6375
+            ]
+          },
+          "auroc": {
+            "mean": 0.5931,
+            "std": 0.1873,
+            "values": [
+              0.3283,
+              0.7192,
+              0.7318
+            ]
+          }
+        },
+        {
+          "k_per_class": 2,
+          "status": "completed",
+          "accuracy": {
+            "mean": 0.675,
+            "std": 0.0557,
+            "values": [
+              0.6,
+              0.7333,
+              0.6917
+            ]
+          },
+          "auroc": {
+            "mean": 0.8026,
+            "std": 0.0831,
+            "values": [
+              0.6877,
+              0.8387,
+              0.8814
+            ]
+          }
+        },
+        {
+          "k_per_class": 4,
+          "status": "completed",
+          "accuracy": {
+            "mean": 0.6389,
+            "std": 0.0758,
+            "values": [
+              0.7458,
+              0.5917,
+              0.5792
+            ]
+          },
+          "auroc": {
+            "mean": 0.7374,
+            "std": 0.0322,
+            "values": [
+              0.7803,
+              0.729,
+              0.7028
+            ]
+          }
+        },
+        {
+          "k_per_class": 8,
+          "status": "completed",
+          "accuracy": {
+            "mean": 0.7236,
+            "std": 0.0906,
+            "values": [
+              0.7958,
+              0.5958,
+              0.7792
+            ]
+          },
+          "auroc": {
+            "mean": 0.8863,
+            "std": 0.0358,
+            "values": [
+              0.9334,
+              0.8467,
+              0.8788
+            ]
+          }
+        },
+        {
+          "k_per_class": 16,
+          "status": "completed",
+          "accuracy": {
+            "mean": 0.7292,
+            "std": 0.0636,
+            "values": [
+              0.6458,
+              0.8,
+              0.7417
+            ]
+          },
+          "auroc": {
+            "mean": 0.8514,
+            "std": 0.0328,
+            "values": [
+              0.805,
+              0.8737,
+              0.8756
+            ]
+          }
+        },
+        {
+          "k_per_class": 32,
+          "status": "completed",
+          "accuracy": {
+            "mean": 0.8417,
+            "std": 0.053,
+            "values": [
+              0.8792,
+              0.8792,
+              0.7667
+            ]
+          },
+          "auroc": {
+            "mean": 0.9436,
+            "std": 0.0214,
+            "values": [
+              0.9598,
+              0.9578,
+              0.9133
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "backbone": "resnet50_imagenet",
+      "backbone_name": "ResNet-50 (ImageNet)",
+      "strategy_id": "raw_linear",
+      "unit": "patches_per_class",
+      "eval_center": 2,
+      "train_centers": [
+        0,
+        3,
+        4
+      ],
+      "points": [
+        {
+          "k_per_class": 1,
+          "status": "completed",
+          "accuracy": {
+            "mean": 0.5278,
+            "std": 0.033,
+            "values": [
+              0.5375,
+              0.4833,
+              0.5625
+            ]
+          },
+          "auroc": {
+            "mean": 0.5814,
+            "std": 0.103,
+            "values": [
+              0.5547,
+              0.4708,
+              0.7188
+            ]
+          }
+        },
+        {
+          "k_per_class": 2,
+          "status": "completed",
+          "accuracy": {
+            "mean": 0.5514,
+            "std": 0.1071,
+            "values": [
+              0.4,
+              0.625,
+              0.6292
+            ]
+          },
+          "auroc": {
+            "mean": 0.5383,
+            "std": 0.1184,
+            "values": [
+              0.3728,
+              0.599,
+              0.6431
+            ]
+          }
+        },
+        {
+          "k_per_class": 4,
+          "status": "completed",
+          "accuracy": {
+            "mean": 0.5653,
+            "std": 0.0527,
+            "values": [
+              0.6292,
+              0.5,
+              0.5667
+            ]
+          },
+          "auroc": {
+            "mean": 0.4993,
+            "std": 0.0817,
+            "values": [
+              0.6127,
+              0.4233,
+              0.4619
+            ]
+          }
+        },
+        {
+          "k_per_class": 8,
+          "status": "completed",
+          "accuracy": {
+            "mean": 0.6694,
+            "std": 0.0919,
+            "values": [
+              0.7792,
+              0.675,
+              0.5542
+            ]
+          },
+          "auroc": {
+            "mean": 0.6733,
+            "std": 0.1309,
+            "values": [
+              0.8244,
+              0.6904,
+              0.5051
+            ]
+          }
+        },
+        {
+          "k_per_class": 16,
+          "status": "completed",
+          "accuracy": {
+            "mean": 0.6653,
+            "std": 0.0801,
+            "values": [
+              0.5708,
+              0.6583,
+              0.7667
+            ]
+          },
+          "auroc": {
+            "mean": 0.6501,
+            "std": 0.1367,
+            "values": [
+              0.5085,
+              0.6069,
+              0.8349
+            ]
+          }
+        },
+        {
+          "k_per_class": 32,
+          "status": "completed",
+          "accuracy": {
+            "mean": 0.7986,
+            "std": 0.0439,
+            "values": [
+              0.8583,
+              0.7833,
+              0.7542
+            ]
+          },
+          "auroc": {
+            "mean": 0.8786,
+            "std": 0.0269,
+            "values": [
+              0.8907,
+              0.9038,
+              0.8414
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "backbone": "densenet121_imagenet",
+      "backbone_name": "DenseNet-121 (ImageNet)",
+      "strategy_id": "raw_linear",
+      "unit": "patches_per_class",
+      "eval_center": 2,
+      "train_centers": [
+        0,
+        3,
+        4
+      ],
+      "points": [
+        {
+          "k_per_class": 1,
+          "status": "completed",
+          "accuracy": {
+            "mean": 0.5556,
+            "std": 0.0919,
+            "values": [
+              0.4708,
+              0.6833,
+              0.5125
+            ]
+          },
+          "auroc": {
+            "mean": 0.5293,
+            "std": 0.1094,
+            "values": [
+              0.4613,
+              0.6837,
+              0.443
+            ]
+          }
+        },
+        {
+          "k_per_class": 2,
+          "status": "completed",
+          "accuracy": {
+            "mean": 0.7486,
+            "std": 0.1294,
+            "values": [
+              0.5708,
+              0.875,
+              0.8
+            ]
+          },
+          "auroc": {
+            "mean": 0.7191,
+            "std": 0.2613,
+            "values": [
+              0.3557,
+              0.9586,
+              0.843
+            ]
+          }
+        },
+        {
+          "k_per_class": 4,
+          "status": "completed",
+          "accuracy": {
+            "mean": 0.6861,
+            "std": 0.1012,
+            "values": [
+              0.8,
+              0.5542,
+              0.7042
+            ]
+          },
+          "auroc": {
+            "mean": 0.7593,
+            "std": 0.1366,
+            "values": [
+              0.8998,
+              0.5742,
+              0.804
+            ]
+          }
+        },
+        {
+          "k_per_class": 8,
+          "status": "completed",
+          "accuracy": {
+            "mean": 0.7819,
+            "std": 0.0579,
+            "values": [
+              0.8542,
+              0.7792,
+              0.7125
+            ]
+          },
+          "auroc": {
+            "mean": 0.8864,
+            "std": 0.031,
+            "values": [
+              0.9204,
+              0.8934,
+              0.8453
+            ]
+          }
+        },
+        {
+          "k_per_class": 16,
+          "status": "completed",
+          "accuracy": {
+            "mean": 0.7597,
+            "std": 0.1043,
+            "values": [
+              0.625,
+              0.775,
+              0.8792
+            ]
+          },
+          "auroc": {
+            "mean": 0.8626,
+            "std": 0.0756,
+            "values": [
+              0.7647,
+              0.8747,
+              0.9485
+            ]
+          }
+        },
+        {
+          "k_per_class": 32,
+          "status": "completed",
+          "accuracy": {
+            "mean": 0.8167,
+            "std": 0.0602,
+            "values": [
+              0.8958,
+              0.75,
+              0.8042
+            ]
+          },
+          "auroc": {
+            "mean": 0.9227,
+            "std": 0.0209,
+            "values": [
+              0.9451,
+              0.9281,
+              0.8949
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

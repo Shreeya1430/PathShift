@@ -1,0 +1,9 @@
+{
+  "manifest": "532de5ed713f082024746417db553c0323e3806234fa1263f815ed7754f83789",
+  "phikon/raw.npz": "670c5fb80918bf327c91ab80daeb78aef32e53b000c0ec0364685c38c2532582",
+  "resnet50_imagenet/raw.npz": "920b5edbdb9563db2f09a322407f5523deeadeff0565de642bd709c4ccbca6e1",
+  "densenet121_imagenet/stain_aug.npz": "59dab1ea58b289cfee3e640731774f9cd11fb621bd3e9e599fa045a41f2815ff",
+  "densenet121_imagenet/raw.npz": "e23a05ee29353b8f837755eacd0248f14a7731df49c7285dbc1838d5eb32b5b9",
+  "resnet50_imagenet/stain_aug.npz": "4a497f74b5fda1a7b36fcfdca0ec8ba5d1aaa12ebc687326189c3ece5ba16a73",
+  "phikon/stain_aug.npz": "38aafe3001d48905e0df76497468def794aa6fee25527ce46cedd62b94cfd88d"
+}

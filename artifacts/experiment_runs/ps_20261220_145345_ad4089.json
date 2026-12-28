@@ -1,0 +1,86 @@
+{
+  "exp_id": "ps_20261220_145345_ad4089",
+  "name": "phikon_adapter_loco",
+  "description": "Owkin Phikon (open-access ViT-B/16 pathology FM) + Residual Bottleneck Adapter under LOCO shift",
+  "timestamp_utc": "2026-12-20T14:53:45.780752+00:00",
+  "status": "completed",
+  "command": "C:\\Pathology_Foundation_Model\\ml\\run_experiment.py --config configs/phikon_adapter.yaml",
+  "config": {
+    "backbone": "phikon",
+    "backbone_name": "Phikon",
+    "head": "adapter",
+    "stain_strategy": "raw",
+    "use_stain_aug": false,
+    "split_mode": "loco",
+    "target_center": 4,
+    "few_shot_k": null,
+    "seed": 42,
+    "C": 0.5,
+    "bottleneck_dim": 128,
+    "epochs": 30,
+    "lr": 0.001
+  },
+  "logs": [
+    "[14:53:45] Starting experiment ps_20261220_145345_ad4089 (phikon / adapter / stain=raw / aug=False)",
+    "[14:53:45] Loaded 1200 real WILDS-Camelyon17 patches & (1200, 768) embeddings from raw.npz",
+    "[14:53:45] Leakage barrier verified: 0 shared groups across ['center', 'patient', 'slide']",
+    "[14:53:45] Training Residual Bottleneck Adapter (dim=128, epochs=30, lr=0.001, seed=42) ...",
+    "[14:54:05] Adapter finished: final_loss=0.00011, trainable_params=201346",
+    "[14:54:05] COMPLETED in 19.58s -> Centre 4 Acc=0.9250 | AUROC=0.9874 | F1=0.9189 | ECE=0.0922"
+  ],
+  "metrics": {
+    "accuracy": 0.925,
+    "auroc": 0.9874,
+    "f1": 0.9189,
+    "ece": 0.0922,
+    "n_eval_patches": 240,
+    "n_train_patches": 960
+  },
+  "confusion_matrix": {
+    "labels": [
+      "non-tumor",
+      "tumor"
+    ],
+    "matrix": [
+      [
+        120,
+        0
+      ],
+      [
+        18,
+        102
+      ]
+    ],
+    "tn": 120,
+    "fp": 0,
+    "fn": 18,
+    "tp": 102
+  },
+  "leakage_check": {
+    "verified": true,
+    "group_cols": [
+      "center",
+      "patient",
+      "slide"
+    ],
+    "n_train_groups": 40,
+    "n_eval_groups": 10,
+    "overlap_count": 0
+  },
+  "runtime_seconds": 19.58,
+  "error": null,
+  "sampling": {
+    "mode": "full_split",
+    "n_train_patches": 960
+  },
+  "eval_center": 4,
+  "eval_center_name": "Centre 4",
+  "train_centers": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "trainable_params": 201346,
+  "output_path": "artifacts\\experiment_runs\\ps_20261220_145345_ad4089.json"
+}

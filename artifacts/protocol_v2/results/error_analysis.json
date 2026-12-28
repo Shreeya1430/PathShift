@@ -1,0 +1,830 @@
+{
+  "metadata": {
+    "protocol_version": 2,
+    "split_info": {
+      "train_centers": [
+        0,
+        3,
+        4
+      ],
+      "val_centers": [
+        1
+      ],
+      "test_centers": [
+        2
+      ],
+      "counts": {
+        "train": 581,
+        "id_val": 139,
+        "val": 240,
+        "test": 240
+      },
+      "source": "HF pilot",
+      "status": "patch_disjoint_ood_patient_disjoint"
+    },
+    "slide_supervision": "stages.csv, ITC positive, no instance loss",
+    "mil_status": "unavailable: insufficient classes in training slides",
+    "timestamp_utc": "2026-12-26T16:08:39.723394+00:00",
+    "command": "python -m ml.experiments.run_experiments --backbones phikon resnet50_imagenet densenet121_imagenet --seeds 42 123 2024",
+    "elapsed_seconds": 438.84,
+    "seeds": [
+      42,
+      123,
+      2024
+    ],
+    "few_shot_k_values": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "available_backbones": [
+      "phikon",
+      "resnet50_imagenet",
+      "densenet121_imagenet"
+    ],
+    "skipped_backbones": [
+      {
+        "backbone": "uni",
+        "status": "gated_requires_token",
+        "reason": "Gated model (MahmoodLab/UNI). Requires institutional-email approval on HuggingFace and HF_TOKEN env var."
+      },
+      {
+        "backbone": "conch",
+        "status": "gated_requires_token",
+        "reason": "Gated model (MahmoodLab/CONCH). Requires institutional-email approval on HuggingFace and HF_TOKEN env var."
+      }
+    ],
+    "saved_live_models": [
+      {
+        "backbone": "phikon",
+        "strategy_id": "raw_linear",
+        "head": "linear_probe",
+        "train_mode": "raw",
+        "eval_mode": "raw",
+        "checkpoint": "checkpoints\\phikon\\raw_linear.pkl"
+      },
+      {
+        "backbone": "phikon",
+        "strategy_id": "stain_aug_linear",
+        "head": "linear_probe",
+        "train_mode": "raw",
+        "eval_mode": "raw",
+        "checkpoint": "checkpoints\\phikon\\stain_aug_linear.pkl"
+      },
+      {
+        "backbone": "phikon",
+        "strategy_id": "raw_adapter",
+        "head": "adapter",
+        "train_mode": "raw",
+        "eval_mode": "raw",
+        "checkpoint": "checkpoints\\phikon\\raw_adapter.pt"
+      },
+      {
+        "backbone": "phikon",
+        "strategy_id": "stain_aug_adapter",
+        "head": "adapter",
+        "train_mode": "raw",
+        "eval_mode": "raw",
+        "checkpoint": "checkpoints\\phikon\\stain_aug_adapter.pt"
+      },
+      {
+        "backbone": "resnet50_imagenet",
+        "strategy_id": "raw_linear",
+        "head": "linear_probe",
+        "train_mode": "raw",
+        "eval_mode": "raw",
+        "checkpoint": "checkpoints\\resnet50_imagenet\\raw_linear.pkl"
+      },
+      {
+        "backbone": "resnet50_imagenet",
+        "strategy_id": "stain_aug_linear",
+        "head": "linear_probe",
+        "train_mode": "raw",
+        "eval_mode": "raw",
+        "checkpoint": "checkpoints\\resnet50_imagenet\\stain_aug_linear.pkl"
+      },
+      {
+        "backbone": "resnet50_imagenet",
+        "strategy_id": "raw_adapter",
+        "head": "adapter",
+        "train_mode": "raw",
+        "eval_mode": "raw",
+        "checkpoint": "checkpoints\\resnet50_imagenet\\raw_adapter.pt"
+      },
+      {
+        "backbone": "resnet50_imagenet",
+        "strategy_id": "stain_aug_adapter",
+        "head": "adapter",
+        "train_mode": "raw",
+        "eval_mode": "raw",
+        "checkpoint": "checkpoints\\resnet50_imagenet\\stain_aug_adapter.pt"
+      },
+      {
+        "backbone": "densenet121_imagenet",
+        "strategy_id": "raw_linear",
+        "head": "linear_probe",
+        "train_mode": "raw",
+        "eval_mode": "raw",
+        "checkpoint": "checkpoints\\densenet121_imagenet\\raw_linear.pkl"
+      },
+      {
+        "backbone": "densenet121_imagenet",
+        "strategy_id": "stain_aug_linear",
+        "head": "linear_probe",
+        "train_mode": "raw",
+        "eval_mode": "raw",
+        "checkpoint": "checkpoints\\densenet121_imagenet\\stain_aug_linear.pkl"
+      },
+      {
+        "backbone": "densenet121_imagenet",
+        "strategy_id": "raw_adapter",
+        "head": "adapter",
+        "train_mode": "raw",
+        "eval_mode": "raw",
+        "checkpoint": "checkpoints\\densenet121_imagenet\\raw_adapter.pt"
+      },
+      {
+        "backbone": "densenet121_imagenet",
+        "strategy_id": "stain_aug_adapter",
+        "head": "adapter",
+        "train_mode": "raw",
+        "eval_mode": "raw",
+        "checkpoint": "checkpoints\\densenet121_imagenet\\stain_aug_adapter.pt"
+      }
+    ],
+    "cohort_patches": 1200,
+    "cohort_slides": 50,
+    "cohort_centres": 5,
+    "leakage_verified": true
+  },
+  "diagnostics": {
+    "phikon__raw_linear": {
+      "backbone": "phikon",
+      "strategy_id": "raw_linear",
+      "test_center": 2,
+      "n_test_patches": 240,
+      "n_false_positives": 2,
+      "n_false_negatives": 10,
+      "n_true_positives": 110,
+      "n_true_negatives": 118,
+      "top_false_positives": [
+        {
+          "image_id": 275227,
+          "filename": "c2_s21_id275227.png",
+          "slide": 21,
+          "patient": 41,
+          "prob_tumor": 0.7466
+        },
+        {
+          "image_id": 275214,
+          "filename": "c2_s28_id275214.png",
+          "slide": 28,
+          "patient": 51,
+          "prob_tumor": 0.6967
+        }
+      ],
+      "top_false_negatives": [
+        {
+          "image_id": 86672,
+          "filename": "c2_s29_id86672.png",
+          "slide": 29,
+          "patient": 52,
+          "prob_tumor": 0.007
+        },
+        {
+          "image_id": 47644,
+          "filename": "c2_s22_id47644.png",
+          "slide": 22,
+          "patient": 42,
+          "prob_tumor": 0.0146
+        },
+        {
+          "image_id": 47731,
+          "filename": "c2_s22_id47731.png",
+          "slide": 22,
+          "patient": 42,
+          "prob_tumor": 0.1038
+        },
+        {
+          "image_id": 47697,
+          "filename": "c2_s22_id47697.png",
+          "slide": 22,
+          "patient": 42,
+          "prob_tumor": 0.1161
+        },
+        {
+          "image_id": 86713,
+          "filename": "c2_s29_id86713.png",
+          "slide": 29,
+          "patient": 52,
+          "prob_tumor": 0.1192
+        },
+        {
+          "image_id": 86654,
+          "filename": "c2_s29_id86654.png",
+          "slide": 29,
+          "patient": 52,
+          "prob_tumor": 0.2385
+        },
+        {
+          "image_id": 47675,
+          "filename": "c2_s22_id47675.png",
+          "slide": 22,
+          "patient": 42,
+          "prob_tumor": 0.3192
+        },
+        {
+          "image_id": 86670,
+          "filename": "c2_s29_id86670.png",
+          "slide": 29,
+          "patient": 52,
+          "prob_tumor": 0.3466
+        }
+      ]
+    },
+    "phikon__stain_aug_adapter": {
+      "backbone": "phikon",
+      "strategy_id": "stain_aug_adapter",
+      "test_center": 2,
+      "n_test_patches": 240,
+      "n_false_positives": 1,
+      "n_false_negatives": 18,
+      "n_true_positives": 102,
+      "n_true_negatives": 119,
+      "top_false_positives": [
+        {
+          "image_id": 275214,
+          "filename": "c2_s28_id275214.png",
+          "slide": 28,
+          "patient": 51,
+          "prob_tumor": 0.6581
+        }
+      ],
+      "top_false_negatives": [
+        {
+          "image_id": 86672,
+          "filename": "c2_s29_id86672.png",
+          "slide": 29,
+          "patient": 52,
+          "prob_tumor": 0.0002
+        },
+        {
+          "image_id": 47644,
+          "filename": "c2_s22_id47644.png",
+          "slide": 22,
+          "patient": 42,
+          "prob_tumor": 0.0003
+        },
+        {
+          "image_id": 47731,
+          "filename": "c2_s22_id47731.png",
+          "slide": 22,
+          "patient": 42,
+          "prob_tumor": 0.0029
+        },
+        {
+          "image_id": 47697,
+          "filename": "c2_s22_id47697.png",
+          "slide": 22,
+          "patient": 42,
+          "prob_tumor": 0.0074
+        },
+        {
+          "image_id": 47710,
+          "filename": "c2_s22_id47710.png",
+          "slide": 22,
+          "patient": 42,
+          "prob_tumor": 0.0176
+        },
+        {
+          "image_id": 86713,
+          "filename": "c2_s29_id86713.png",
+          "slide": 29,
+          "patient": 52,
+          "prob_tumor": 0.0305
+        },
+        {
+          "image_id": 47692,
+          "filename": "c2_s22_id47692.png",
+          "slide": 22,
+          "patient": 42,
+          "prob_tumor": 0.0417
+        },
+        {
+          "image_id": 47727,
+          "filename": "c2_s22_id47727.png",
+          "slide": 22,
+          "patient": 42,
+          "prob_tumor": 0.0698
+        }
+      ]
+    },
+    "resnet50_imagenet__raw_linear": {
+      "backbone": "resnet50_imagenet",
+      "strategy_id": "raw_linear",
+      "test_center": 2,
+      "n_test_patches": 240,
+      "n_false_positives": 24,
+      "n_false_negatives": 16,
+      "n_true_positives": 104,
+      "n_true_negatives": 96,
+      "top_false_positives": [
+        {
+          "image_id": 275172,
+          "filename": "c2_s24_id275172.png",
+          "slide": 24,
+          "patient": 45,
+          "prob_tumor": 1.0
+        },
+        {
+          "image_id": 275227,
+          "filename": "c2_s21_id275227.png",
+          "slide": 21,
+          "patient": 41,
+          "prob_tumor": 1.0
+        },
+        {
+          "image_id": 275197,
+          "filename": "c2_s21_id275197.png",
+          "slide": 21,
+          "patient": 41,
+          "prob_tumor": 0.9995
+        },
+        {
+          "image_id": 275188,
+          "filename": "c2_s21_id275188.png",
+          "slide": 21,
+          "patient": 41,
+          "prob_tumor": 0.9911
+        },
+        {
+          "image_id": 275196,
+          "filename": "c2_s29_id275196.png",
+          "slide": 29,
+          "patient": 52,
+          "prob_tumor": 0.986
+        },
+        {
+          "image_id": 275231,
+          "filename": "c2_s27_id275231.png",
+          "slide": 27,
+          "patient": 48,
+          "prob_tumor": 0.9759
+        },
+        {
+          "image_id": 275158,
+          "filename": "c2_s24_id275158.png",
+          "slide": 24,
+          "patient": 45,
+          "prob_tumor": 0.973
+        },
+        {
+          "image_id": 290206,
+          "filename": "c2_s20_id290206.png",
+          "slide": 20,
+          "patient": 40,
+          "prob_tumor": 0.9688
+        }
+      ],
+      "top_false_negatives": [
+        {
+          "image_id": 47692,
+          "filename": "c2_s22_id47692.png",
+          "slide": 22,
+          "patient": 42,
+          "prob_tumor": 0.0
+        },
+        {
+          "image_id": 47731,
+          "filename": "c2_s22_id47731.png",
+          "slide": 22,
+          "patient": 42,
+          "prob_tumor": 0.0006
+        },
+        {
+          "image_id": 76668,
+          "filename": "c2_s28_id76668.png",
+          "slide": 28,
+          "patient": 51,
+          "prob_tumor": 0.0025
+        },
+        {
+          "image_id": 47726,
+          "filename": "c2_s22_id47726.png",
+          "slide": 22,
+          "patient": 42,
+          "prob_tumor": 0.0062
+        },
+        {
+          "image_id": 47697,
+          "filename": "c2_s22_id47697.png",
+          "slide": 22,
+          "patient": 42,
+          "prob_tumor": 0.0174
+        },
+        {
+          "image_id": 47710,
+          "filename": "c2_s22_id47710.png",
+          "slide": 22,
+          "patient": 42,
+          "prob_tumor": 0.0281
+        },
+        {
+          "image_id": 47703,
+          "filename": "c2_s22_id47703.png",
+          "slide": 22,
+          "patient": 42,
+          "prob_tumor": 0.1012
+        },
+        {
+          "image_id": 47663,
+          "filename": "c2_s22_id47663.png",
+          "slide": 22,
+          "patient": 42,
+          "prob_tumor": 0.1071
+        }
+      ]
+    },
+    "resnet50_imagenet__stain_aug_adapter": {
+      "backbone": "resnet50_imagenet",
+      "strategy_id": "stain_aug_adapter",
+      "test_center": 2,
+      "n_test_patches": 240,
+      "n_false_positives": 9,
+      "n_false_negatives": 17,
+      "n_true_positives": 103,
+      "n_true_negatives": 111,
+      "top_false_positives": [
+        {
+          "image_id": 275158,
+          "filename": "c2_s24_id275158.png",
+          "slide": 24,
+          "patient": 45,
+          "prob_tumor": 1.0
+        },
+        {
+          "image_id": 275181,
+          "filename": "c2_s29_id275181.png",
+          "slide": 29,
+          "patient": 52,
+          "prob_tumor": 0.9982
+        },
+        {
+          "image_id": 275172,
+          "filename": "c2_s24_id275172.png",
+          "slide": 24,
+          "patient": 45,
+          "prob_tumor": 0.9743
+        },
+        {
+          "image_id": 275191,
+          "filename": "c2_s29_id275191.png",
+          "slide": 29,
+          "patient": 52,
+          "prob_tumor": 0.9722
+        },
+        {
+          "image_id": 275156,
+          "filename": "c2_s24_id275156.png",
+          "slide": 24,
+          "patient": 45,
+          "prob_tumor": 0.8254
+        },
+        {
+          "image_id": 275167,
+          "filename": "c2_s28_id275167.png",
+          "slide": 28,
+          "patient": 51,
+          "prob_tumor": 0.8205
+        },
+        {
+          "image_id": 275229,
+          "filename": "c2_s27_id275229.png",
+          "slide": 27,
+          "patient": 48,
+          "prob_tumor": 0.8123
+        },
+        {
+          "image_id": 290206,
+          "filename": "c2_s20_id290206.png",
+          "slide": 20,
+          "patient": 40,
+          "prob_tumor": 0.7484
+        }
+      ],
+      "top_false_negatives": [
+        {
+          "image_id": 47663,
+          "filename": "c2_s22_id47663.png",
+          "slide": 22,
+          "patient": 42,
+          "prob_tumor": 0.0
+        },
+        {
+          "image_id": 86652,
+          "filename": "c2_s29_id86652.png",
+          "slide": 29,
+          "patient": 52,
+          "prob_tumor": 0.0004
+        },
+        {
+          "image_id": 86672,
+          "filename": "c2_s29_id86672.png",
+          "slide": 29,
+          "patient": 52,
+          "prob_tumor": 0.0005
+        },
+        {
+          "image_id": 47660,
+          "filename": "c2_s22_id47660.png",
+          "slide": 22,
+          "patient": 42,
+          "prob_tumor": 0.0217
+        },
+        {
+          "image_id": 56684,
+          "filename": "c2_s28_id56684.png",
+          "slide": 28,
+          "patient": 51,
+          "prob_tumor": 0.0442
+        },
+        {
+          "image_id": 66674,
+          "filename": "c2_s28_id66674.png",
+          "slide": 28,
+          "patient": 51,
+          "prob_tumor": 0.055
+        },
+        {
+          "image_id": 47731,
+          "filename": "c2_s22_id47731.png",
+          "slide": 22,
+          "patient": 42,
+          "prob_tumor": 0.0925
+        },
+        {
+          "image_id": 86713,
+          "filename": "c2_s29_id86713.png",
+          "slide": 29,
+          "patient": 52,
+          "prob_tumor": 0.0949
+        }
+      ]
+    },
+    "densenet121_imagenet__raw_linear": {
+      "backbone": "densenet121_imagenet",
+      "strategy_id": "raw_linear",
+      "test_center": 2,
+      "n_test_patches": 240,
+      "n_false_positives": 24,
+      "n_false_negatives": 13,
+      "n_true_positives": 107,
+      "n_true_negatives": 96,
+      "top_false_positives": [
+        {
+          "image_id": 275238,
+          "filename": "c2_s25_id275238.png",
+          "slide": 25,
+          "patient": 46,
+          "prob_tumor": 0.9999
+        },
+        {
+          "image_id": 275192,
+          "filename": "c2_s27_id275192.png",
+          "slide": 27,
+          "patient": 48,
+          "prob_tumor": 0.9994
+        },
+        {
+          "image_id": 275172,
+          "filename": "c2_s24_id275172.png",
+          "slide": 24,
+          "patient": 45,
+          "prob_tumor": 0.9992
+        },
+        {
+          "image_id": 275186,
+          "filename": "c2_s24_id275186.png",
+          "slide": 24,
+          "patient": 45,
+          "prob_tumor": 0.9989
+        },
+        {
+          "image_id": 275156,
+          "filename": "c2_s24_id275156.png",
+          "slide": 24,
+          "patient": 45,
+          "prob_tumor": 0.9983
+        },
+        {
+          "image_id": 275246,
+          "filename": "c2_s24_id275246.png",
+          "slide": 24,
+          "patient": 45,
+          "prob_tumor": 0.9969
+        },
+        {
+          "image_id": 275155,
+          "filename": "c2_s24_id275155.png",
+          "slide": 24,
+          "patient": 45,
+          "prob_tumor": 0.9925
+        },
+        {
+          "image_id": 275206,
+          "filename": "c2_s27_id275206.png",
+          "slide": 27,
+          "patient": 48,
+          "prob_tumor": 0.9857
+        }
+      ],
+      "top_false_negatives": [
+        {
+          "image_id": 47739,
+          "filename": "c2_s22_id47739.png",
+          "slide": 22,
+          "patient": 42,
+          "prob_tumor": 0.0001
+        },
+        {
+          "image_id": 47727,
+          "filename": "c2_s22_id47727.png",
+          "slide": 22,
+          "patient": 42,
+          "prob_tumor": 0.0008
+        },
+        {
+          "image_id": 86713,
+          "filename": "c2_s29_id86713.png",
+          "slide": 29,
+          "patient": 52,
+          "prob_tumor": 0.0202
+        },
+        {
+          "image_id": 47731,
+          "filename": "c2_s22_id47731.png",
+          "slide": 22,
+          "patient": 42,
+          "prob_tumor": 0.0359
+        },
+        {
+          "image_id": 47697,
+          "filename": "c2_s22_id47697.png",
+          "slide": 22,
+          "patient": 42,
+          "prob_tumor": 0.1027
+        },
+        {
+          "image_id": 47726,
+          "filename": "c2_s22_id47726.png",
+          "slide": 22,
+          "patient": 42,
+          "prob_tumor": 0.1253
+        },
+        {
+          "image_id": 86673,
+          "filename": "c2_s29_id86673.png",
+          "slide": 29,
+          "patient": 52,
+          "prob_tumor": 0.196
+        },
+        {
+          "image_id": 47686,
+          "filename": "c2_s22_id47686.png",
+          "slide": 22,
+          "patient": 42,
+          "prob_tumor": 0.2119
+        }
+      ]
+    },
+    "densenet121_imagenet__stain_aug_adapter": {
+      "backbone": "densenet121_imagenet",
+      "strategy_id": "stain_aug_adapter",
+      "test_center": 2,
+      "n_test_patches": 240,
+      "n_false_positives": 10,
+      "n_false_negatives": 24,
+      "n_true_positives": 96,
+      "n_true_negatives": 110,
+      "top_false_positives": [
+        {
+          "image_id": 275238,
+          "filename": "c2_s25_id275238.png",
+          "slide": 25,
+          "patient": 46,
+          "prob_tumor": 1.0
+        },
+        {
+          "image_id": 275172,
+          "filename": "c2_s24_id275172.png",
+          "slide": 24,
+          "patient": 45,
+          "prob_tumor": 0.9998
+        },
+        {
+          "image_id": 275155,
+          "filename": "c2_s24_id275155.png",
+          "slide": 24,
+          "patient": 45,
+          "prob_tumor": 0.9711
+        },
+        {
+          "image_id": 275156,
+          "filename": "c2_s24_id275156.png",
+          "slide": 24,
+          "patient": 45,
+          "prob_tumor": 0.94
+        },
+        {
+          "image_id": 275158,
+          "filename": "c2_s24_id275158.png",
+          "slide": 24,
+          "patient": 45,
+          "prob_tumor": 0.9083
+        },
+        {
+          "image_id": 275192,
+          "filename": "c2_s27_id275192.png",
+          "slide": 27,
+          "patient": 48,
+          "prob_tumor": 0.906
+        },
+        {
+          "image_id": 275186,
+          "filename": "c2_s24_id275186.png",
+          "slide": 24,
+          "patient": 45,
+          "prob_tumor": 0.903
+        },
+        {
+          "image_id": 275206,
+          "filename": "c2_s27_id275206.png",
+          "slide": 27,
+          "patient": 48,
+          "prob_tumor": 0.8247
+        }
+      ],
+      "top_false_negatives": [
+        {
+          "image_id": 47739,
+          "filename": "c2_s22_id47739.png",
+          "slide": 22,
+          "patient": 42,
+          "prob_tumor": 0.0
+        },
+        {
+          "image_id": 47727,
+          "filename": "c2_s22_id47727.png",
+          "slide": 22,
+          "patient": 42,
+          "prob_tumor": 0.0
+        },
+        {
+          "image_id": 47731,
+          "filename": "c2_s22_id47731.png",
+          "slide": 22,
+          "patient": 42,
+          "prob_tumor": 0.0
+        },
+        {
+          "image_id": 47697,
+          "filename": "c2_s22_id47697.png",
+          "slide": 22,
+          "patient": 42,
+          "prob_tumor": 0.0001
+        },
+        {
+          "image_id": 86713,
+          "filename": "c2_s29_id86713.png",
+          "slide": 29,
+          "patient": 52,
+          "prob_tumor": 0.0001
+        },
+        {
+          "image_id": 86672,
+          "filename": "c2_s29_id86672.png",
+          "slide": 29,
+          "patient": 52,
+          "prob_tumor": 0.0003
+        },
+        {
+          "image_id": 86673,
+          "filename": "c2_s29_id86673.png",
+          "slide": 29,
+          "patient": 52,
+          "prob_tumor": 0.0004
+        },
+        {
+          "image_id": 86670,
+          "filename": "c2_s29_id86670.png",
+          "slide": 29,
+          "patient": 52,
+          "prob_tumor": 0.0012
+        }
+      ]
+    }
+  }
+}

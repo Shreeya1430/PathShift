@@ -1,0 +1,36 @@
+{
+  "None": {
+    "densenet121_imagenet": {
+      "macenko_norm": {
+        "identity": "22030fc6b40b8fd492cbd18158b81af43b2abda652bf02d09b173429004f70b9",
+        "held_out": null,
+        "status": "completed",
+        "backbone": "densenet121_imagenet",
+        "stain_mode": "macenko_norm",
+        "n_patches": 1200,
+        "embedding_dim": 1024,
+        "device": "cpu",
+        "batch_size": 16,
+        "elapsed_seconds": 179.71,
+        "mean_l2_norm": 22.3107,
+        "aug_seed": null,
+        "command": "C:\\Pathology_Foundation_Model\\ml\\experiments\\extract_features.py --official-only --backbones densenet121_imagenet --stain-modes macenko_norm reinhard_norm --batch-size 16"
+      },
+      "reinhard_norm": {
+        "identity": "63a27d7586d63e409925b6a0feb22d4e38d7ec2864f6e5b3bd73c172fffc2fe4",
+        "held_out": null,
+        "status": "completed",
+        "backbone": "densenet121_imagenet",
+        "stain_mode": "reinhard_norm",
+        "n_patches": 1200,
+        "embedding_dim": 1024,
+        "device": "cpu",
+        "batch_size": 16,
+        "elapsed_seconds": 127.79,
+        "mean_l2_norm": 22.8012,
+        "aug_seed": null,
+        "command": "C:\\Pathology_Foundation_Model\\ml\\experiments\\extract_features.py --official-only --backbones densenet121_imagenet --stain-modes macenko_norm reinhard_norm --batch-size 16"
+      }
+    }
+  }
+}
