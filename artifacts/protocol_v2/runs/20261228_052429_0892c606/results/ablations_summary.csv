@@ -1,0 +1,17 @@
+backbone,strategy_id,head,trainable_params,val_c1_acc_mean,val_c1_acc_std,test_c2_acc_mean,test_c2_acc_std,test_c2_auroc_mean,test_c2_auroc_std,test_c2_f1_mean,test_c2_ece_mean
+conch,raw_linear,linear_probe,513,0.925,0.0,0.9292,0.0,0.9849,0.0,0.9258,0.0551
+conch,raw_adapter,adapter,134274,0.9611,0.004,0.9056,0.0019,0.9871,0.0009,0.8988,0.0817
+phikon,raw_linear,linear_probe,769,0.9875,0.0,0.95,0.0,0.9912,0.0,0.9483,0.0376
+phikon,stain_aug_linear,linear_probe,769,0.975,0.0,0.8958,0.0,0.9772,0.0,0.8869,0.1025
+phikon,raw_adapter,adapter,201346,0.9764,0.002,0.9472,0.0039,0.9924,0.0011,0.9446,0.0462
+phikon,stain_aug_adapter,adapter,201346,0.9778,0.002,0.9236,0.0085,0.9878,0.001,0.9177,0.0725
+resnet50_imagenet,raw_linear,linear_probe,2049,0.8583,0.0,0.8333,0.0,0.9072,0.0,0.8387,0.1046
+resnet50_imagenet,stain_aug_linear,linear_probe,2049,0.8167,0.0,0.875,0.0,0.9408,0.0,0.875,0.0827
+resnet50_imagenet,raw_adapter,adapter,536706,0.8236,0.004,0.8639,0.0153,0.9483,0.0048,0.8648,0.093
+resnet50_imagenet,stain_aug_adapter,adapter,536706,0.7986,0.0085,0.8806,0.0119,0.9559,0.0016,0.8757,0.0899
+densenet121_imagenet,raw_linear,linear_probe,1025,0.8708,0.0,0.8458,0.0,0.9219,0.0,0.8526,0.0967
+densenet121_imagenet,macenko_linear,linear_probe,1025,0.8083,0.0,0.8333,0.0,0.9237,0.0,0.8333,0.1122
+densenet121_imagenet,reinhard_linear,linear_probe,1025,0.8083,0.0,0.8333,0.0,0.9273,0.0,0.8305,0.1193
+densenet121_imagenet,stain_aug_linear,linear_probe,1025,0.8458,0.0,0.8417,0.0,0.9164,0.0,0.8348,0.111
+densenet121_imagenet,raw_adapter,adapter,268418,0.8778,0.0085,0.8834,0.0059,0.934,0.0034,0.8853,0.089
+densenet121_imagenet,stain_aug_adapter,adapter,268418,0.8514,0.004,0.8625,0.0034,0.9259,0.0043,0.8546,0.1208

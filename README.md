@@ -1,14 +1,13 @@
-# MD6 — Pathology Foundation Models Under Stain and Scanner Shift, With Few Labels
+# PathShift — Pathology Foundation Models Under Stain and Scanner Shift (MD6)
 
-**Course:** 22AIE213 — Machine Learning Capstone Project (Team 53, Shreeya Khanal)  
 **Dataset:** CAMELYON17 / WILDS-Camelyon17 v1.0 (CC0 1.0 Universal)  
-**Research Objective:** Evaluate and improve pathology foundation models for few-shot tumour detection across five medical centres, systematically comparing **stain normalisation** (Macenko, Reinhard), **H&E stain augmentation**, and **lightweight residual adapter tuning** on top of frozen representations — at both **patch level** (Linear Probe, Adapter) and **slide level** (Gated Attention-MIL).
+**Research Objective:** Evaluate and improve pathology foundation models for few-shot tumour detection across five medical centres, systematically comparing **stain normalisation** (Macenko, Reinhard), **H&E stain augmentation**, and **lightweight residual adapter tuning** on top of frozen representations — separating **patch-level** (Linear Probe, Adapter) and **slide-level** (Gated Attention-MIL) protocols.
 
 ---
 
-## MD6 protocol v2
+## MD6 Protocol v2
 
-The local run is a balanced pilot of 1,200 patches. The earlier 98% MIL score used sampled patch labels and is withdrawn. Treat all outputs outside `artifacts/protocol_v2/` as historical except the shared raw and augmented embeddings, which are checked against the manifest before use.
+The local benchmark is a balanced **1,200-patch pilot** (`120` normal / `120` tumour per centre). The earlier historical `98%` MIL score relied on sampled patch labels (`0` negative slides exist in the pilot: `17` macro, `17` micro, `16` ITC) and is **withdrawn**. Treat outputs outside `artifacts/protocol_v2/` as historical only.
 
 | Partition | Pilot patches | Use |
 |---|---:|---|
@@ -17,161 +16,107 @@ The local run is a balanced pilot of 1,200 patches. The earlier 98% MIL score us
 | OOD validation | 240 | Centre 1 |
 | OOD test | 240 | Centre 2 |
 
-The pilot uses mirror split labels. The [WILDS loader](https://github.com/p-lambda/wilds/blob/main/wilds/datasets/camelyon17_dataset.py) preserves source split codes and assigns centres 1 and 2 to OOD validation and test. To run on the extracted benchmark, set `$env:MD6_WILDS_DIR` to the directory containing `metadata.csv` and `patches/` before extraction, experiments and backend startup. Keep CAMELYON17 annotations in `data/stages.csv`. Benchmark outputs go under `artifacts/protocol_v2/wilds/`. Remove the environment variable to return to the pilot. Restart the backend after changing data or checkpoints. Full extraction needs substantially more memory and disk than the pilot.
-
-LOCO is an independent analysis that rotates the held-out centre. Keep final benchmark model selection independent of test and LOCO results. Each reference file records the training image IDs and centres for one fold. Normalised embeddings are keyed by fold and reference fingerprint. Re-extract with `--force` when changing image contents or encoder weights.
-
-Slide labels use patient and node from `stages.csv`, with centre checked. The endpoint is presence of any annotated tumour cells. Micro, macro and ITC are positive. Negative is the only negative class. The pilot has 17 macro, 17 micro, 16 ITC and zero negative slides. Additional genuine negative and positive slides with tissue sampling independent of patch labels are required for balanced whole-slide experiments. More patches from these same slides cannot solve this.
-
-### Reproduce the pilot from existing raw and augmented caches
-
-```powershell
-.venv/Scripts/python.exe -m ml.experiments.extract_features --stain-modes raw stain_aug
-.venv/Scripts/python.exe -m ml.experiments.extract_features --references-only
-.venv/Scripts/python.exe -m ml.experiments.run_experiments --backbones phikon resnet50_imagenet densenet121_imagenet --seeds 42 123 2024
-.venv/Scripts/python.exe -m ml.experiments.slide_loco --backbones phikon resnet50_imagenet densenet121_imagenet
-```
-
-The main runner uses available features. Step 3 below adds normalised features for all six splits. The main few-shot curves are patch-supervised probes restricted to sampled slides. For the primary slide-only analysis use `slide_loco`, which trains raw-feature gated MIL without patch loss. It samples nested budgets per class across five held-out centres and three seeds. Each JSON record contains feasibility or support IDs, metrics and predictions. The viewer uses mean LOCO raw linear patch probabilities. Attention weights describe slide aggregation only.
-
-Release files include `results/patch_predictions.csv`, `results/slide_manifest.csv`, `results/slide_loco_*.json` and `results/run_metadata.json`. The two published baseline reproductions, gated models and whole-slide comparison remain outstanding.
-
-## Key Features & Research Integrity
-
-- **Split integrity.** Duplicate patch identities and coordinates are rejected. Patient, slide and centre overlap are checked independently for held-out centres.
-- **Explicit gated-model honesty.** `MahmoodLab/UNI` and `MahmoodLab/CONCH` require institutional-email approval on Hugging Face and an `HF_TOKEN` environment variable. Their exact official loaders are implemented in `ml/models/extractors.py` and clearly surfaced as `gated_requires_token` until credentials are provided — **never silently substituted**.
-- **Open-access pathology foundation model executed locally.** `owkin/phikon` (ViT-B/16 iBOT, 40M+ pan-cancer histology patches) is executed alongside ImageNet-1K `ResNet-50` and `DenseNet-121` (WILDS benchmark architecture) and clearly labeled as **Phikon (supplementary open-access FM)**, distinct from UNI and CONCH.
-- **Published WILDS baselines clearly separated.** Koh et al. (ICML 2021) DenseNet-121 ERM numbers (full 302k patches) are displayed separately as literature references, never mixed with local frozen-feature probe tables.
+- **Official 455,954-patch WILDS corpus:** Set `$env:MD6_WILDS_DIR` to the extracted directory containing `metadata.csv` and `patches/` before running `ml.data.prepare_wilds`, `ml.experiments.full_raw`, or `ml.experiments.run_experiments`. Outputs write to `artifacts/protocol_v2/wilds/`.
+- **Leak-free per-fold references:** LOCO rotates the held-out centre. Each fold stores its own stain reference JSON and hashes normalised embeddings by fold and reference fingerprint.
+- **Slide labels:** Derived strictly from `data/stages.csv` (macro, micro, ITC = positive; negative = negative). Genuine balanced positive + negative whole-slide cohorts are required before reporting binary slide-level MIL evaluation.
 
 ---
 
-## Architecture Overview
+## Verified Local Models (`UNI`, `CONCH`, `Phikon`, ImageNet Baselines)
 
-```
-c:\Pathology_Foundation_Model\
-├── ml/
-│   ├── config.py                    # Official WILDS split, seeds, model registry, centre metadata
-│   ├── data/
-│   │   ├── download_cohort.py       # Real 5-centre WILDS-Camelyon17 cohort downloader (datasets-server)
-│   │   ├── download_full_wilds.py   # Full 10.66 GB (455,954-patch) official archive downloader
-│   │   ├── dataset.py               # Manifest validation, slide bags, strict leakage assertions
-│   │   └── wsi.py                   # Optional OpenSlide WSI tiler (graceful fallback without binary)
-│   ├── stain/
-│   │   ├── transforms.py            # Macenko SVD OD, Reinhard LAB, H&E stain augmentation
-│   │   └── analysis.py              # Genuine multi-centre RGB/LAB/OD & CIE76 ΔE shift metrics
-│   ├── models/
-│   │   ├── extractors.py            # UNI (gated), CONCH (gated), Phikon, ResNet-50, DenseNet-121
-│   │   └── heads.py                 # Linear Probe, Residual Bottleneck Adapter, Gated Attention-MIL
-│   ├── experiments/
-│   │   ├── extract_features.py      # Leak-free cached .npz feature extraction pipeline
-│   │   ├── run_experiments.py       # Official WILDS, 5-centre LOCO, ablations, few-shot, MIL, t-tests
-│   │   └── inference.py             # Live lazy-loaded PyTorch inference engine
-│   └── notebooks/
-│       └── colab_uni_conch_full_run.ipynb  # Full 455k-patch GPU pipeline for UNI & CONCH
-├── backend/
-│   └── main.py                      # FastAPI REST API (data, images, Viewer, metrics, live inference)
-├── frontend/                        # React + TypeScript + Vite + Three.js + Framer Motion (11 pages)
-├── tests/
-│   ├── test_ml.py                   # Unit tests: stain transforms, leakage checks, heads
-│   └── test_api.py                  # FastAPI integration tests
-├── data/                            # Real WILDS-Camelyon17 PNG patches, manifest.csv, stages.csv, license.txt
-└── artifacts/                       # Cached embeddings, checkpoints, stain normalizers, JSON/CSV results
-```
+| Model | Role | Dim | Local Status |
+|---|---|---:|---|
+| **UNI** (`MahmoodLab/UNI`) | Primary pathology FM (DINOv2 ViT-L/16) | 1024 | Downloaded privately in `.gated/UNI`, SHA-256 & sample extraction verified |
+| **CONCH** (`MahmoodLab/CONCH`) | Secondary VLM (CoCa ViT-B/16) | 512 | Official lib installed in `.gated/packages`, SHA-256 & sample extraction verified |
+| **Phikon** (`owkin/phikon`) | Open-access pathology FM (iBOT ViT-B/16) | 768 | Pilot `protocol_v2` experiments executed locally |
+| **ResNet-50** (`IMAGENET1K_V2`) | ImageNet comparison baseline | 2048 | Pilot `protocol_v2` experiments executed locally |
+| **DenseNet-121** (`IMAGENET1K_V1`) | WILDS architecture baseline | 1024 | Pilot `protocol_v2` experiments executed locally |
+
+Private gated weights remain strictly local under `.gated/` (excluded from Git via `.gitignore`). Never commit weights, datasets, or tokens.
 
 ---
 
-## Quickstart (Reproducing Local Results)
+## Reproducing Commands
 
-### 1. Python Environment (`.venv`)
-On Windows, use a short virtual-environment path (e.g. `.venv`) to avoid MAX_PATH issues with Microsoft Store Python:
-
+### 1. Run Automated Verification Suite (`19` tests)
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install --upgrade pip
-.\.venv\Scripts\python.exe -m pip install --index-url https://download.pytorch.org/whl/cpu torch torchvision
-.\.venv\Scripts\python.exe -m pip install timm transformers huggingface-hub safetensors numpy scipy pandas scikit-learn pillow pyyaml fastapi uvicorn pydantic python-multipart python-dotenv pytest httpx requests
+.venv\Scripts\python.exe -m pytest tests/ -v
 ```
 
-### 2. Download Real WILDS-Camelyon17 Cohort
+### 2. Extract Verified Local `CONCH` & `UNI` Pilot Embeddings (Offline, Resumable)
 ```powershell
-.\.venv\Scripts\python.exe -m ml.data.download_cohort --per-center-per-class 120
-```
-*(Downloads 1,200 real 96×96 patches — 120 non-tumour / 120 tumour in all 5 centres across all 50 official annotated slides — plus CC0 `license.txt` and `stages.csv`.)*
-
-### 3. Extract Cached Embeddings & Multi-Centre Stain Statistics
-```powershell
-.\.venv\Scripts\python.exe -u -m ml.experiments.extract_features `
-  --backbones densenet121_imagenet resnet50_imagenet phikon `
-  --stain-modes raw macenko_norm reinhard_norm stain_aug `
-  --batch-size 16 --device cpu
+Remove-Item Env:MD6_WILDS_DIR -ErrorAction SilentlyContinue
+.venv\Scripts\python.exe -u -m ml.experiments.extract_gated_pilot --backbones conch uni --stain-modes raw --batch-size 16 --threads 2
 ```
 
-### 4. Run All Experiments (3 Random Seeds: `42, 123, 2024`)
+### 3. Run `MD6 protocol v2` Pilot Experiments (3 Seeds: `42, 123, 2024`)
 ```powershell
-.\.venv\Scripts\python.exe -u -m ml.experiments.run_experiments `
-  --backbones densenet121_imagenet resnet50_imagenet phikon
+.venv\Scripts\python.exe -u -m ml.experiments.run_experiments --backbones conch uni phikon resnet50_imagenet densenet121_imagenet --seeds 42 123 2024
+.venv\Scripts\python.exe -u -m ml.experiments.slide_loco --backbones phikon resnet50_imagenet densenet121_imagenet
 ```
 
-### 5. Run Verification Tests
+### 4. Check Whole-Slide Download Progress
 ```powershell
-.\.venv\Scripts\python.exe -m pytest tests/ -v
+.venv\Scripts\python.exe -m ml.data.slide_progress
 ```
 
-### 6. Start Backend API & Frontend Application
+### 5. Full 455,954-Patch GPU Run (Google Colab / GPU Cluster)
+Open [ml/notebooks/colab_uni_conch_full_run.ipynb](ml/notebooks/colab_uni_conch_full_run.ipynb) on a T4 / L4 / A100 runtime with your Hugging Face `HF_TOKEN` stored in Colab Secrets. It installs the pinned official `CONCH` commit (`141cc09c7d4ff33d8eda562bd75169b457f71a62`), audits `WILDS-Camelyon17`, runs resumable `float16` GPU extraction across **all 5 backbones**, and executes Official + 5-centre LOCO evaluations with Google Drive backup.
+
+### 6. Start Local Backend & Frontend
 ```powershell
 # Terminal 1 — FastAPI backend
-.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 
-# Terminal 2 — React / Vite frontend
+# Terminal 2 — React + Vite frontend
 cd frontend
 npm.cmd install
 npm.cmd run dev
 ```
-Open `http://127.0.0.1:5173`.
+Open `http://127.0.0.1:5173` (API docs at `http://127.0.0.1:8000/docs`).
 
 ---
 
-## Unlocking Gated Models (`UNI` & `CONCH`) & Full 455,954-Patch Corpus
+## Application Routes (14 Routes)
 
-1. Request access using an **institutional academic email** at:
-   - [huggingface.co/MahmoodLab/UNI](https://huggingface.co/MahmoodLab/UNI)
-   - [huggingface.co/MahmoodLab/CONCH](https://huggingface.co/MahmoodLab/CONCH)
-2. Export your Hugging Face User Access Token:
-   ```powershell
-   $env:HF_TOKEN="hf_..."
-   ```
-3. Download the full 10.66 GB archive (or run `ml/notebooks/colab_uni_conch_full_run.ipynb` on Google Colab T4/A100):
-   ```powershell
-   python -m ml.data.download_full_wilds --output-dir data/wilds_full --extract
-   python -m ml.experiments.extract_features --backbones uni conch phikon resnet50_imagenet densenet121_imagenet --device cuda
-   python -m ml.experiments.run_experiments --backbones uni conch phikon resnet50_imagenet densenet121_imagenet
-   ```
-
----
-
-## Application Pages (11 Modules)
-
-| Route | Module | Backing Data |
+| Route | Module | Purpose |
 |---|---|---|
-| `/` | Home / Narrative Introduction | Three.js GLSL H&E optical-shift hero + live API stats strip |
-| `/research` | Research Problem & Gap | Literature matrix (UNI, CONCH, CAMELYON17, WILDS, Phikon, ABMIL, etc.) |
-| `/methodology` | Interactive Architecture | 6-stage mathematical & leakage-barrier explorer |
-| `/dataset` | Dataset & Stain Explorer | Live patch gallery (raw/Macenko/Reinhard/augmented), CIE L*a*b* ΔE drift |
-| `/lab` | Model Laboratory | Live PyTorch inference on C2 OOD patches or uploaded PNG/JPG + multi-model compare |
-| `/viewer` | Pathology Attention Viewer | Zoom/pan real `(x_coord, y_coord)` slide mosaics + genuine Attention-MIL `aₖ` heatmaps |
-| `/cross-centre` | Cross-Centre LOCO Analysis | 5-centre Accuracy/AUROC matrix, worst-centre floor, scanner gap |
-| `/few-shot` | Few-Shot Laboratory | 1–32 slides/class curves with 3-seed bands & honest cohort-ceiling annotations |
-| `/experiments` | Experiment Comparison | Backbone × stain/adapter ablation bar charts & tables |
-| `/results` | Results & Error Analysis | Attention-MIL table, paired t-tests, WILDS reference, FP/FN image gallery |
-| `/docs` | Documentation | Reproducibility CLI, runtime health, CC0 licensing, integrity guarantees |
+| `/` | Home / Specimen Dive | Continuous Three.js + GSAP narrative backed by exported `protocol_v2` study data |
+| `/dataset` | Dataset Explorer | 5-centre pilot archive, filters, contact sheet & spatial metadata |
+| `/preprocessing` | Stain Laboratory | Raw, Macenko, Reinhard & H&E augmentation comparison |
+| `/lab` | Model Laboratory | Live PyTorch inference on pilot patches or uploaded images |
+| `/studio` | Experiment Studio | Configure and launch tracked local experiment runs |
+| `/viewer` | Slide Viewer | Locate sampled patches and model scores on slide coordinates |
+| `/results` | Results Observatory | Saved metrics, confusion matrices, ROC curves & error inspection |
+| `/cross-centre` | Cross-Centre Analysis | Leave-one-centre-out comparisons across all 5 hospitals |
+| `/few-shot` | Learning With Less | Patch-budget curves and honest slide availability |
+| `/experiments` | Experiments | Strategy × backbone ablation tables and comparisons |
+| `/methodology` | Methodology | Protocol v2 data flow, leakage barriers & stain fitting |
+| `/research` | Research Brief | Problem statement, anchor literature, gap & limits |
+| `/insights` | Findings | Pilot interpretation, limitations & open evidence |
+| `/docs` | Reproducibility | Commands, provenance, licenses & API health |
+
+---
+
+## Repository Layout
+
+- `ml/` — `config.py`, `data/` (`dataset.py`, `protocol.py`, `prepare_wilds.py`, `availability.py`, `slide_progress.py`, `wsi.py`), `models/` (`extractors.py`, `heads.py`, `gated_store.py`, `gated_test.py`), `stain/`, `experiments/` (`extract_features.py`, `extract_gated_pilot.py`, `full_raw.py`, `run_experiments.py`, `slide_loco.py`, `inference.py`, `evidence.py`, `project3d.py`, `neighbours.py`, `pack_tiles.py`), `notebooks/colab_uni_conch_full_run.ipynb`
+- `backend/main.py` — FastAPI REST API serving datasets, stain transforms, viewer data, metrics, and live inference
+- `frontend/` — React + TypeScript + Vite + Three.js + GSAP application (14 routes + static `public/study/` exports)
+- `tests/` — `test_api.py`, `test_evidence.py`, `test_full_raw.py`, `test_ml.py`, `test_protocol.py` (`19` tests)
+- `artifacts/protocol_v2/` — Active verified checkpoints, fold normalizers, audits, and JSON/CSV outputs
+
+See [PROJECT_STATUS.md](PROJECT_STATUS.md) and [RESEARCH_SETUP.md](RESEARCH_SETUP.md) for detailed audit history and setup notes.
 
 ---
 
 ## Dataset License & Citation
 
-- **CAMELYON17:** Computational Pathology Group, Radboud University Medical Center — **CC0 1.0 Universal**.
+- **CAMELYON17:** Radboud University Medical Center — **CC0 1.0 Universal**.
 - **WILDS:** Koh et al., *WILDS: A Benchmark of in-the-Wild Distribution Shifts*, ICML 2021.
-- **UNI:** Chen et al., *Towards a general-purpose foundation model for computational pathology*, Nature Medicine 2024.
-- **CONCH:** Lu et al., *A visual-language foundation model for computational pathology*, Nature Medicine 2024.
-- **Phikon:** Filiot et al., *Scaling self-supervised learning for histopathology with Masked Image Modeling*, Owkin 2023.
-- **ABMIL:** Ilse et al., *Attention-based Deep Multiple Instance Learning*, ICML 2018.
+- **UNI:** Chen et al., *Nature Medicine* 2024.
+- **CONCH:** Lu et al., *Nature Medicine* 2024.
+- **Phikon:** Filiot et al., Owkin 2023.
+- **ABMIL:** Ilse et al., ICML 2018.
+
+*Academic research prototype only — not validated for clinical diagnosis.*

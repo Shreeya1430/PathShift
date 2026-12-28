@@ -1,0 +1,355 @@
+/* Journey-first, zero-repetition edition layer (Times New Roman / Aptos · Zero Blue) */
+
+/* Home closing gateway — replaces duplicated ResultsPage & Directory wall */
+.journey-gate {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 78% 22%, rgba(132, 41, 75, 0.55), transparent 56%),
+    radial-gradient(ellipse at 14% 88%, rgba(114, 89, 43, 0.22), transparent 52%),
+    linear-gradient(155deg, #2a0c18 0%, #17080f 65%, #12100f 100%);
+  color: #fff4e3;
+  padding: clamp(56px, 8vw, 128px) 0 clamp(48px, 6vw, 96px);
+  border-top: 1px solid rgba(243, 205, 172, 0.28);
+}
+
+.journey-gate small.gate-kicker {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #e4b59f;
+  margin-bottom: 1rem;
+}
+
+.journey-gate h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(2.8rem, 6.2vw, 5.6rem);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+  color: #fff4e3;
+  margin: 0 0 1rem;
+}
+
+.journey-gate h2 em {
+  color: #f0ab96;
+}
+
+.journey-gate-lead {
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  color: #e8d8ca;
+  max-width: 56ch;
+  margin: 0 0 clamp(2rem, 4vw, 3.4rem);
+  line-height: 1.6;
+}
+
+.gate-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid rgba(243, 205, 172, 0.3);
+}
+
+.gate-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 128px;
+  gap: 1.25rem;
+  align-items: center;
+  padding: clamp(1.4rem, 2.8vw, 2.4rem);
+  border-bottom: 1px solid rgba(243, 205, 172, 0.24);
+  color: #fff4e3;
+  text-decoration: none;
+  transition: background-color 0.35s var(--ease-editorial), padding-left 0.35s var(--ease-editorial);
+}
+
+.gate-card:nth-child(odd) {
+  border-right: 1px solid rgba(243, 205, 172, 0.24);
+}
+
+.gate-card:hover {
+  background: rgba(243, 190, 170, 0.10);
+  padding-left: clamp(1.9rem, 3.4vw, 2.9rem);
+}
+
+.gate-card .gate-num {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: #e6b898;
+  display: block;
+  margin-bottom: 0.45rem;
+}
+
+.gate-card strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 2.5vw, 2.35rem);
+  font-weight: 400;
+  line-height: 1.05;
+  color: #fff4e3;
+  margin-bottom: 0.45rem;
+}
+
+.gate-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #dccbb9;
+  line-height: 1.5;
+}
+
+.gate-card .gate-thumb {
+  width: 128px;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border: 1px solid rgba(243, 205, 172, 0.38);
+  background: #2f0d1b;
+}
+
+.gate-card .gate-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.65s var(--ease-editorial);
+}
+
+.gate-card:hover .gate-thumb img {
+  transform: scale(1.12);
+}
+
+.gate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2.2rem;
+}
+
+.gate-actions a,
+.gate-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.45rem;
+  border: 1px solid rgba(243, 205, 172, 0.45);
+  background: transparent;
+  color: #fff4e3;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.gate-actions a:hover,
+.gate-actions button:hover {
+  background: #fff4e3;
+  color: #260a15;
+}
+
+/* Cross-chapter journey bridge (links instead of duplicating widgets) */
+.chapter-bridge {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+  padding: clamp(1.35rem, 2.5vw, 2.1rem) clamp(1.4rem, 3vw, 2.5rem);
+  margin-block: 2.4rem;
+  background: linear-gradient(115deg, #320f1e 0%, #4b1a2d 100%);
+  color: #fff4e3;
+  border-left: 4px solid #dfbe78;
+}
+
+.chapter-bridge small {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e6c6a2;
+  margin-bottom: 0.3rem;
+}
+
+.chapter-bridge strong {
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 2.3vw, 1.9rem);
+  font-weight: 400;
+  color: #fff4e3;
+}
+
+.chapter-bridge a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.7rem 1.25rem;
+  border: 1px solid rgba(255, 244, 227, 0.55);
+  color: #fff4e3 !important;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.chapter-bridge a:hover {
+  background: #fff4e3;
+  color: #2b0c18 !important;
+}
+
+/* Chapter progression strip in Layout (.neighbor upgrade) */
+.chapter-progress-wrap {
+  margin-top: 4vw;
+  background: linear-gradient(180deg, #efe7dc 0%, #e4c9bc 100%);
+  border-top: 1px solid rgba(53, 16, 31, 0.18);
+}
+
+.chapter-progress-bar {
+  height: 3px;
+  background: rgba(53, 16, 31, 0.14);
+  width: 100%;
+}
+
+.chapter-progress-bar > i {
+  display: block;
+  height: 100%;
+  background: #642538;
+  transition: width 0.5s var(--ease-editorial);
+}
+
+.chapter-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem var(--gutter) 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #5b313f;
+}
+
+.route .chapter-progress-wrap .neighbor {
+  margin-top: 0;
+  background: transparent;
+  border-top: none;
+  padding-top: 1.4rem;
+  padding-bottom: clamp(2.4rem, 4.5vw, 4rem);
+}
+
+/* Editorial Results pill bar (replaces clunky native <select> boxes) */
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.pill-row button {
+  padding: 0.46rem 0.95rem;
+  border: 1px solid rgba(53, 16, 31, 0.25);
+  background: transparent;
+  color: #35101f;
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+}
+
+.pill-row button[aria-pressed='true'],
+.pill-row button:hover {
+  background: #642538;
+  border-color: #642538;
+  color: #fff4e3;
+}
+
+/* Editorial wine/rose/sand pull-quote for Research Brief */
+.pull-quote {
+  font-family: var(--font-heading);
+  font-size: clamp(1.65rem, 3.1vw, 2.7rem);
+  font-style: italic;
+  line-height: 1.18;
+  color: #642538;
+  border-left: 3px solid #642538;
+  padding: 0.4rem 0 0.4rem 1.5rem;
+  margin: 2.8rem auto;
+  max-width: 34ch;
+}
+
+/* Atmospheric Few-Shot question band */
+.fewshot-questions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1.2rem;
+  margin: 2rem 0 2.4rem;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding-block: 1.35rem;
+}
+
+.fewshot-questions div small {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-burgundy);
+  margin-bottom: 0.35rem;
+}
+
+.fewshot-questions div span {
+  font-family: var(--font-heading);
+  font-size: 1.18rem;
+  line-height: 1.25;
+  color: var(--ink-primary);
+}
+
+/* Clean runtime ledger grid on /docs */
+.runtime-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.85rem 1.5rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  margin-top: 2rem;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.runtime-strip strong {
+  display: block;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-burgundy);
+  margin-bottom: 0.2rem;
+}
+
+/* Quiet sculptural footer without repeated nav wall */
+.closing-minimal {
+  padding-top: 2.2rem;
+  border-top: 1px solid rgba(255, 244, 227, 0.14);
+}
+
+.closing-minimal .closing-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-inline: var(--gutter);
+  padding-bottom: 1.6rem;
+}
+
+@media (max-width: 820px) {
+  .gate-grid {
+    grid-template-columns: 1fr;
+  }
+  .gate-card:nth-child(odd) {
+    border-right: none;
+  }
+  .gate-card {
+    grid-template-columns: minmax(0, 1fr) 88px;
+  }
+  .gate-card .gate-thumb {
+    width: 88px;
+  }
+}

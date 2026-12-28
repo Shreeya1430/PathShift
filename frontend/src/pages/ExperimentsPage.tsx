@@ -51,28 +51,26 @@ export function ExperimentsPage() {
   const gatedModels = models.filter((m) => m.gated);
 
   return (
-    <div className="page-shell">
-      <div className="page-header">
-        <div className="container">
-          <div className="eyebrow">Systematic Strategy Comparison</div>
-          <h1 className="page-title">Experiment Comparison</h1>
-          <p className="page-lead">
-            Inspect saved pilot runs. Match a test centre, protocol, seed and budget before comparing models or strategies.
+    <div className="container sheet">
+      <span className="kicker">Systematic strategy comparison · Matched runs</span>
+      <h1 className="page-title">
+        Experiment <em>comparison.</em>
+      </h1>
+      <p className="page-lead">
+        Match protocol, held-out centre, seed, and budget before comparing encoders or stain strategies.
+      </p>
+
+      <Ledger />
+      {loading && <div className="loading-bar" />}
+
+      <section style={{ marginTop: '2.8rem' }}>
+        {gatedModels.length > 0 && (
+          <p className="callout-honest" style={{ marginBottom: '1.8rem' }}>
+            <strong>Local gated checkpoints verified:</strong> CONCH (512-d) raw pilot evaluation is completed under{' '}
+            <code>artifacts/protocol_v2/runs/20261228_052429_0892c606/results</code> (92.9% OOD C2 raw linear, 92.7% LOCO mean with adapter).
+            UNI (1024-d) weights are verified locally in <code>.gated/UNI</code> and pending full extraction.
           </p>
-        </div>
-      </div>
-
-      <div className="container"><Ledger/></div>{loading && <div className="loading-bar" />}
-
-      <section className="section-block">
-        <div className="container">
-          {gatedModels.length > 0 && (
-            <div className="callout-gated" style={{ marginBottom: '1.8rem' }}>
-              <strong>Target Gated Models Awaiting Institutional HF_TOKEN:</strong>{' '}
-              {gatedModels.map((m) => `${m.name} (${m.hf_repo})`).join(' · ')}. Official loaders are implemented and
-              ready; see <span className="mono">/docs</span> for exact setup commands.
-            </div>
-          )}
+        )}
 
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '1rem', marginBottom: '1.6rem' }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
@@ -143,7 +141,6 @@ export function ExperimentsPage() {
               </tbody>
             </table>
           </div>
-        </div>
       </section>
     </div>
   );

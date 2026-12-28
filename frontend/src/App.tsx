@@ -5,6 +5,7 @@ import './styles/dive.css'
 import './styles/follow.css'
 import './styles/edition.css'
 import './styles/instruments.css'
+import './styles/journey.css'
 const HomePage=lazy(()=>import('./pages/HomePage').then(m=>({default:m.HomePage})))
 
 const ResearchPage = lazy(() => import('./pages/ResearchPage').then((m) => ({ default: m.ResearchPage })));

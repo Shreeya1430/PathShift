@@ -1,8 +1,7 @@
-import {Optics} from '../components/Optics'
-import {useSpecimen} from '../components/Specimen'
-import {Pipeline} from '../components/StudyFigures'
-import {Findings} from '../components/StudyFigures'
-import {useStudy} from '../lib/study'
+import { Link } from 'react-router-dom';
+import { Pipeline } from '../components/StudyFigures';
+import { useStudy } from '../lib/study';
+
 const ANCHOR_PAPERS = [
   {
     name: 'UNI (Chen et al., Nature Medicine 2024)',
@@ -54,13 +53,77 @@ const ANCHOR_PAPERS = [
   },
 ];
 
-export function ResearchPage(){
- const {study:d}=useStudy(),pin=useSpecimen()
- return <article className="container sheet brief"><span className="kicker">Research brief</span><h1 className="page-title">What travels between hospitals?</h1>
- <div className="reading"/><nav className="actions">{['Question','Design','Findings','Limits','References'].map(h=><a key={h} href={'#'+h}>{h}</a>)}</nav>
- <h3 id="Question">A shift in appearance</h3><p>Stain preparation and image acquisition can alter the colours seen by a classifier. Does a small trainable adapter improve the weakest centre? How much does that answer depend on the number of labelled examples?</p>
- <Optics selected={pin??47644}/><h3 id="Design">Study design</h3><p>The pilot uses 1,200 WILDS patches. We separate two questions. First, how well do frozen features transfer to centre 2 after training on 581 source patches? Second, what happens when each of the five centres takes its turn as the test centre?</p><p>We compare linear and residual heads with and without training augmentation across seeds 42, 123 and 2024. The small-budget study fits fresh linear probes on nested patch sets. The final study requires 1–32 labelled slides of each class and independent bags of tissue.</p>
- {d&&<Pipeline d={d}/>}<section id="Findings">{d&&<Findings d={d}/>}</section>
- <h3 id="Limits">What remains uncertain</h3><p>All sampled slides have annotated tumour cells. Patch results cannot establish whole-slide detection accuracy. Centre conflates staining, scanner and case mix. Pilot splits match official metadata. Full evaluation, independent baseline reproductions, UNI and CONCH are pending.</p>
- <h3 id="References">Selected references</h3>{ANCHOR_PAPERS.slice(0,5).map(r=><details key={r.name}><summary>{r.name}</summary><p>{r.method} {r.limitation}</p><a href={r.url}>Read source ↗</a></details>)}</article>
+export function ResearchPage() {
+  const { study: d } = useStudy();
+  return (
+    <article className="container sheet brief">
+      <span className="kicker">Research brief</span>
+      <h1 className="page-title">
+        What travels between <em>hospitals?</em>
+      </h1>
+      <div className="reading" />
+
+      <nav className="actions">
+        {['Question', 'Design', 'Limits', 'References'].map((h) => (
+          <a key={h} href={`#${h}`}>{h}</a>
+        ))}
+      </nav>
+
+      <blockquote className="pull-quote">
+        When the tissue stays the same and the laboratory changes, which parts of a foundation model remain trustworthy?
+      </blockquote>
+
+      <h3 id="Question">A shift in appearance</h3>
+      <p>
+        Stain preparation and image acquisition alter the colours seen by a classifier. We ask whether a small
+        trainable adapter lifts the weakest held-out hospital centre, and how quickly performance degrades when only a
+        handful of labelled examples are available.
+      </p>
+
+      <div className="chapter-bridge">
+        <div>
+          <small>Visual companion</small>
+          <strong>Compare Macenko, Reinhard, and augmentation interactively</strong>
+        </div>
+        <Link viewTransition to="/preprocessing">Open Stain Laboratory →</Link>
+      </div>
+
+      <h3 id="Design">Study design</h3>
+      <p>
+        The local pilot uses 1,200 WILDS-Camelyon17 patches matched to official metadata. We separate two questions:
+        first, transfer from 581 source patches to unseen Centre 2; second, leave-one-centre-out evaluation across all
+        five hospitals with fold-specific stain references.
+      </p>
+      <p>
+        We compare linear probes and zero-initialised residual adapters with and without stain augmentation across
+        seeds 42, 123, and 2024. Small-budget curves fit fresh probes on nested patch sets.
+      </p>
+
+      {d && <Pipeline d={d} />}
+
+      <h3 id="Limits">What remains uncertain</h3>
+      <p>
+        All 50 sampled pilot slides carry annotated tumour cells (`0` negative slides), so binary whole-slide evaluation
+        awaits balanced positive and negative whole slides. Hospital centre conflates staining, scanner optics, and
+        case mix. Local CONCH pilot metrics are verified; full 455,954-patch evaluation and UNI extraction remain open.
+      </p>
+
+      <div className="chapter-bridge">
+        <div>
+          <small>Exhibition of pilot discoveries</small>
+          <strong>Explore verified cross-centre &amp; ablation findings</strong>
+        </div>
+        <Link viewTransition to="/insights">Open Findings →</Link>
+      </div>
+
+      <h3 id="References">Selected references</h3>
+      {ANCHOR_PAPERS.map((r) => (
+        <details key={r.name}>
+          <summary>{r.name}</summary>
+          <p>{r.method} {r.limitation}</p>
+          {r.url && <a href={r.url} target="_blank" rel="noreferrer">Read source ↗</a>}
+        </details>
+      ))}
+    </article>
+  );
 }

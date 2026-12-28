@@ -1,0 +1,205 @@
+{
+  "protocol_version": 3,
+  "experiment_id": "20261228_052429_0892c606",
+  "dataset": "HF mirror pilot",
+  "unit": "patch except slide MIL",
+  "training_budget": "all eligible training patches except specified K",
+  "partitions": {
+    "train": 581,
+    "id_val": 139,
+    "val": 240,
+    "test": 240
+  },
+  "versions": {
+    "numpy": "2.4.6",
+    "torch": "2.16.0+cpu",
+    "pandas": "3.1.2"
+  },
+  "few_shot_policy": "Patch supervision on sampled slides. Normalisation can use unlabelled source training patches. Strict budgets are evaluated separately.",
+  "split_info": {
+    "train_centers": [
+      0,
+      3,
+      4
+    ],
+    "val_centers": [
+      1
+    ],
+    "test_centers": [
+      2
+    ],
+    "counts": {
+      "train": 581,
+      "id_val": 139,
+      "val": 240,
+      "test": 240
+    },
+    "source": "HF pilot",
+    "status": "patch_disjoint_ood_patient_disjoint"
+  },
+  "slide_supervision": "stages.csv, ITC positive, no instance loss",
+  "mil_status": "unavailable: insufficient classes in training slides",
+  "timestamp_utc": "2026-12-28T05:32:15.649879+00:00",
+  "command": "python -m ml.experiments.run_experiments --backbones conch phikon resnet50_imagenet densenet121_imagenet --seeds 42 123 2024",
+  "elapsed_seconds": 466.05,
+  "seeds": [
+    42,
+    123,
+    2024
+  ],
+  "few_shot_k_values": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "available_backbones": [
+    "conch",
+    "phikon",
+    "resnet50_imagenet",
+    "densenet121_imagenet"
+  ],
+  "skipped_backbones": [
+    {
+      "backbone": "uni",
+      "status": "ready_if_approved",
+      "reason": "HF_TOKEN detected; attempt authenticated download."
+    }
+  ],
+  "saved_live_models": [
+    {
+      "backbone": "conch",
+      "strategy_id": "raw_linear",
+      "head": "linear_probe",
+      "train_mode": "raw",
+      "eval_mode": "raw",
+      "checkpoint": "checkpoints\\conch\\raw_linear.pkl"
+    },
+    {
+      "backbone": "conch",
+      "strategy_id": "raw_adapter",
+      "head": "adapter",
+      "train_mode": "raw",
+      "eval_mode": "raw",
+      "checkpoint": "checkpoints\\conch\\raw_adapter.pt"
+    },
+    {
+      "backbone": "phikon",
+      "strategy_id": "raw_linear",
+      "head": "linear_probe",
+      "train_mode": "raw",
+      "eval_mode": "raw",
+      "checkpoint": "checkpoints\\phikon\\raw_linear.pkl"
+    },
+    {
+      "backbone": "phikon",
+      "strategy_id": "stain_aug_linear",
+      "head": "linear_probe",
+      "train_mode": "raw",
+      "eval_mode": "raw",
+      "checkpoint": "checkpoints\\phikon\\stain_aug_linear.pkl"
+    },
+    {
+      "backbone": "phikon",
+      "strategy_id": "raw_adapter",
+      "head": "adapter",
+      "train_mode": "raw",
+      "eval_mode": "raw",
+      "checkpoint": "checkpoints\\phikon\\raw_adapter.pt"
+    },
+    {
+      "backbone": "phikon",
+      "strategy_id": "stain_aug_adapter",
+      "head": "adapter",
+      "train_mode": "raw",
+      "eval_mode": "raw",
+      "checkpoint": "checkpoints\\phikon\\stain_aug_adapter.pt"
+    },
+    {
+      "backbone": "resnet50_imagenet",
+      "strategy_id": "raw_linear",
+      "head": "linear_probe",
+      "train_mode": "raw",
+      "eval_mode": "raw",
+      "checkpoint": "checkpoints\\resnet50_imagenet\\raw_linear.pkl"
+    },
+    {
+      "backbone": "resnet50_imagenet",
+      "strategy_id": "stain_aug_linear",
+      "head": "linear_probe",
+      "train_mode": "raw",
+      "eval_mode": "raw",
+      "checkpoint": "checkpoints\\resnet50_imagenet\\stain_aug_linear.pkl"
+    },
+    {
+      "backbone": "resnet50_imagenet",
+      "strategy_id": "raw_adapter",
+      "head": "adapter",
+      "train_mode": "raw",
+      "eval_mode": "raw",
+      "checkpoint": "checkpoints\\resnet50_imagenet\\raw_adapter.pt"
+    },
+    {
+      "backbone": "resnet50_imagenet",
+      "strategy_id": "stain_aug_adapter",
+      "head": "adapter",
+      "train_mode": "raw",
+      "eval_mode": "raw",
+      "checkpoint": "checkpoints\\resnet50_imagenet\\stain_aug_adapter.pt"
+    },
+    {
+      "backbone": "densenet121_imagenet",
+      "strategy_id": "raw_linear",
+      "head": "linear_probe",
+      "train_mode": "raw",
+      "eval_mode": "raw",
+      "checkpoint": "checkpoints\\densenet121_imagenet\\raw_linear.pkl"
+    },
+    {
+      "backbone": "densenet121_imagenet",
+      "strategy_id": "macenko_linear",
+      "head": "linear_probe",
+      "train_mode": "macenko_norm",
+      "eval_mode": "macenko_norm",
+      "checkpoint": "checkpoints\\densenet121_imagenet\\macenko_linear.pkl"
+    },
+    {
+      "backbone": "densenet121_imagenet",
+      "strategy_id": "reinhard_linear",
+      "head": "linear_probe",
+      "train_mode": "reinhard_norm",
+      "eval_mode": "reinhard_norm",
+      "checkpoint": "checkpoints\\densenet121_imagenet\\reinhard_linear.pkl"
+    },
+    {
+      "backbone": "densenet121_imagenet",
+      "strategy_id": "stain_aug_linear",
+      "head": "linear_probe",
+      "train_mode": "raw",
+      "eval_mode": "raw",
+      "checkpoint": "checkpoints\\densenet121_imagenet\\stain_aug_linear.pkl"
+    },
+    {
+      "backbone": "densenet121_imagenet",
+      "strategy_id": "raw_adapter",
+      "head": "adapter",
+      "train_mode": "raw",
+      "eval_mode": "raw",
+      "checkpoint": "checkpoints\\densenet121_imagenet\\raw_adapter.pt"
+    },
+    {
+      "backbone": "densenet121_imagenet",
+      "strategy_id": "stain_aug_adapter",
+      "head": "adapter",
+      "train_mode": "raw",
+      "eval_mode": "raw",
+      "checkpoint": "checkpoints\\densenet121_imagenet\\stain_aug_adapter.pt"
+    }
+  ],
+  "cohort_patches": 1200,
+  "cohort_slides": 50,
+  "cohort_centres": 5,
+  "leakage_verified": true
+}

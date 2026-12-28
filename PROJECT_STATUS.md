@@ -40,3 +40,19 @@ Added Play journey, pause/resume, adaptive rendering, instanced background cells
 
 ## Route edition · browser audit and implementation
 Inspected the 14 router destinations before edits at desktop width and the inner routes at phone width. Archive of original source in .local-checkpoints/route-pass.tar. Preserved the opening. The results handoff, reading routes and conventional tool pages were the main gaps. Added five evidence chapters, a spatial fold selector, seed controls, methodology trace, reading progress and references, findings comparison, workflow guide, run ledger and tool-specific interfaces. Acceptance checks pending. No report changes, no external push.
+
+## Zero-repetition journey pass (2026-12-28)
+- Preserved opening Three.js/GSAP Dive (`Dive.tsx`, `Stage.ts`, `Traverse.ts`, `Timeline.ts`), `Times New Roman` + `Aptos`, burgundy/oxblood/rose/ivory palette (zero blue), and `Specimen.tsx` (`Follow this specimen`).
+- Removed duplicated `<ResultsPage embedded />`, `<Budget slides />`, and `<Directory />` from `/` (`HomePage.tsx`), replacing them with a non-repeating 4-portal `JourneyGateway` styled in `styles/journey.css`.
+- Added numbered chapter progression strip (`Journey step XX / 13` + progress bar + `← Previous chapter` / `Continue journey →`) and simplified the repeated link wall in `Layout.tsx` footer.
+- Deduplicated inner pages so every route owns one distinct interactive experience:
+  - `/results`: pill switches, ROC + interactive confusion matrix + threshold + method rail + error atlas; bridges to `/cross-centre` & `/few-shot` instead of repeating `Orbit` & `Budget`.
+  - `/cross-centre`: exclusively owns the 5-hospital `Orbit` spatial carousel + bar chart + worst-centre matrix.
+  - `/few-shot`: question-led atmospheric header framing `Budget` (`K = 1–32` patches + `Slides` glass rack).
+  - `/experiments`: `Ledger` + strategy comparisons + updated honest status for verified local **CONCH** (`92.9%` C2, `92.7%` LOCO mean with adapter) and **UNI** weights.
+  - `/methodology`: single authoritative interactive `Trace` pipeline (removed duplicate static 6-box grid).
+  - `/research`: editorial publication layout with serif pull-quote, sticky nav, reading progress, `Pipeline`, and expandable references (removed duplicated `Optics` & `Findings`).
+  - `/insights`: 5 interactive `Discover` exhibition chapters + clinical limitations strip (removed duplicated `.panel` card grid).
+  - `/docs`: interactive `Replicate` guide (`Windows | Linux` × `CPU | CUDA`, copy buttons) + clean live runtime/license strip (removed duplicated raw `<pre>` dumps).
+- Public frontend academic ID grep (`Team 53`, `22AIE213`, `MD6`, `25073`, `Shreeya`, `Khanal`, `Capstone`): `0` matches.
+- **Note on browser visual QA:** Live HTTP `200` checks across all 14 routes and `tsc`/`vite build` are executed in this pass; physical multi-viewport browser screenshots (`1920`, `1536`, `1366`, `1280`, `390`) and touch/trackpad gesture verification remain for interactive browser inspection.
