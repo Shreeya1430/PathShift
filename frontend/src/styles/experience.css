@@ -2251,13 +2251,102 @@ body:has(.dive) .memory {
   left: 18px !important;
 }
 
+/* Live GLSL caustic contour backdrop right behind the opening 3D glass slide */
+.hero-ambient-field {
+  z-index: 0 !important;
+  opacity: 0.72;
+  transition: opacity 0.6s ease;
+}
+
+.dive:not([data-step='glass']) .hero-ambient-field {
+  opacity: 0.25;
+}
+
+.dive .surface .space {
+  z-index: 1;
+}
+
+.dive .surface .print,
+.dive .surface .micro,
+.dive .surface .cyto,
+.dive .surface .rim,
+.dive .surface .after,
+.dive .surface .reticle {
+  z-index: 4;
+}
+
+/* Interactive live C0–C4 glass-mount switcher right inside the opening hero */
+.hero-centre-deck {
+  margin-top: 1.05rem;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  pointer-events: auto;
+  animation: psHeroReveal 0.8s 0.68s var(--ps-ease) both;
+}
+
+.hcd-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(230, 183, 196, 0.82);
+}
+
+.hcd-pills {
+  display: inline-flex;
+  gap: 0.35rem;
+  padding: 0.28rem;
+  border-radius: 999px;
+  background: rgba(25, 13, 19, 0.66);
+  border: 1px solid rgba(201, 174, 128, 0.34);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.hcd-pills button {
+  padding: 0.36rem 0.82rem;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: rgba(248, 245, 239, 0.82);
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background-color 0.24s ease, color 0.24s ease, transform 0.2s var(--ps-ease);
+}
+
+.hcd-pills button:hover {
+  color: #F8F5EF;
+  background: rgba(230, 183, 196, 0.16);
+}
+
+.hcd-pills button[aria-pressed='true'] {
+  background: #F8F5EF;
+  color: #190D13;
+  box-shadow: 0 4px 14px rgba(10, 2, 7, 0.35);
+}
+
+.dive .print .hero-telemetry {
+  margin-top: 0.72rem;
+  animation: psHeroReveal 0.45s var(--ps-ease) both;
+}
+
+.dive .print {
+  width: min(41vw, 560px);
+}
+
 @media (max-aspect-ratio: 93/100) {
   .dive .print {
-    top: 11%;
+    width: 88%;
+    top: 10%;
     text-shadow: 0 2px 22px rgba(25, 13, 19, 0.72);
   }
   .dive .print em {
     color: #F4C4CF;
+  }
+  .hero-centre-deck {
+    margin-top: 0.7rem;
   }
   .hero-telemetry {
     display: none;

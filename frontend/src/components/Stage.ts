@@ -57,6 +57,18 @@ export function texture(id:number){
  const tex=new T.TextureLoader().load(photo(id))
  tex.colorSpace=T.SRGBColorSpace;return tex
 }
+export function makeLabelCanvas(id:number,c:number){
+ const label=document.createElement('canvas');label.width=620;label.height=1024
+ const ctx=label.getContext('2d')!
+ ctx.fillStyle='#efe4d5';ctx.fillRect(0,0,620,1024);ctx.fillStyle='#411522';ctx.fillRect(0,0,620,54)
+ ctx.font='88px Times New Roman';ctx.fillText('PathShift',56,181)
+ ctx.font='40px monospace';ctx.fillText('CAMELYON 17',60,268);ctx.fillRect(60,320,500,3)
+ ctx.font='133px Times New Roman';ctx.fillText('C0'+c,55,505)
+ ctx.font='37px monospace';ctx.fillText('H&E   /   PATCH',60,610)
+ for(let i=60;i<550;i+=9)ctx.fillRect(i,700,2+i%6,130)
+ ctx.fillText(String(id).padStart(8,'0'),60,900)
+ return label
+}
 export function slide(id:number,c:number){
  const group=new T.Group()
  const glass=new T.ShaderMaterial({transparent:true,side:T.DoubleSide,depthWrite:false,
@@ -77,16 +89,7 @@ export function slide(id:number,c:number){
  for(const z of [-.055,.058]){
  const edge=new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(6.53,2.21,.003)),new T.LineBasicMaterial({color:z<0?0xd49b98:0xfff8e6,transparent:true,opacity:.79}))
  edge.position.z=z;group.add(edge)}
- const label=document.createElement('canvas');label.width=620;label.height=1024
- const ctx=label.getContext('2d')!
- ctx.fillStyle='#efe4d5';ctx.fillRect(0,0,620,1024);ctx.fillStyle='#411522';ctx.fillRect(0,0,620,54)
- ctx.font='88px Times New Roman';ctx.fillText('PathShift',56,181)
- ctx.font='40px monospace';ctx.fillText('CAMELYON 17',60,268);ctx.fillRect(60,320,500,3)
- ctx.font='133px Times New Roman';ctx.fillText('C0'+c,55,505)
- ctx.font='37px monospace';ctx.fillText('H&E   /   PATCH',60,610)
- for(let i=60;i<550;i+=9)ctx.fillRect(i,700,2+i%6,130)
- ctx.fillText(String(id).padStart(8,'0'),60,900)
- const tag=new T.CanvasTexture(label);tag.colorSpace=T.SRGBColorSpace
+ const tag=new T.CanvasTexture(makeLabelCanvas(id,c));tag.colorSpace=T.SRGBColorSpace
  const sticker=new T.Mesh(new T.PlaneGeometry(1.34,2.19),new T.MeshStandardMaterial({map:tag,side:T.DoubleSide}))
  sticker.position.set(-2.575,0,.065);group.add(sticker)
  const specimen=new T.Mesh(new T.PlaneGeometry(1.96,1.96),new T.MeshBasicMaterial({map:texture(id),side:T.DoubleSide}))

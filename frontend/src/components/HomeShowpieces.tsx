@@ -53,7 +53,7 @@ export function StainHorizon({ study }: { study: Study }) {
   const current = centres[active];
 
   return (
-    <section className="stain-horizon" aria-label="Five hospital centres chromatic comparison">
+    <section id="stain-horizon" className="stain-horizon" aria-label="Five hospital centres chromatic comparison">
       <div className="container sh-head">
         <div>
           <small className="sh-eyebrow">Chromatic domain spectrum · Real H&amp;E patches</small>

@@ -1,12 +1,13 @@
 import {Tour} from './Tour'
 import {useSpecimen,follow} from './Specimen'
 import {ScenePortalLink} from './ContextBridge'
+import {AmbientField} from './AmbientField'
 import {readExploreState,saveExploreState} from '../lib/navigation'
 import {sceneAt,span,stops} from './Timeline'
 import {Chapters} from './Chapters'
 import {traverse,Session,Projection} from './Traverse'
-import {useStudy,samples,models} from '../lib/study'
-import {texture} from './Stage'
+import {useStudy,samples,models,avg,pct} from '../lib/study'
+import {texture,makeLabelCanvas} from './Stage'
 import {useEffect,useRef,useState} from 'react'
 import * as T from 'three'
 import {gsap} from 'gsap'
@@ -71,6 +72,7 @@ export function Dive({onModel,onBudget}:{onBudget:(k:number)=>void,onModel:(m:nu
  const {study}=useStudy()
  const initialExplore=useRef(readExploreState()).current
  const [phase,move]=useState(0)
+ const [heroSwap,setHeroSwap]=useState(0)
  const [settings,change]=useState({touch:false,page:0,site:-1,truth:-1,query:"",tone:0,free:true,other:-1,c:initialExplore.center,index:0,budget:initialExplore.budget,errors:false,focus:0,id:samples[initialExplore.center]??47644,model:initialExplore.modelIdx,by:false,reset:0,inspect:false,zoom:false})
  const [projections,load]=useState<Record<string,Projection>>()
  const update=(v:Partial<Session>)=>{
@@ -152,29 +154,33 @@ export function Dive({onModel,onBudget}:{onBudget:(k:number)=>void,onModel:(m:nu
  motes.frustumCulled=false
  // Precision 3D optical reticle halo framing the opening specimen (champagne/rose brass rings)
  const halo=new T.Group()
- const ringGeoA=new T.RingGeometry(2.62,2.638,128)
- const ringMatA=new T.MeshBasicMaterial({color:0xe6b7c4,transparent:true,opacity:0.34,side:T.DoubleSide,depthWrite:false})
+ const ringGeoA=new T.RingGeometry(2.58,2.622,128)
+ const ringMatA=new T.MeshBasicMaterial({color:0xe6b7c4,transparent:true,opacity:0.56,side:T.DoubleSide,depthWrite:false})
  const ringA=new T.Mesh(ringGeoA,ringMatA)
- const ringGeoB=new T.RingGeometry(3.08,3.092,128)
- const ringMatB=new T.MeshBasicMaterial({color:0xc9ae80,transparent:true,opacity:0.28,side:T.DoubleSide,depthWrite:false})
+ const ringGeoB=new T.RingGeometry(3.04,3.072,128)
+ const ringMatB=new T.MeshBasicMaterial({color:0xc9ae80,transparent:true,opacity:0.48,side:T.DoubleSide,depthWrite:false})
  const ringB=new T.Mesh(ringGeoB,ringMatB)
  const tickPositions:number[]=[]
  for(let i=0;i<72;i++){
   const ang=(i/72)*Math.PI*2
-  const r0=i%6===0?2.94:3.01
+  const r0=i%6===0?2.88:2.97
   const r1=3.08
   tickPositions.push(Math.cos(ang)*r0,Math.sin(ang)*r0,0,Math.cos(ang)*r1,Math.sin(ang)*r1,0)
  }
  const tickGeo=new T.BufferGeometry()
  tickGeo.setAttribute('position',new T.Float32BufferAttribute(tickPositions,3))
- const tickMat=new T.LineBasicMaterial({color:0xc9ae80,transparent:true,opacity:0.32,depthWrite:false})
+ const tickMat=new T.LineBasicMaterial({color:0xc9ae80,transparent:true,opacity:0.52,depthWrite:false})
  const ticks=new T.LineSegments(tickGeo,tickMat)
- const arcGeo=new T.RingGeometry(3.45,3.475,96,1,0.3,Math.PI*0.72)
- const arcMat=new T.MeshBasicMaterial({color:0xd98274,transparent:true,opacity:0.32,side:T.DoubleSide,depthWrite:false})
+ const arcGeo=new T.RingGeometry(3.42,3.478,96,1,0.3,Math.PI*0.72)
+ const arcMat=new T.MeshBasicMaterial({color:0xd98274,transparent:true,opacity:0.54,side:T.DoubleSide,depthWrite:false})
  const arcA=new T.Mesh(arcGeo,arcMat)
  const arcB=new T.Mesh(arcGeo,arcMat);arcB.rotation.z=Math.PI
  halo.add(ringA,ringB,ticks,arcA,arcB)
  halo.position.set(1.2,0,-1.4)
+ const heroSticker=specimen.children[3] as T.Mesh<T.PlaneGeometry,T.MeshStandardMaterial>
+ const heroPatch=specimen.children[4] as T.Mesh<T.PlaneGeometry,T.MeshBasicMaterial>
+ const labelTextures=new Map<number,T.CanvasTexture>()
+ let appliedCenter=2,heroKick=0
  const trip=traverse(scene,cam,canvas,()=>session.current)
  const probeScale=new T.Vector3(),radii=field.children.map(g=>g.scale.clone()),ray=new T.Raycaster()
  let hot=-1,start=0
@@ -212,7 +218,7 @@ export function Dive({onModel,onBudget}:{onBudget:(k:number)=>void,onModel:(m:nu
  canvas.onpointermove=e=>{if(!drag&&!tail)inspect(e);x=e.clientX/innerWidth-.5;y=e.clientY/innerHeight-.5
  if(drag&&!tail&&e.isPrimary){dx+=e.movementX*.011;dy+=e.movementY*.011}}
  canvas.onpointerleave=()=>{hot=-1;x=y=0}
- return {stop(){trip.stop();moteGeo.dispose();moteMat.dispose();ringGeoA.dispose();ringMatA.dispose();ringGeoB.dispose();ringMatB.dispose();tickGeo.dispose();tickMat.dispose();arcGeo.dispose();arcMat.dispose();optics.forEach(tex=>tex.dispose())},draw:t=>{
+ return {stop(){trip.stop();moteGeo.dispose();moteMat.dispose();ringGeoA.dispose();ringMatA.dispose();ringGeoB.dispose();ringMatB.dispose();tickGeo.dispose();tickMat.dispose();arcGeo.dispose();arcMat.dispose();labelTextures.forEach(tx=>tx.dispose());optics.forEach(tex=>tex.dispose())},draw:t=>{
  moteUniforms.uTime.value=t
  moteUniforms.uFade.value=tail>0?Math.max(0,1-tail*.42):1
  motes.position.x=-rx*.45;motes.position.y=-ry*.32
@@ -228,23 +234,42 @@ export function Dive({onModel,onBudget}:{onBudget:(k:number)=>void,onModel:(m:nu
  const intro=reduced?0:Math.pow(clamp(1-(performance.now()-t0)/1350,0,1),3)
  rx+=(x-rx)*.07;ry+=(y-ry)*.07
  if(!drag&&enter){dx*=.93;dy*=.93}
+ // Swap the live 3D glass specimen tissue & printed label when visitor selects C0–C4 right on the hero
+ const activeC=session.current.c
+ if(activeC!==appliedCenter){
+  appliedCenter=activeC
+  const activeId=samples[activeC]??47644
+  if(!optics.has(activeId))optics.set(activeId,texture(activeId))
+  heroPatch.material.map=optics.get(activeId)!
+  heroPatch.material.needsUpdate=true
+  if(!labelTextures.has(activeC)){
+   const lTex=new T.CanvasTexture(makeLabelCanvas(activeId,activeC))
+   lTex.colorSpace=T.SRGBColorSpace
+   labelTextures.set(activeC,lTex)
+  }
+  heroSticker.material.map=labelTextures.get(activeC)!
+  heroSticker.material.needsUpdate=true
+  heroKick=1
+ }
+ heroKick*=.90
  const haloFade=clamp(1-u*3.2,0,1)*(1-clamp(tail*2,0,1))
  halo.visible=haloFade>.01
  if(halo.visible){
-  halo.scale.setScalar((mobile?0.68:1.18)*(1+(1-haloFade)*0.32))
+  halo.scale.setScalar((mobile?0.68:1.22)*(1+(1-haloFade)*0.32+heroKick*0.09))
   halo.position.set(mobile?0:z*a*0.14+rx*0.35,(mobile?-0.08*z:0)+ry*0.28,-1.8)
   halo.rotation.set(ry*0.16,rx*0.22,0)
-  ringB.rotation.z=t*0.045
-  ticks.rotation.z=-t*0.035
-  arcA.rotation.z=t*0.08
-  arcB.rotation.z=Math.PI+t*0.08
-  ringMatA.opacity=0.34*haloFade
-  ringMatB.opacity=0.28*haloFade
-  tickMat.opacity=0.32*haloFade
-  arcMat.opacity=0.30*haloFade
+  ringB.rotation.z=t*0.055+heroKick*0.6
+  ticks.rotation.z=-t*0.045-heroKick*0.4
+  arcA.rotation.z=t*0.095
+  arcB.rotation.z=Math.PI+t*0.095
+  ringMatA.opacity=(0.56+heroKick*0.28)*haloFade
+  ringMatB.opacity=(0.48+heroKick*0.26)*haloFade
+  tickMat.opacity=(0.52+heroKick*0.28)*haloFade
+  arcMat.opacity=(0.54+heroKick*0.28)*haloFade
  }
+ if(!tail&&cam.position.x!==0)cam.position.x=0
  specimen.position.set(-.66+enter*(.66+(mobile?0:z*a*.124)),enter*((mobile?-.115*z:0)+.075*Math.sin(t)),0)
- specimen.rotation.set(enter*(-.43+ry*.35+dy+intro),enter*(-.24+rx*.5+dx+.05*Math.sin(t*.7)),enter*(.56+.045*Math.cos(t*.6)-intro*.56),'ZXY')
+ specimen.rotation.set(enter*(-.43+ry*.35+dy+intro+heroKick*.14),enter*(-.24+rx*.5+dx+.05*Math.sin(t*.7)+heroKick*.28),enter*(.56+.045*Math.cos(t*.6)-intro*.56),'ZXY')
  field.visible=u>.36;uniforms.time.value=t*.48;uniforms.stain.value=clamp((u-.69)*4,0,1)
  field.scale.setScalar(mobile?.46:1);field.position.x=(mobile?0:.68)+rx*.36;field.position.y=(mobile?-.55:0)+ry*.3
  field.children.forEach((g,i)=>{g.scale.lerp(probeScale.copy(radii[i]).multiplyScalar(hot===i&&!tail?1.09:1),.16);g.rotation.set(i?i+t*.05:dy,i?i+t*.08:dx+t*.16,i*.7)})
@@ -266,7 +291,14 @@ export function Dive({onModel,onBudget}:{onBudget:(k:number)=>void,onModel:(m:nu
  return()=>{el.removeEventListener("keydown",seek);clean?.();trigger.kill()}
  },[])
  return <div ref={root} style={{height:(span+1)*100+"svh"}} className="dive" data-step="glass" id="step0"><Tour/><div className="surface">
- <div className="print"><small>01 &nbsp; / &nbsp; Computational pathology</small><h1>Path<em>Shift</em></h1><h2>One tissue.<br/><em>Many appearances.</em></h2><p>Investigating how pathology foundation models interpret H&amp;E tissue across staining shifts, hospital scanners and limited labels.</p><div className="hero-portal-wrap"><ScenePortalLink to="/dataset?id=47644" label="Explore the study" onClick={()=>follow(47644)}/><ScenePortalLink to="/results" label="View the results" className="scene-portal--quiet"/></div><div className="hero-telemetry"><span className="hero-pulse" aria-hidden="true"/><span>Specimen #47644</span><i>·</i><span>Centre 2</span><i>·</i><span>96 × 96 H&amp;E</span></div></div>
+ <AmbientField intensity={0.85} className="hero-ambient-field"/>
+ <div className="print"><small>01 &nbsp; / &nbsp; Computational pathology</small><h1>Path<em>Shift</em></h1><h2>One tissue.<br/><em>Many appearances.</em></h2><p>Investigating how pathology foundation models interpret H&amp;E tissue across staining shifts, hospital scanners and limited labels.</p>
+ <div className="hero-portal-wrap"><ScenePortalLink to={'/dataset?id='+settings.id} label="Explore the study" onClick={()=>follow(settings.id)}/><ScenePortalLink to="/results" label="View the results" className="scene-portal--quiet"/><button type="button" className="scene-portal scene-portal--quiet" onClick={()=>document.getElementById('stain-horizon')?.scrollIntoView({behavior:'smooth'})}>Highlights ↓</button></div>
+ <div className="hero-centre-deck" role="group" aria-label="Switch live specimen on the glass slide">
+  <span className="hcd-label">Live glass mount · Swap hospital</span>
+  <div className="hcd-pills">{samples.map((sid,i)=><button key={sid} type="button" aria-pressed={settings.c===i} onClick={()=>{setHeroSwap(n=>n+1);centre(i)}}>C{i}</button>)}</div>
+ </div>
+ <div className="hero-telemetry" key={heroSwap+'-'+settings.c}><span className="hero-pulse" aria-hidden="true"/><span>#{settings.id}</span><i>·</i><span>C{settings.c}</span><i>·</i><span>{study?'ΔE '+study.centres[settings.c].delta_e_from_c0.toFixed(1):'96 × 96 H&E'}</span>{study&&<><i>·</i><span>{pct(avg(study.runs.filter(r=>r.protocol==='LOCO'&&r.center===settings.c&&r.model==='phikon'&&r.strategy==='raw_linear').map(r=>r.accuracy)))} held-out</span></>}</div></div>
  <div ref={mount} className="space" role="img" aria-label="Interactive glass slide with patch 47644, followed by illustrative cells"/>
  <div className="ocular"/><aside className="micro"><small>02 / Real H&amp;E · C2</small><h2>Into the tissue.</h2>Patch 47644 · 96 × 96 pixels<br/>The central 32 × 32 pixels determine the tumour label.<br/><ScenePortalLink to="/viewer" label="Open slide viewer" onClick={()=>follow(47644)}/></aside>
  <aside className="cyto"><small>03 / Illustrative cells</small><h2>What happens when the same tissue <em>looks different?</em></h2>
