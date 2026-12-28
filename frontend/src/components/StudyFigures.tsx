@@ -1,5 +1,7 @@
 import {Inventory} from './Inventory'
 import {Archive} from './Spatial'
+import {follow} from './Specimen'
+import {Link} from 'react-router-dom'
 import {useEffect,useRef,useState} from 'react'
 import {Study,avg,sd,pct,photo,models,names} from '../lib/study'
 export function Centres({d}:{d:Study}){
@@ -36,7 +38,7 @@ export function Budget({d,initial=0,budget=4,slides=false}:{d:Study,initial?:num
  <div className="choices">{names.map((n,i)=><button key={n} aria-pressed={bb===i} onClick={()=>pick(i)}>{n}</button>)}</div>
  <div className="duet"><div>
  <div className="choices">{[42,123,2024].map(n=><button key={n} aria-pressed={seed===n} onClick={()=>random(n)}>Seed {n}</button>)}</div>
-   <div className="support">{r?.support.map((id,i)=><a key={id} href={'/dataset?id='+id} title={'#'+id+(i<k?' · normal':' · tumour')}><img alt={'Support patch '+id} src={photo(id)}/></a>)}</div>
+   <div className="support">{r?.support.map((id,i)=><Link key={id} viewTransition to={'/dataset?id='+id} onClick={()=>follow(id)} title={'#'+id+(i<k?' · normal':' · tumour')}><img alt={'Support patch '+id} src={photo(id)}/></Link>)}</div>
  <small>{2*k} patches · seed {seed} · {r&&pct(r.accuracy)} accuracy · first {k} normal, then {k} tumour · sampling unit is a patch</small></div>
  <div><h3 key={k+bb*100}>{pct(avg(values(k)))} ± {(100*sd(values(k))).toFixed(1)} pp</h3>
  <svg viewBox="0 0 440 185" aria-label="Accuracy by patches per class with standard deviation">{[0,.5,1].map(t=><g key={t}><text x="0" y={153-130*t}>{t*100}%</text><path d={'M42 '+(148-130*t)+'h380'} stroke="#bdb9ac"/></g>)}

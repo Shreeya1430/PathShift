@@ -1,5 +1,7 @@
 import {Tour} from './Tour'
-import {useSpecimen} from './Specimen'
+import {useSpecimen,follow} from './Specimen'
+import {ScenePortalLink} from './ContextBridge'
+import {readExploreState,saveExploreState} from '../lib/navigation'
 import {sceneAt,span,stops} from './Timeline'
 import {Chapters} from './Chapters'
 import {traverse,Session,Projection} from './Traverse'
@@ -67,12 +69,18 @@ export function Dive({onModel,onBudget}:{onBudget:(k:number)=>void,onModel:(m:nu
  const captions=['Rotate the glass mount','Inspect the central label region','Explore illustrative anatomy','Compare stain transformations','Compare hospital samples','Search the pilot archive','Trace an encoder vector','Vary labels per class','Inspect held-out predictions','Open the research tools']
  const preview=(i:number)=><><img alt="" src={'/samples/'+samples[i<3?2:i%5]+'.png'}/><b>{titles[i]}</b><small>{captions[i]}</small></>
  const {study}=useStudy()
+ const initialExplore=useRef(readExploreState()).current
  const [phase,move]=useState(0)
- const [settings,change]=useState({touch:false,page:0,site:-1,truth:-1,query:"",tone:0,free:true,other:-1,c:2,index:0,budget:4,errors:false,focus:0,id:47644,model:0,by:false,reset:0,inspect:false,zoom:false})
+ const [settings,change]=useState({touch:false,page:0,site:-1,truth:-1,query:"",tone:0,free:true,other:-1,c:initialExplore.center,index:0,budget:initialExplore.budget,errors:false,focus:0,id:samples[initialExplore.center]??47644,model:initialExplore.modelIdx,by:false,reset:0,inspect:false,zoom:false})
  const [projections,load]=useState<Record<string,Projection>>()
- const update=(v:Partial<Session>)=>{if(v.budget)onBudget(v.budget);if(v.model!==undefined)onModel(v.model);change(prev=>({...prev,...v}))}
+ const update=(v:Partial<Session>)=>{
+  if(v.budget){onBudget(v.budget);saveExploreState({budget:v.budget})}
+  if(v.model!==undefined){onModel(v.model);saveExploreState({modelIdx:v.model})}
+  if(v.c!==undefined){saveExploreState({center:v.c})}
+  change(prev=>({...prev,...v}))
+ }
  const [neighbours,near]=useState<Record<string,number[][][]>>()
- const centre=useRef((v:number)=>{const c=v<5?v:samples.indexOf(v);if(c>=0)change(prev=>({...prev,c,id:samples[c],zoom:false,inspect:false}))}).current
+ const centre=useRef((v:number)=>{const c=v<5?v:samples.indexOf(v);if(c>=0){saveExploreState({center:c});change(prev=>({...prev,c,id:samples[c],zoom:false,inspect:false}))}}).current
  const session=useRef<Session>(null!)
  const pinned=useSpecimen()
  useEffect(()=>{if(study&&pinned!==null){
@@ -107,6 +115,66 @@ export function Dive({onModel,onBudget}:{onBudget:(k:number)=>void,onModel:(m:nu
  el.addEventListener('keydown',seek)
  const clean=stage(mount.current!,(scene,cam,canvas)=>{
  const specimen=slide(47644,2),{field,uniforms,background,sync}=cells()
+ // Soft optical depth-field motes suspended around the glass slide & microscope opening
+ const moteCount=130
+ const motePos=new Float32Array(moteCount*3),moteSeed=new Float32Array(moteCount)
+ for(let i=0;i<moteCount;i++){
+  motePos[i*3]=(Math.sin(i*12.9898)*43758.5453%1)*18
+  motePos[i*3+1]=(Math.sin(i*78.233)*43758.5453%1)*10
+  motePos[i*3+2]=-6+((Math.abs(Math.sin(i*45.164))*14))
+  moteSeed[i]=i*0.37
+ }
+ const moteGeo=new T.BufferGeometry()
+ moteGeo.setAttribute('position',new T.BufferAttribute(motePos,3))
+ moteGeo.setAttribute('aSeed',new T.BufferAttribute(moteSeed,1))
+ const moteUniforms={uTime:{value:0},uFade:{value:1}}
+ const moteMat=new T.ShaderMaterial({
+  transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:moteUniforms,
+  vertexShader:`attribute float aSeed;uniform float uTime;varying float vAlpha;
+  void main(){
+   vec3 p=position;
+   p.x+=sin(uTime*.22+aSeed*3.1)*.45;
+   p.y+=cos(uTime*.18+aSeed*2.7)*.38;
+   vec4 mv=modelViewMatrix*vec4(p,1.);
+   gl_PointSize=clamp((24.0+sin(aSeed*9.)*14.0)/max(1.5,-mv.z),2.0,16.0);
+   vAlpha=.28+.24*sin(uTime*.6+aSeed*5.3);
+   gl_Position=projectionMatrix*mv;
+  }`,
+  fragmentShader:`uniform float uFade;varying float vAlpha;
+  void main(){
+   float d=length(gl_PointCoord-.5)*2.;
+   float glow=smoothstep(1.,0.,d);
+   vec3 col=mix(vec3(.92,.72,.68),vec3(.82,.70,.50),gl_PointCoord.x);
+   gl_FragColor=vec4(col,glow*glow*vAlpha*uFade);
+  }`
+ })
+ const motes=new T.Points(moteGeo,moteMat)
+ motes.frustumCulled=false
+ // Precision 3D optical reticle halo framing the opening specimen (champagne/rose brass rings)
+ const halo=new T.Group()
+ const ringGeoA=new T.RingGeometry(2.62,2.638,128)
+ const ringMatA=new T.MeshBasicMaterial({color:0xe6b7c4,transparent:true,opacity:0.34,side:T.DoubleSide,depthWrite:false})
+ const ringA=new T.Mesh(ringGeoA,ringMatA)
+ const ringGeoB=new T.RingGeometry(3.08,3.092,128)
+ const ringMatB=new T.MeshBasicMaterial({color:0xc9ae80,transparent:true,opacity:0.28,side:T.DoubleSide,depthWrite:false})
+ const ringB=new T.Mesh(ringGeoB,ringMatB)
+ const tickPositions:number[]=[]
+ for(let i=0;i<72;i++){
+  const ang=(i/72)*Math.PI*2
+  const r0=i%6===0?2.94:3.01
+  const r1=3.08
+  tickPositions.push(Math.cos(ang)*r0,Math.sin(ang)*r0,0,Math.cos(ang)*r1,Math.sin(ang)*r1,0)
+ }
+ const tickGeo=new T.BufferGeometry()
+ tickGeo.setAttribute('position',new T.Float32BufferAttribute(tickPositions,3))
+ const tickMat=new T.LineBasicMaterial({color:0xc9ae80,transparent:true,opacity:0.32,depthWrite:false})
+ const ticks=new T.LineSegments(tickGeo,tickMat)
+ const arcGeo=new T.RingGeometry(3.45,3.475,96,1,0.3,Math.PI*0.72)
+ const arcMat=new T.MeshBasicMaterial({color:0xd98274,transparent:true,opacity:0.32,side:T.DoubleSide,depthWrite:false})
+ const arcA=new T.Mesh(arcGeo,arcMat)
+ const arcB=new T.Mesh(arcGeo,arcMat);arcB.rotation.z=Math.PI
+ halo.add(ringA,ringB,ticks,arcA,arcB)
+ halo.position.set(1.2,0,-1.4)
  const trip=traverse(scene,cam,canvas,()=>session.current)
  const probeScale=new T.Vector3(),radii=field.children.map(g=>g.scale.clone()),ray=new T.Raycaster()
  let hot=-1,start=0
@@ -137,16 +205,20 @@ export function Dive({onModel,onBudget}:{onBudget:(k:number)=>void,onModel:(m:nu
  const shell=field.children[0].children[0] as T.Mesh<T.SphereGeometry,T.ShaderMaterial>
  shell.material.uniforms.membraneExit={value:0}
  shell.material.fragmentShader='uniform float membraneExit;\n'+shell.material.fragmentShader.replace('grain*.07);','grain*.07);gl_FragColor.a*=1.-membraneExit;')
- scene.add(specimen,field,background);field.position.z=-6
+ scene.add(specimen,field,background,motes,halo);field.position.z=-6
  let x=0,y=0,rx=0,ry=0,drag=false,dx=0,dy=0,t0=performance.now(),u=p
  canvas.onpointerdown=e=>{start=e.clientX;inspect(e);drag=true;canvas.setPointerCapture(e.pointerId)}
  canvas.onlostpointercapture=()=>drag=false
  canvas.onpointermove=e=>{if(!drag&&!tail)inspect(e);x=e.clientX/innerWidth-.5;y=e.clientY/innerHeight-.5
  if(drag&&!tail&&e.isPrimary){dx+=e.movementX*.011;dy+=e.movementY*.011}}
  canvas.onpointerleave=()=>{hot=-1;x=y=0}
- return {stop(){trip.stop();optics.forEach(tex=>tex.dispose())},draw:t=>{
+ return {stop(){trip.stop();moteGeo.dispose();moteMat.dispose();ringGeoA.dispose();ringMatA.dispose();ringGeoB.dispose();ringMatB.dispose();tickGeo.dispose();tickMat.dispose();arcGeo.dispose();arcMat.dispose();optics.forEach(tex=>tex.dispose())},draw:t=>{
+ moteUniforms.uTime.value=t
+ moteUniforms.uFade.value=tail>0?Math.max(0,1-tail*.42):1
+ motes.position.x=-rx*.45;motes.position.y=-ry*.32
+ motes.visible=tail<2.5
  if(!tail&&cam.position.x!==0)cam.position.x=0
- if(tail>=1.38){field.visible=background.visible=false;specimen.visible=false;u=1;return trip.draw(tail,t)}
+ if(tail>=1.38){field.visible=background.visible=halo.visible=false;specimen.visible=false;u=1;return trip.draw(tail,t)}
  if(tail<1.34){cam.rotation.set(0,0,0);cam.position.x=cam.position.y=0;canvas.style.touchAction="pan-y"}
  u+= (p-u)*(reduced?1:.17)
  const enter=clamp(1-u*5,0,1),mobile=cam.aspect<.93,a=cam.aspect
@@ -156,6 +228,21 @@ export function Dive({onModel,onBudget}:{onBudget:(k:number)=>void,onModel:(m:nu
  const intro=reduced?0:Math.pow(clamp(1-(performance.now()-t0)/1350,0,1),3)
  rx+=(x-rx)*.07;ry+=(y-ry)*.07
  if(!drag&&enter){dx*=.93;dy*=.93}
+ const haloFade=clamp(1-u*3.2,0,1)*(1-clamp(tail*2,0,1))
+ halo.visible=haloFade>.01
+ if(halo.visible){
+  halo.scale.setScalar((mobile?0.68:1.18)*(1+(1-haloFade)*0.32))
+  halo.position.set(mobile?0:z*a*0.14+rx*0.35,(mobile?-0.08*z:0)+ry*0.28,-1.8)
+  halo.rotation.set(ry*0.16,rx*0.22,0)
+  ringB.rotation.z=t*0.045
+  ticks.rotation.z=-t*0.035
+  arcA.rotation.z=t*0.08
+  arcB.rotation.z=Math.PI+t*0.08
+  ringMatA.opacity=0.34*haloFade
+  ringMatB.opacity=0.28*haloFade
+  tickMat.opacity=0.32*haloFade
+  arcMat.opacity=0.30*haloFade
+ }
  specimen.position.set(-.66+enter*(.66+(mobile?0:z*a*.124)),enter*((mobile?-.115*z:0)+.075*Math.sin(t)),0)
  specimen.rotation.set(enter*(-.43+ry*.35+dy+intro),enter*(-.24+rx*.5+dx+.05*Math.sin(t*.7)),enter*(.56+.045*Math.cos(t*.6)-intro*.56),'ZXY')
  field.visible=u>.36;uniforms.time.value=t*.48;uniforms.stain.value=clamp((u-.69)*4,0,1)
@@ -179,12 +266,12 @@ export function Dive({onModel,onBudget}:{onBudget:(k:number)=>void,onModel:(m:nu
  return()=>{el.removeEventListener("keydown",seek);clean?.();trigger.kill()}
  },[])
  return <div ref={root} style={{height:(span+1)*100+"svh"}} className="dive" data-step="glass" id="step0"><Tour/><div className="surface">
- <div className="print"><small>01 &nbsp; / &nbsp; Computational pathology</small><h1>Path<em>Shift</em></h1><h2>The same disease.<br/><em>A different appearance.</em></h2><p>Exploring how machines interpret tissue across hospitals, stains and limited labelled data.</p></div>
+ <div className="print"><small>01 &nbsp; / &nbsp; Computational pathology</small><h1>Path<em>Shift</em></h1><h2>One tissue.<br/><em>Many appearances.</em></h2><p>Investigating how pathology foundation models interpret H&amp;E tissue across staining shifts, hospital scanners and limited labels.</p><div className="hero-portal-wrap"><ScenePortalLink to="/dataset?id=47644" label="Explore the study" onClick={()=>follow(47644)}/><ScenePortalLink to="/results" label="View the results" className="scene-portal--quiet"/></div><div className="hero-telemetry"><span className="hero-pulse" aria-hidden="true"/><span>Specimen #47644</span><i>·</i><span>Centre 2</span><i>·</i><span>96 × 96 H&amp;E</span></div></div>
  <div ref={mount} className="space" role="img" aria-label="Interactive glass slide with patch 47644, followed by illustrative cells"/>
- <div className="ocular"/><aside className="micro"><small>02 / Real H&amp;E · C2</small><h2>Into the tissue.</h2>Patch 47644 · 96 × 96 pixels<br/>The central 32 × 32 pixels determine the tumour label.</aside>
+ <div className="ocular"/><aside className="micro"><small>02 / Real H&amp;E · C2</small><h2>Into the tissue.</h2>Patch 47644 · 96 × 96 pixels<br/>The central 32 × 32 pixels determine the tumour label.<br/><ScenePortalLink to="/viewer" label="Open slide viewer" onClick={()=>follow(47644)}/></aside>
  <aside className="cyto"><small>03 / Illustrative cells</small><h2>What happens when the same tissue <em>looks different?</em></h2>
  {['Membrane','Cytoplasm','Nucleus','Hide'].map(l=><button key={l} aria-pressed={l===label} onClick={()=>set(l)}>{l}</button>)}
- <p>{label==='Membrane'?'The translucent boundary around the cell.':label==='Cytoplasm'?'The region between the membrane and nucleus.':label==='Nucleus'?'The darker structure inside the cell.':''}</p></aside>
+ <p>{label==='Membrane'?'The translucent boundary around the cell.':label==='Cytoplasm'?'The region between the membrane and nucleus.':label==='Nucleus'?'The darker structure inside the cell.':''}</p><ScenePortalLink to="/dataset" label="Open tissue archive"/></aside>
  <div className="rim"><a href="#part4">↓ &nbsp; Scroll to explore</a><span>Drag to rotate &nbsp; / &nbsp; Illustrative specimen mount</span><select aria-label="Rendering quality" value={q} onChange={e=>{quality(e.target.value);localStorage.setItem('quality',e.target.value)}}>{['High','Balanced','Low'].map(x=><option key={x}>{x}</option>)}</select></div>
  <Chapters phase={phase} s={session.current} update={update}/>
  <nav className="reticle" aria-label="Research journey" title="Arrow keys for fine movement · Shift for larger steps">{titles.map((n,i)=><a key={n} href={'#part'+(i+1)} aria-label={n}><span>{preview(i)}</span></a>)}<i/><button aria-label="Journey overview" onClick={()=>map.current?.showModal()}>⊕</button></nav>

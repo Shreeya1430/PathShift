@@ -1,12 +1,20 @@
 import {Compare,Gallery,InspectLinks} from '../components/Workbench'
-import {Follow,useSpecimen} from '../components/Specimen'
-import {useRef,useState} from 'react'
+import {Follow,useSpecimen,follow} from '../components/Specimen'
+import {ContextBridge} from '../components/ContextBridge'
+import {saveExploreState} from '../lib/navigation'
+import {useEffect,useRef,useState} from 'react'
+import {useSearchParams} from 'react-router-dom'
 import {useStudy,photo} from '../lib/study'
 import {Centres} from '../components/StudyFigures'
 export function DatasetPage(){
  const {study:d,waiting}=useStudy()
  const pinned=useSpecimen()
- const [c,centre]=useState(''),[l,label]=useState(''),[q,search]=useState(new URLSearchParams(location.search).get('id')||String(pinned??'')),[density,resize]=useState(144),[index,set]=useState(0),[z,zoom]=useState(1),[pan,move]=useState([0,0])
+ const [params]=useSearchParams()
+ const urlCenter=params.get('center')??''
+ const urlId=params.get('id')??''
+ const [c,centre]=useState(urlCenter),[l,label]=useState(''),[q,search]=useState(urlId||(urlCenter?'':String(pinned??''))),[density,resize]=useState(144),[index,set]=useState(0),[z,zoom]=useState(1),[pan,move]=useState([0,0])
+ useEffect(()=>{if(urlCenter!==''&&/^[0-4]$/.test(urlCenter)){centre(urlCenter);saveExploreState({center:Number(urlCenter)})}},[urlCenter])
+ useEffect(()=>{if(urlId){search(urlId);set(0)}},[urlId])
  const [mode,switchTo]=useState(0),[ids,choose]=useState<number[]>([]),[limit,more]=useState(72)
  const modal=useRef<HTMLDialogElement>(null)
  if(!d)return <p>{waiting}</p>
@@ -30,6 +38,17 @@ export function DatasetPage(){
  <div className="inspectImage" onPointerDown={e=>e.currentTarget.setPointerCapture(e.pointerId)} onPointerMove={e=>{if(e.buttons)move(([x,y])=>[x+e.movementX,y+e.movementY])}}><img draggable={false} src={photo(p.image_id)} alt={'Patch '+p.image_id} style={{transform:'translate('+pan[0]+'px,'+pan[1]+'px) scale('+z+')'}}/></div>
  <label>Display zoom {z}× · drag to pan<input type="range" min="1" max="6" value={z} onChange={e=>{zoom(+e.target.value);move([0,0])}}/></label>
  <Follow id={p.image_id}/> <button onClick={()=>pair(p.image_id)}>{ids.includes(p.image_id)?"Remove comparison":"Add to comparison"}</button><InspectLinks id={p.image_id}/> Patch {p.image_id} · C{p.center} · {p.partition} · slide {p.slide} · patient {p.patient} · node {p.node} · ({p.x_coord}, {p.y_coord}) · {p.label?'tumour':'normal'}</>}</dialog>
- <h3>Where the patches come from</h3><p>Balanced sample from the <a href="https://huggingface.co/datasets/wltjr1007/Camelyon17-WILDS">WILDS mirror ↗</a>. All 50 sampled slides contain tumour cells, including ITC. Normal patches can occur on positive slides. All 1,200 pilot records match official metadata. The full benchmark is pending.</p>
- <Centres d={d}/></div>
+ <h3>Where the patches come from</h3><p>Balanced sample from the <a href="https://huggingface.co/datasets/wltjr1007/Camelyon17-WILDS" target="_blank" rel="noreferrer">WILDS mirror ↗</a>. All 50 sampled slides contain tumour cells, including ITC. Normal patches can occur on positive slides. All 1,200 pilot records match official metadata. The full benchmark is pending.</p>
+ <Centres d={d}/>
+ <ContextBridge
+   eyebrow={p ? `Selected specimen #${p.image_id} · C${p.center}` : 'Next step in the journey'}
+   title="Move from raw specimen to stain and model analysis"
+   description="Open the currently inspected tissue directly inside the stain workstation, slide coordinate viewer, or live classifier workbench."
+   actions={[
+     { to: p ? `/preprocessing?id=${p.image_id}` : '/preprocessing', label: 'Compare stains', primary: true, onClick: () => { if (p) follow(p.image_id); } },
+     { to: '/viewer', label: 'Inspect slide', onClick: () => { if (p) follow(p.image_id); } },
+     { to: p ? `/lab?id=${p.image_id}` : '/lab', label: 'Test model', onClick: () => { if (p) follow(p.image_id); } },
+   ]}
+ />
+ </div>
 }

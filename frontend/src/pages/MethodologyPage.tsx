@@ -1,5 +1,6 @@
-import { Link } from 'react-router-dom';
 import { Trace } from '../components/Atlas';
+import { ContextBridge } from '../components/ContextBridge';
+import { AmbientField } from '../components/AmbientField';
 
 export function MethodologyPage() {
   return (
@@ -14,16 +15,24 @@ export function MethodologyPage() {
         barrier in order.
       </p>
 
-      {/* Single authoritative interactive pipeline (removes duplicate static 6-box grid) */}
-      <Trace />
-
-      <div className="chapter-bridge">
-        <div>
-          <small>Local model status · Verified offline checkpoints</small>
-          <strong>Phikon, ResNet-50, DenseNet-121, CONCH &amp; UNI</strong>
+      {/* Single authoritative interactive pipeline framed by subtle GLSL caustics */}
+      <div className="ps-shader-frame ps-shader-section">
+        <AmbientField intensity={0.6} />
+        <div className="ps-shader-content">
+          <Trace />
         </div>
-        <Link viewTransition to="/lab">Inspect encoders in Model Lab →</Link>
       </div>
+
+      <ContextBridge
+        eyebrow="Put the pipeline to work"
+        title="Inspect encoders, configure an experiment, or trace the replication commands"
+        description="Every stage above connects directly to its working research tool."
+        actions={[
+          { to: '/lab', label: 'Open Model Laboratory', primary: true },
+          { to: '/studio', label: 'Experiment Studio' },
+          { to: '/docs', label: 'Reproducibility guide' },
+        ]}
+      />
     </div>
   );
 }

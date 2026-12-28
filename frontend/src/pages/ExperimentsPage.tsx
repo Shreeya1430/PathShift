@@ -1,4 +1,5 @@
 import {Ledger} from '../components/Ledger'
+import {ContextBridge} from '../components/ContextBridge'
 import { useEffect, useState } from 'react';
 import { BarComparisonChart } from '../components/Charts';
 import { AblationRow, api, fmtNum, fmtPct, ModelInfo, STRATEGY_LABELS } from '../lib/api';
@@ -142,6 +143,17 @@ export function ExperimentsPage() {
             </table>
           </div>
       </section>
+
+      <ContextBridge
+        eyebrow="After comparing runs"
+        title="Inspect ROC curves, failure modes, and interpreted pilot findings"
+        description="Jump straight into per-patch confusion matrices or configure a new reproducible run."
+        actions={[
+          { to: '/results', label: 'Open Results Observatory', primary: true },
+          { to: '/studio', label: 'Configure a run in Studio' },
+          { to: '/insights', label: 'Read Findings' },
+        ]}
+      />
     </div>
   );
 }

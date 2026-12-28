@@ -67,9 +67,11 @@ export function slide(id:number,c:number){
  float rim=pow(1.-abs(dot(N,V)),2.);
  float s=R.x+R.y*.55;
  float strip=pow(max(0.,cos(9.*s)),22.)+.5*pow(max(0.,cos(14.*R.y)),40.);
+ float glint=pow(max(0.,dot(R,normalize(vec3(.35,.75,.55)))),28.);
  float dust=fract(sin(dot(floor(p*1000.),vec2(12.9898,78.233)))*43758.);
- vec3 col=mix(vec3(.44,.19,.24),vec3(1.,.92,.84),.5+.45*sin(Q.x*9.+Q.y*4.));
- gl_FragColor=vec4(col+strip*.55+rim*.48+dust*.035,.18+strip*.32+rim*.76+dust*.035);}`})
+ vec3 warmIridescence=mix(vec3(.88,.66,.68),vec3(.92,.82,.64),.5+.5*sin(Q.x*7.5+Q.y*5.2));
+ vec3 col=mix(vec3(.44,.17,.24),warmIridescence,.52+.38*sin(Q.x*9.+Q.y*4.));
+ gl_FragColor=vec4(col+strip*.58+glint*.72+rim*.56+dust*.035,.19+strip*.34+glint*.45+rim*.78+dust*.035);}`})
  const body=new T.Mesh(new RoundedBoxGeometry(6.6,2.28,.115,4,.055),glass)
  group.add(body)
  for(const z of [-.055,.058]){

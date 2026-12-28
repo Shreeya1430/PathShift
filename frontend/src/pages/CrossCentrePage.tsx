@@ -1,18 +1,34 @@
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Orbit } from '../components/Observatory';
+import { ContextBridge } from '../components/ContextBridge';
+import { saveExploreState } from '../lib/navigation';
 import { names, useStudy } from '../lib/study';
 import { BarComparisonChart } from '../components/Charts';
 import { api, BACKBONE_COLORS, fmtNum, fmtPct, LocoRow, STRATEGY_LABELS } from '../lib/api';
 
 export function CrossCentrePage() {
   const { study, waiting } = useStudy();
+  const [params, setParams] = useSearchParams();
+  const initialCenter = (() => {
+    const raw = Number(params.get('center'));
+    return Number.isInteger(raw) && raw >= 0 && raw <= 4 ? raw : 2;
+  })();
   const [bb, pick] = useState(0);
-  const [c, centre] = useState(2);
+  const [c, centre] = useState(initialCenter);
   const [rows, setRows] = useState<LocoRow[]>([]);
   const [strategy, setStrategy] = useState<string>('raw_linear');
   const [metric, setMetric] = useState<'accuracy' | 'auroc'>('accuracy');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  const selectCentre = (next: number) => {
+    centre(next);
+    saveExploreState({ center: next });
+    const nextParams = new URLSearchParams(params);
+    nextParams.set('center', String(next));
+    setParams(nextParams, { replace: true });
+  };
 
   useEffect(() => {
     api
@@ -60,7 +76,7 @@ export function CrossCentrePage() {
           d={study}
           bb={bb}
           c={c}
-          select={centre}
+          select={selectCentre}
           method={study.runs.some((x) => x.protocol === 'LOCO' && x.strategy === strategy) ? strategy : 'raw_linear'}
         />
       ) : (
@@ -136,6 +152,17 @@ export function CrossCentrePage() {
           </div>
         </section>
       )}
+
+      <ContextBridge
+        eyebrow={`Held-out hospital C${c}`}
+        title={`Inspect tissue specimens and failure patterns for Centre ${c}`}
+        description="See what images from this hospital actually look like or continue straight into the pilot discoveries and few-shot curves."
+        actions={[
+          { to: `/dataset?center=${c}`, label: `Browse Centre ${c} specimens`, primary: true },
+          { to: '/insights', label: 'Open Findings' },
+          { to: '/few-shot', label: 'Explore Few-shot Learning' },
+        ]}
+      />
     </div>
   );
 }

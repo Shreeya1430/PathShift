@@ -1,17 +1,24 @@
 import {Architecture} from '../components/Workbench'
-import {Follow,useSpecimen} from '../components/Specimen'
+import {Follow,useSpecimen,follow} from '../components/Specimen'
+import {ContextBridge} from '../components/ContextBridge'
+import {AmbientField} from '../components/AmbientField'
+import {saveExploreState} from '../lib/navigation'
 import {useStudy} from '../lib/study'
 import {Structure} from '../components/Spatial'
 import { useEffect, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Upload, Play, Layers } from 'lucide-react';
 import { api, fmtPct, ModelInfo, PatchItem, STRATEGY_LABELS } from '../lib/api';
 
 export function LabPage() {
   const pinned=useSpecimen(),{study}=useStudy()
+  const [params]=useSearchParams()
+  const urlModel=params.get('model')
+  const urlId=params.get('id')
   const [models, setModels] = useState<ModelInfo[]>([]);
   const [patches, setPatches] = useState<PatchItem[]>([]);
   const [selectedPatch, setSelectedPatch] = useState<PatchItem | null>(null);
-  const [backbone, setBackbone] = useState<string>('phikon');
+  const [backbone, setBackbone] = useState<string>(urlModel||'phikon');
   const [strategyId, setStrategyId] = useState<string>('raw_linear');
   const [stainMode, setStainMode] = useState<string>('raw');
   const [result, setResult] = useState<any>(null);
@@ -22,9 +29,16 @@ export function LabPage() {
   const [uploadPreview, setUploadPreview] = useState<string | null>(null);
 
   useEffect(() => {
+    if (urlId && Number.isFinite(Number(urlId))) {
+      follow(Number(urlId));
+    }
+  }, [urlId]);
+
+  useEffect(() => {
     api.models().then((res) => {
       setModels(res.models);
-      const trained = res.models.find((m) => m.id === 'phikon' && m.is_trained) || res.models.find((m) => m.is_trained);
+      const fromUrl = urlModel ? res.models.find((m) => m.id === urlModel) : undefined;
+      const trained = fromUrl || res.models.find((m) => m.id === 'phikon' && m.is_trained) || res.models.find((m) => m.is_trained);
       if (trained) {
         setBackbone(trained.id);
         const preferred = ['raw_adapter', 'raw_linear', 'stain_aug_adapter'].find((s) =>
@@ -32,7 +46,7 @@ export function LabPage() {
         );
         setStrategyId(preferred || trained.trained_strategies[0] || 'raw_linear');
       }
-    }).catch(()=>setError('Local model API unavailable.'));
+    }).catch(()=>setError('Local model API unavailable — saved architecture reference scores remain visible above.'));
     api.patches({ center: 2, limit: 16 }).then((res) => {
       setPatches(prev=>[...prev.filter(x=>x.image_id===pinned&&!res.items.some(y=>y.image_id===pinned)),...res.items]);
       if (res.items.length > 0 && pinned===null) setSelectedPatch(res.items[0]);
@@ -100,8 +114,9 @@ export function LabPage() {
 
   return (
     <div className="page-shell">
-      <div className="page-header">
-        <div className="container">
+      <div className="page-header ps-shader-section">
+        <AmbientField intensity={0.58} />
+        <div className="container ps-shader-content">
           <div className="eyebrow">Connected PyTorch Inference Workbench</div>
           <h1 className="page-title">Model Laboratory</h1>{!uploadFile&&selectedPatch&&<div>Patch #{selectedPatch.image_id} · C{selectedPatch.center} <Follow id={selectedPatch.image_id}/></div>}{!uploadFile&&selectedPatch&&<><Architecture id={selectedPatch.image_id} bb={backbone} choose={v=>{setBackbone(v);sessionStorage.setItem("ps-model",String(["phikon","resnet50_imagenet","densenet121_imagenet"].indexOf(v)))}}/><details><summary>Inspect layered model geometry</summary><Structure id={selectedPatch.image_id} model={backbone}/></details></>}
           <p className="page-lead">
@@ -111,7 +126,7 @@ export function LabPage() {
         </div>
       </div>
 
-      {currentModel&&<div className="container modelStrip"><strong>{currentModel.name} · frozen</strong><span>{currentModel.architecture}</span><span>{currentModel.embedding_dim} features</span><a href="/experiments">Compare heads ↗</a></div>}
+      {currentModel&&<div className="container modelStrip"><strong>{currentModel.name} · frozen</strong><span>{currentModel.architecture}</span><span>{currentModel.embedding_dim} features</span><Link viewTransition to="/experiments">Compare heads ↗</Link></div>}
       <section className="section-block">
         <div className="container">
           <div className="grid-2" style={{ gap: '2rem', alignItems: 'start' }}>
@@ -378,6 +393,17 @@ export function LabPage() {
               </div>
             </div>
           </div>
+
+          <ContextBridge
+            eyebrow="Continue from inference"
+            title="Inspect related experiments, launch a run, or study failure cases"
+            description="Compare how this encoder behaves across all five hospital folds and stain strategies using saved pilot records."
+            actions={[
+              { to: '/studio', label: 'Configure a run in Experiment Studio', primary: true },
+              { to: '/experiments', label: 'Compare saved experiments' },
+              { to: `/results?model=${Math.max(0, ['phikon', 'resnet50_imagenet', 'densenet121_imagenet'].indexOf(backbone))}`, label: 'Results Observatory', onClick: () => { const idx = ['phikon', 'resnet50_imagenet', 'densenet121_imagenet'].indexOf(backbone); if (idx >= 0) saveExploreState({ modelIdx: idx }); } },
+            ]}
+          />
         </div>
       </section>
     </div>

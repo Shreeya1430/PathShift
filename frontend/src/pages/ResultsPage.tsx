@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Threshold } from '../components/Observatory';
 import { Mistakes } from '../components/Mistakes';
-import { useSpecimen } from '../components/Specimen';
+import { ContextBridge } from '../components/ContextBridge';
+import { useSpecimen, follow } from '../components/Specimen';
 import { avg, models, names, pct, photo, sd, useStudy } from '../lib/study';
+import { readExploreState, saveExploreState } from '../lib/navigation';
 
 const labels = ['Raw · linear', 'Raw · adapter', 'Augmented · linear', 'Augmented · adapter'];
 const ids = ['raw_linear', 'raw_adapter', 'stain_aug_linear', 'stain_aug_adapter'];
@@ -16,6 +18,8 @@ export function ResultsPage({ embedded = false, encoder = 0 }: { embedded?: bool
   }, []);
 
   const { study: d, waiting } = useStudy();
+  const [params] = useSearchParams();
+  const modelFromUrl = params.get('model');
   const [bb, pick] = useState(0);
   const [c, set] = useState(2);
   const [loco, toggle] = useState(false);
@@ -37,7 +41,19 @@ export function ResultsPage({ embedded = false, encoder = 0 }: { embedded?: bool
     }
   }, [specimen, d, embedded]);
 
-  useEffect(() => pick(embedded ? encoder : Number(sessionStorage.getItem('ps-model') || 0)), [encoder, embedded]);
+  useEffect(() => {
+    if (embedded) {
+      pick(encoder);
+    } else if (modelFromUrl !== null) {
+      const idx = Number(modelFromUrl);
+      if (Number.isInteger(idx) && idx >= 0 && idx <= 2) {
+        pick(idx);
+        saveExploreState({ modelIdx: idx });
+      }
+    } else {
+      pick(readExploreState().modelIdx);
+    }
+  }, [encoder, embedded, modelFromUrl]);
   useEffect(() => {
     inspect(-1);
     tip('');
@@ -183,9 +199,9 @@ export function ResultsPage({ embedded = false, encoder = 0 }: { embedded?: bool
               <button onClick={() => inspect(-1)}>Clear cell</button>
               <div>
                 {selected.map((p) => (
-                  <a key={p.image_id} href={`/dataset?id=${p.image_id}`}>
+                  <Link key={p.image_id} viewTransition to={`/dataset?id=${p.image_id}`} onClick={() => follow(p.image_id)}>
                     <img alt={`Patch ${p.image_id}`} src={photo(p.image_id)} />
-                  </a>
+                  </Link>
                 ))}
               </div>
             </div>
@@ -243,22 +259,17 @@ export function ResultsPage({ embedded = false, encoder = 0 }: { embedded?: bool
         <Mistakes d={d} run={r} cell={cell} />
       </div>
 
-      {/* Clean non-repeating bridges to dedicated Orbit & Few-Shot pages */}
-      <div className="chapter-bridge">
-        <div>
-          <small>Dedicated interactive chapter · Avoids repeating the Orbit here</small>
-          <strong>Move any hospital into the held-out test slot</strong>
-        </div>
-        <Link viewTransition to="/cross-centre">Open Cross-Centre Analysis →</Link>
-      </div>
-
-      <div className="chapter-bridge" style={{ marginTop: '1rem' }}>
-        <div>
-          <small>Dedicated interactive chapter · K = 1, 2, 4, 8, 16, 32</small>
-          <strong>Test patch budgets and slide availability in Learning with less</strong>
-        </div>
-        <Link viewTransition to="/few-shot">Open Few-Shot Lab →</Link>
-      </div>
+      {/* Clean non-repeating contextual bridges */}
+      <ContextBridge
+        eyebrow="Investigate further"
+        title="Move from aggregate scores into hospital shifts and label budgets"
+        description="Trace which hospital centre drives worst-case error, inspect low-label learning curves, or read the interpreted findings."
+        actions={[
+          { to: `/cross-centre?center=${c}`, label: 'Cross-centre Analysis', primary: true },
+          { to: `/few-shot?model=${bb}`, label: 'Few-shot Learning' },
+          { to: '/insights', label: 'Open Findings' },
+        ]}
+      />
 
       <details>
         <summary>Study provenance and settings</summary>

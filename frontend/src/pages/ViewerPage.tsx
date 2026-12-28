@@ -1,4 +1,6 @@
 import {useSpecimen,Follow} from '../components/Specimen'
+import {ContextBridge} from '../components/ContextBridge'
+import {AmbientField} from '../components/AmbientField'
 import {useStudy,photo} from '../lib/study'
 import {InspectLinks} from '../components/Workbench'
 import { useEffect, useMemo, useState } from 'react';
@@ -98,8 +100,9 @@ export function ViewerPage() {
 
   return (
     <div className="page-shell">
-      <div className="page-header">
-        <div className="container">
+      <div className="page-header ps-shader-section">
+        <AmbientField intensity={0.58} />
+        <div className="container ps-shader-content">
           <div className="eyebrow">Authentic Slide-Coordinate Visualisation</div>
           <h1 className="page-title">Slide coordinates</h1>
           <p className="page-lead">
@@ -401,6 +404,17 @@ export function ViewerPage() {
               </div>
             </div>
           </div>
+
+          <ContextBridge
+            eyebrow={hoveredPatch ? `Active tile #${hoveredPatch.image_id}` : 'From slide coordinates to analysis'}
+            title="Test stain shifts or inspect live classifier predictions"
+            description="Keep this sampled region in focus as you move into optical stain comparisons or the frozen-encoder workbench."
+            actions={[
+              { to: hoveredPatch ? `/preprocessing?id=${hoveredPatch.image_id}` : '/preprocessing', label: 'Compare stains', primary: true },
+              { to: hoveredPatch ? `/lab?id=${hoveredPatch.image_id}` : '/lab', label: 'Test in Model Lab' },
+              { to: hoveredPatch ? `/dataset?id=${hoveredPatch.image_id}` : '/dataset', label: 'Browse Dataset Explorer' },
+            ]}
+          />
         </div>
       </section>
 

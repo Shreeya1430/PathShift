@@ -1,9 +1,18 @@
-import { Link } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { Budget } from '../components/StudyFigures';
+import { ContextBridge } from '../components/ContextBridge';
 import { useStudy } from '../lib/study';
+import { readExploreState } from '../lib/navigation';
 
 export function FewShotPage() {
   const { study, waiting } = useStudy();
+  const [params] = useSearchParams();
+  const fallback = readExploreState();
+  const kParam = Number(params.get('k'));
+  const modelParam = Number(params.get('model'));
+  const initialK = [1, 2, 4, 8, 16, 32].includes(kParam) ? kParam : fallback.budget;
+  const initialModel = Number.isInteger(modelParam) && modelParam >= 0 && modelParam <= 2 ? modelParam : fallback.modelIdx;
+
   return (
     <div className="container sheet">
       <span className="kicker">Label budgets · Saved pilot</span>
@@ -21,18 +30,18 @@ export function FewShotPage() {
         <div><small>Question 03</small><span>Why are slide budgets blocked in this pilot?</span></div>
       </div>
 
-      {study ? <Budget d={study} /> : waiting}
+      {study ? <Budget d={study} initial={initialModel} budget={initialK} /> : waiting}
 
-      <div className="chapter-bridge">
-        <div>
-          <small>Continue exploring</small>
-          <strong>Export support IDs or inspect full-budget errors</strong>
-        </div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
-          <a href="/study/metrics.csv" download>Export CSV ↓</a>
-          <Link viewTransition to="/results">Open Results →</Link>
-        </div>
-      </div>
+      <ContextBridge
+        eyebrow="Continue exploring label efficiency"
+        title="Compare full-budget models or inspect cross-centre failure modes"
+        description="Download raw patch-budget support IDs or move directly into hospital-by-hospital transfer analysis."
+        actions={[
+          { to: '/experiments', label: 'Compare available model results', primary: true },
+          { to: '/cross-centre', label: 'Cross-centre Analysis' },
+          { to: '/study/metrics.csv', label: 'Export CSV', download: true },
+        ]}
+      />
     </div>
   );
 }

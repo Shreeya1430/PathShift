@@ -1,6 +1,7 @@
 import {Preview} from '../components/Workbench'
-import {samples,photo} from '../lib/study'
-import { useEffect, useState } from 'react';
+import {ContextBridge} from '../components/ContextBridge'
+import {AmbientField} from '../components/AmbientField'
+import {useEffect, useState } from 'react';
 import { Play, Terminal } from 'lucide-react';
 import { api, fmtNum, fmtPct, ModelInfo } from '../lib/api';
 
@@ -95,8 +96,9 @@ export function StudioPage() {
 
   return (
     <div className="page-shell">
-      <div className="page-header">
-        <div className="container">
+      <div className="page-header ps-shader-section">
+        <AmbientField intensity={0.58} />
+        <div className="container ps-shader-content">
           <div className="eyebrow">Real Async Experiment Runner &amp; Registry</div>
           <h1 className="page-title">Experiment Studio</h1>
           <p className="page-lead">
@@ -344,6 +346,17 @@ export function StudioPage() {
               </div>
             )}
           </div>
+
+          <ContextBridge
+            eyebrow="From configuration to evidence"
+            title="Compare completed runs or inspect full evaluation curves"
+            description="Every studio launch writes a reproducible JSON record; compare saved metrics across protocols and seeds below."
+            actions={[
+              { to: '/experiments', label: 'Compare saved experiments', primary: true },
+              { to: '/results', label: 'Open Results Observatory' },
+              { to: '/docs', label: 'Reproducibility guide' },
+            ]}
+          />
         </div>
       </section>
     </div>

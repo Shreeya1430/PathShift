@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Discover } from '../components/Atlas';
+import { ContextBridge } from '../components/ContextBridge';
 import { useStudy } from '../lib/study';
 import { api } from '../lib/api';
 
@@ -25,7 +26,7 @@ export function InsightsPage() {
         same numbers in a separate card grid.
       </p>
 
-      {/* Single interactive exhibition (removes duplicated .panel findings card grid) */}
+      {/* Single interactive exhibition */}
       <div className="editionLead">{study ? <Discover d={study} /> : waiting}</div>
 
       {limitations.length > 0 && (
@@ -40,6 +41,16 @@ export function InsightsPage() {
           </ul>
         </section>
       )}
+
+      <ContextBridge
+        eyebrow="Verify every discovery"
+        title="Inspect underlying metrics, failure cases, or replication commands"
+        actions={[
+          { to: '/results', label: 'Results Observatory', primary: true },
+          { to: '/experiments', label: 'Experiment Comparisons' },
+          { to: '/docs', label: 'Reproducibility' },
+        ]}
+      />
     </div>
   );
 }

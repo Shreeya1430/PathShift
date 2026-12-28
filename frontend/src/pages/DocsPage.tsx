@@ -1,18 +1,24 @@
 import { useEffect, useState } from 'react';
 import { Replicate } from '../components/Ledger';
+import { ContextBridge } from '../components/ContextBridge';
 import { api } from '../lib/api';
 
 export function DocsPage() {
   const [docs, setDocs] = useState<any>(null);
   const [health, setHealth] = useState<any>(null);
+  const [offline, setOffline] = useState(false);
 
   useEffect(() => {
     Promise.all([api.reproducibility(), api.health()])
       .then(([d, h]) => {
         setDocs(d);
         setHealth(h);
+        setOffline(false);
       })
-      .catch(() => setDocs(null));
+      .catch(() => {
+        setDocs(null);
+        setOffline(true);
+      });
   }, []);
 
   return (
@@ -26,10 +32,10 @@ export function DocsPage() {
         runtime metadata.
       </p>
 
-      {/* Single interactive replication guide (removes duplicated raw <pre> command dumps) */}
+      {/* Single interactive replication guide */}
       <Replicate />
 
-      {health && (
+      {health ? (
         <div className="runtime-strip">
           <div><strong>Platform</strong>{health.platform}</div>
           <div><strong>Python / PyTorch</strong>{health.python} · {health.torch}</div>
@@ -38,6 +44,13 @@ export function DocsPage() {
           <div><strong>Saved Checkpoints</strong>{health.trained_checkpoints}</div>
           <div><strong>Dataset License</strong>{docs?.dataset_license || 'CC0 1.0 Universal'}</div>
         </div>
+      ) : (
+        offline && (
+          <p className="callout-honest" style={{ marginTop: '1.6rem' }}>
+            Local backend is currently offline — copyable replication commands above remain fully available.
+            Start FastAPI on port 8000 to inspect live Python/PyTorch environment metadata.
+          </p>
+        )
       )}
 
       {docs?.integrity_guarantees && (
@@ -53,6 +66,17 @@ export function DocsPage() {
           </p>
         </details>
       )}
+
+      <ContextBridge
+        variant="editorial"
+        eyebrow="Complete the loop"
+        title="Walk through the methodology or launch a verified run in the studio"
+        actions={[
+          { to: '/methodology', label: 'Open Methodology', primary: true },
+          { to: '/studio', label: 'Experiment Studio' },
+          { to: '/', label: 'Return to Opening Slide' },
+        ]}
+      />
     </div>
   );
 }

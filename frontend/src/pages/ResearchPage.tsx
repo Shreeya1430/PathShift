@@ -1,6 +1,9 @@
-import { Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 import { Pipeline } from '../components/StudyFigures';
+import { ContextBridge } from '../components/ContextBridge';
 import { useStudy } from '../lib/study';
+
+const SECTIONS = ['Question', 'Design', 'Limits', 'References'] as const;
 
 const ANCHOR_PAPERS = [
   {
@@ -55,6 +58,23 @@ const ANCHOR_PAPERS = [
 
 export function ResearchPage() {
   const { study: d } = useStudy();
+  const [activeSection, setActiveSection] = useState<string>('Question');
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.find((e) => e.isIntersecting);
+        if (visible?.target.id) setActiveSection(visible.target.id);
+      },
+      { rootMargin: '-28% 0px -55% 0px' }
+    );
+    SECTIONS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <article className="container sheet brief">
       <span className="kicker">Research brief</span>
@@ -63,9 +83,11 @@ export function ResearchPage() {
       </h1>
       <div className="reading" />
 
-      <nav className="actions">
-        {['Question', 'Design', 'Limits', 'References'].map((h) => (
-          <a key={h} href={`#${h}`}>{h}</a>
+      <nav className="actions" aria-label="Research brief sections">
+        {SECTIONS.map((h) => (
+          <a key={h} href={`#${h}`} className={activeSection === h ? 'is-active' : ''}>
+            {h}
+          </a>
         ))}
       </nav>
 
@@ -80,13 +102,15 @@ export function ResearchPage() {
         handful of labelled examples are available.
       </p>
 
-      <div className="chapter-bridge">
-        <div>
-          <small>Visual companion</small>
-          <strong>Compare Macenko, Reinhard, and augmentation interactively</strong>
-        </div>
-        <Link viewTransition to="/preprocessing">Open Stain Laboratory →</Link>
-      </div>
+      <ContextBridge
+        variant="editorial"
+        eyebrow="Visual companion"
+        title="Compare Macenko, Reinhard, and stain augmentation interactively"
+        actions={[
+          { to: '/preprocessing', label: 'Open Stain Laboratory', primary: true },
+          { to: '/methodology', label: 'Trace the Methodology' },
+        ]}
+      />
 
       <h3 id="Design">Study design</h3>
       <p>
@@ -103,18 +127,20 @@ export function ResearchPage() {
 
       <h3 id="Limits">What remains uncertain</h3>
       <p>
-        All 50 sampled pilot slides carry annotated tumour cells (`0` negative slides), so binary whole-slide evaluation
+        All 50 sampled pilot slides carry annotated tumour cells (0 negative slides), so binary whole-slide evaluation
         awaits balanced positive and negative whole slides. Hospital centre conflates staining, scanner optics, and
         case mix. Local CONCH pilot metrics are verified; full 455,954-patch evaluation and UNI extraction remain open.
       </p>
 
-      <div className="chapter-bridge">
-        <div>
-          <small>Exhibition of pilot discoveries</small>
-          <strong>Explore verified cross-centre &amp; ablation findings</strong>
-        </div>
-        <Link viewTransition to="/insights">Open Findings →</Link>
-      </div>
+      <ContextBridge
+        eyebrow="From hypothesis to evidence"
+        title="Explore verified cross-centre findings or dive into raw specimens"
+        actions={[
+          { to: '/insights', label: 'Open Findings', primary: true },
+          { to: '/dataset', label: 'Dataset Explorer' },
+          { to: '/viewer', label: 'Slide Viewer' },
+        ]}
+      />
 
       <h3 id="References">Selected references</h3>
       {ANCHOR_PAPERS.map((r) => (

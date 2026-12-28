@@ -1,6 +1,7 @@
 import {useEffect,useState} from 'react'
+import {Link} from 'react-router-dom'
 import {Study,Run,models,names,avg,pct,photo,samples} from '../lib/study'
-import {Follow} from './Specimen'
+import {Follow,follow} from './Specimen'
 export function Orbit({d,bb,c,select,method='raw_linear',seed}:{d:Study,bb:number,c:number,select:(v:number)=>void,method?:string,seed?:number}){
  const [numbers,table]=useState(false),[peer,compare]=useState(-1)
  const rows=d.runs.filter(x=>x.protocol==='LOCO'&&(!seed||x.seed===seed)&&x.strategy===method)
@@ -19,7 +20,7 @@ export function Orbit({d,bb,c,select,method='raw_linear',seed}:{d:Study,bb:numbe
  <div className="foldScore" key={c+'-'+bb+method}><small>{names[bb]} / C{c} {score(bb,c)===low?' · lowest accuracy':''}</small><strong>{pct(score(bb,c))}</strong>
  Accuracy · {avg(selected.map(x=>x.auroc)).toFixed(3)} AUROC
  <p>{selected[0]?.train} training patches · {patches.length} held out · {patches.filter(p=>p.label).length} tumour</p>
- <div className="strip">{[0,1].flatMap(l=>patches.filter(p=>p.label===l).slice(0,3)).map(p=><a key={p.image_id} href={'/dataset?id='+p.image_id}><img src={photo(p.image_id)} alt={'Inspect '+p.image_id}/></a>)}</div>
+ <div className="strip">{[0,1].flatMap(l=>patches.filter(p=>p.label===l).slice(0,3)).map(p=><Link key={p.image_id} viewTransition to={'/dataset?id='+p.image_id} onClick={()=>follow(p.image_id)}><img src={photo(p.image_id)} alt={'Inspect '+p.image_id}/></Link>)}</div>
  <select aria-label="Compare held-out centres" value={peer} onChange={e=>compare(+e.target.value)}><option value="-1">Compare another fold</option>{samples.map((_,i)=><option key={i} value={i}>C{i}</option>)}</select>
  {peer>=0&&<p>C{peer} · {pct(score(bb,peer))} · C{c} minus C{peer} = {((score(bb,c)-score(bb,peer))*100).toFixed(1)} pp</p>}
  <small>Lowest · {samples.map((_,i)=>i).filter(i=>score(bb,i)===low).map(i=>'C'+i).join(', ')} · {pct(low)}</small></div></div></section>
