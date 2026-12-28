@@ -1,0 +1,28 @@
+{
+  "protocol_id": "five_centre_loco_few_shot",
+  "timestamp_utc": "2026-12-28T12:27:40.931573+00:00",
+  "git_commit": "c7acd7bfb4307c9e4bd31d20f9674cd3df9d4dfd",
+  "command": "python -m ml.experiments.few_shot_loco --include-conch",
+  "elapsed_seconds": 29.06,
+  "completion_status": "completed",
+  "verified_runs": 270,
+  "verified_predictions": 64800,
+  "failed_runs": [],
+  "convergence_warnings": 0,
+  "warning_details": [],
+  "manifest_sha256": "532de5ed713f082024746417db553c0323e3806234fa1263f815ed7754f83789",
+  "feature_cache_sha256": {
+    "phikon": "670c5fb80918bf327c91ab80daeb78aef32e53b000c0ec0364685c38c2532582",
+    "resnet50_imagenet": "920b5edbdb9563db2f09a322407f5523deeadeff0565de642bd709c4ccbca6e1",
+    "densenet121_imagenet": "e23a05ee29353b8f837755eacd0248f14a7731df49c7285dbc1838d5eb32b5b9"
+  },
+  "package_versions": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "scipy": "1.17.1",
+    "sklearn": "1.9.1",
+    "torch": "2.16.0+cpu"
+  },
+  "full_training_loco_baseline_available": true
+}

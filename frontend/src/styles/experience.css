@@ -2736,3 +2736,201 @@ body:has(.dive) .memory {
     transform: none !important;
   }
 }
+
+/* ---------- 17. FIVE-CENTRE LOCO FEW-SHOT LAB (PROTOCOL B) ---------- */
+.fsl-wrap {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.fsl-provenance {
+  padding: 0.72rem 1rem;
+  background: #EFE8DD;
+  border-left: 3px solid #722D43;
+  font-size: 0.82rem;
+  color: #3E2A31;
+}
+
+.fsl-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem 2rem;
+  align-items: flex-end;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid rgba(53, 16, 31, 0.16);
+}
+
+.fsl-ctrl-label {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6B5B60;
+  margin-bottom: 0.45rem;
+}
+
+.fsl-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.fsl-kpis > div {
+  padding: 1.15rem 1.25rem;
+  background: linear-gradient(140deg, #2B0D19 0%, #190D13 100%);
+  color: #F8F5EF;
+  border: 1px solid rgba(201, 174, 128, 0.24);
+}
+
+.fsl-kpis small {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #C9AE80;
+  margin-bottom: 0.35rem;
+}
+
+.fsl-kpis strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: clamp(1.85rem, 2.8vw, 2.6rem);
+  font-weight: 400;
+  line-height: 1.04;
+  color: #F8F5EF;
+}
+
+.fsl-kpis span {
+  display: block;
+  font-size: 0.78rem;
+  color: #DCCBC0;
+  margin-top: 0.25rem;
+}
+
+.fsl-card {
+  padding: clamp(1.25rem, 2.4vw, 2rem);
+  background: #FBF9F5;
+  border: 1px solid rgba(53, 16, 31, 0.15);
+}
+
+.fsl-card small {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #722D43;
+  margin-bottom: 0.25rem;
+}
+
+.fsl-card h3 {
+  margin: 0 0 1rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 2.1vw, 1.8rem);
+  font-weight: 400;
+  color: #1B1718;
+}
+
+.fsl-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.fsl-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  font-size: 0.78rem;
+  color: #4D3F43;
+}
+
+.fsl-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.fsl-legend i {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+}
+
+.fsl-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.fsl-heatmap {
+  display: grid;
+  gap: 5px;
+  overflow-x: auto;
+}
+
+.fsl-hm-head,
+.fsl-hm-row {
+  display: grid;
+  grid-template-columns: 96px repeat(6, minmax(64px, 1fr));
+  gap: 5px;
+  align-items: center;
+}
+
+.fsl-hm-head span {
+  text-align: center;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #51474A;
+  padding-bottom: 4px;
+}
+
+.fsl-hm-row strong {
+  font-family: var(--font-heading);
+  font-size: 0.98rem;
+  font-weight: 400;
+  color: #1B1718;
+}
+
+.fsl-hm-row button {
+  padding: 0.85rem 0.3rem;
+  border: 1px solid transparent;
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.fsl-hm-row button:hover,
+.fsl-hm-row button.is-selected {
+  border-color: #190D13;
+  outline: 2px solid #C9AE80;
+  outline-offset: -3px;
+  transform: scale(1.03);
+}
+
+.fsl-cm-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 340px) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+.fsl-cm-meta p {
+  margin: 0.45rem 0;
+  font-size: 0.92rem;
+  color: #3E3336;
+}
+
+@media (max-width: 900px) {
+  .fsl-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fsl-grid-2,
+  .fsl-cm-layout {
+    grid-template-columns: 1fr;
+  }
+}

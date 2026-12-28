@@ -1,0 +1,26 @@
+{
+  "protocol_id": "five_centre_loco_few_shot_conch_supplementary",
+  "timestamp_utc": "2026-12-28T12:27:47.815786+00:00",
+  "git_commit": "c7acd7bfb4307c9e4bd31d20f9674cd3df9d4dfd",
+  "command": "python -m ml.experiments.few_shot_loco --include-conch",
+  "elapsed_seconds": 6.56,
+  "completion_status": "completed",
+  "verified_runs": 90,
+  "verified_predictions": 21600,
+  "failed_runs": [],
+  "convergence_warnings": 0,
+  "warning_details": [],
+  "manifest_sha256": "532de5ed713f082024746417db553c0323e3806234fa1263f815ed7754f83789",
+  "feature_cache_sha256": {
+    "conch": "cacb48742cac46b958624cc6e42ef45b91fee1eb26a638be732c1521548a2ff5"
+  },
+  "package_versions": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "scipy": "1.17.1",
+    "sklearn": "1.9.1",
+    "torch": "2.16.0+cpu"
+  },
+  "full_training_loco_baseline_available": false
+}

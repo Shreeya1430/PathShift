@@ -1,0 +1,99 @@
+{
+  "all_checks_passed": true,
+  "total_support_sets_verified": 90,
+  "overlapping_image_ids": 0,
+  "overlapping_slide_uids": 0,
+  "overlapping_patients": 0,
+  "held_out_centre_contamination": 0,
+  "nested_support_preserved": true,
+  "identical_support_across_encoders": true,
+  "scaler_fitted_on_2k_only": true,
+  "manifest_audit": {
+    "total_patches": 1200,
+    "total_centres": 5,
+    "total_unique_patients": 43,
+    "total_unique_slides": 50,
+    "per_centre": {
+      "0": {
+        "total": 240,
+        "negative": 120,
+        "positive": 120,
+        "unique_patients": 7,
+        "unique_slides": 10
+      },
+      "1": {
+        "total": 240,
+        "negative": 120,
+        "positive": 120,
+        "unique_patients": 8,
+        "unique_slides": 10
+      },
+      "2": {
+        "total": 240,
+        "negative": 120,
+        "positive": 120,
+        "unique_patients": 9,
+        "unique_slides": 10
+      },
+      "3": {
+        "total": 240,
+        "negative": 120,
+        "positive": 120,
+        "unique_patients": 10,
+        "unique_slides": 10
+      },
+      "4": {
+        "total": 240,
+        "negative": 120,
+        "positive": 120,
+        "unique_patients": 9,
+        "unique_slides": 10
+      }
+    },
+    "manifest_sha256": "532de5ed713f082024746417db553c0323e3806234fa1263f815ed7754f83789"
+  },
+  "feature_caches": {
+    "phikon": {
+      "encoder": "phikon",
+      "path": "artifacts/features/phikon/raw.npz",
+      "sha256": "670c5fb80918bf327c91ab80daeb78aef32e53b000c0ec0364685c38c2532582",
+      "shape": [
+        1200,
+        768
+      ],
+      "dtype": "float32",
+      "finite": true,
+      "unique_feature_rows": 1200,
+      "duplicate_feature_rows": 0,
+      "mean_l2_norm": 48.4984
+    },
+    "resnet50_imagenet": {
+      "encoder": "resnet50_imagenet",
+      "path": "artifacts/features/resnet50_imagenet/raw.npz",
+      "sha256": "920b5edbdb9563db2f09a322407f5523deeadeff0565de642bd709c4ccbca6e1",
+      "shape": [
+        1200,
+        2048
+      ],
+      "dtype": "float32",
+      "finite": true,
+      "unique_feature_rows": 1200,
+      "duplicate_feature_rows": 0,
+      "mean_l2_norm": 13.0286
+    },
+    "densenet121_imagenet": {
+      "encoder": "densenet121_imagenet",
+      "path": "artifacts/features/densenet121_imagenet/raw.npz",
+      "sha256": "e23a05ee29353b8f837755eacd0248f14a7731df49c7285dbc1838d5eb32b5b9",
+      "shape": [
+        1200,
+        1024
+      ],
+      "dtype": "float32",
+      "finite": true,
+      "unique_feature_rows": 1200,
+      "duplicate_feature_rows": 0,
+      "mean_l2_norm": 22.8311
+    }
+  }
+}

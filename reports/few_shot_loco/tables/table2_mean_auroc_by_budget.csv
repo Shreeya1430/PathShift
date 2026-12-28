@@ -1,0 +1,19 @@
+backbone,backbone_name,k,macro_auroc_mean,auroc_std_across_centres,macro_balanced_accuracy_mean,macro_f1_mean
+phikon,Phikon,1,0.474498,0.105925,0.495556,0.42479
+phikon,Phikon,2,0.876199,0.04102,0.756945,0.722473
+phikon,Phikon,4,0.945639,0.020987,0.743333,0.644128
+phikon,Phikon,8,0.975047,0.013778,0.903611,0.89935
+phikon,Phikon,16,0.989847,0.006835,0.925833,0.919795
+phikon,Phikon,32,0.992588,0.004628,0.942222,0.937316
+resnet50_imagenet,ResNet-50 (ImageNet),1,0.509305,0.046041,0.494167,0.410513
+resnet50_imagenet,ResNet-50 (ImageNet),2,0.509597,0.056568,0.521944,0.512071
+resnet50_imagenet,ResNet-50 (ImageNet),4,0.619269,0.057788,0.611389,0.5676
+resnet50_imagenet,ResNet-50 (ImageNet),8,0.708102,0.062353,0.690277,0.672795
+resnet50_imagenet,ResNet-50 (ImageNet),16,0.794218,0.046894,0.751667,0.7423
+resnet50_imagenet,ResNet-50 (ImageNet),32,0.871912,0.068918,0.811944,0.811134
+densenet121_imagenet,DenseNet-121 (ImageNet),1,0.552747,0.073309,0.558889,0.6225
+densenet121_imagenet,DenseNet-121 (ImageNet),2,0.619879,0.050846,0.611111,0.638616
+densenet121_imagenet,DenseNet-121 (ImageNet),4,0.85782,0.048078,0.756667,0.750513
+densenet121_imagenet,DenseNet-121 (ImageNet),8,0.913241,0.049002,0.820833,0.805946
+densenet121_imagenet,DenseNet-121 (ImageNet),16,0.930861,0.0389,0.845,0.836653
+densenet121_imagenet,DenseNet-121 (ImageNet),32,0.935458,0.033991,0.859722,0.85452

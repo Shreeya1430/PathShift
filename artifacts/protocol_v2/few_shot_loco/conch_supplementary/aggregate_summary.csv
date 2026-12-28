@@ -1,0 +1,7 @@
+backbone,backbone_name,k,n_train_per_run,n_centres,macro_accuracy_mean,accuracy_std_across_centres,mean_within_centre_seed_sd,macro_balanced_accuracy_mean,macro_auroc_mean,auroc_std_across_centres,macro_f1_mean,worst_centre_id,worst_centre_accuracy,best_centre_id,best_centre_accuracy,centre_gap,full_loco_mean_accuracy,full_loco_worst_centre_accuracy,gap_to_full_mean_accuracy
+conch,CONCH,1,2,5,0.595278,0.023416,0.102789,0.595278,0.697296,0.07249,0.448283,3,0.566667,0,0.626389,0.059722,,,
+conch,CONCH,2,4,5,0.793055,0.068285,0.064917,0.793055,0.90563,0.033993,0.793731,1,0.720833,0,0.915278,0.194445,,,
+conch,CONCH,4,8,5,0.838611,0.046509,0.057097,0.838611,0.921185,0.038085,0.825082,1,0.790278,0,0.926389,0.136111,,,
+conch,CONCH,8,16,5,0.878333,0.046552,0.040806,0.878333,0.946032,0.03309,0.874024,2,0.816667,0,0.934722,0.118055,,,
+conch,CONCH,16,32,5,0.910278,0.035742,0.021136,0.910278,0.968477,0.0168,0.905553,2,0.851389,0,0.958333,0.106944,,,
+conch,CONCH,32,64,5,0.919444,0.024564,0.017203,0.919444,0.96894,0.012478,0.916205,2,0.880556,0,0.956944,0.076388,,,

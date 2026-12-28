@@ -1,0 +1,29 @@
+{
+  "all_passed": true,
+  "expected_runs": 270,
+  "actual_runs": 270,
+  "expected_predictions": 64800,
+  "actual_predictions": 64800,
+  "max_recomputed_accuracy_error": 3.33333333379926e-07,
+  "max_recomputed_auroc_error": 5.000000000143778e-07,
+  "max_recomputed_f1_error": 4.980842911450623e-07,
+  "checks": {
+    "expected_run_count_exact": true,
+    "expected_prediction_count_exact": true,
+    "all_centres_present": true,
+    "all_k_present": true,
+    "all_encoders_present": true,
+    "all_seeds_present": true,
+    "all_runs_240_test_patches": true,
+    "all_runs_2k_train_patches": true,
+    "no_duplicate_run_ids": true,
+    "no_duplicate_pred_keys": true,
+    "all_probabilities_valid": true,
+    "recomputed_accuracy_matches": true,
+    "recomputed_auroc_matches": true,
+    "recomputed_f1_matches": true,
+    "zero_leakage_support_sets": true,
+    "nested_support_sets_verified": true,
+    "identical_support_across_encoders": true
+  }
+}

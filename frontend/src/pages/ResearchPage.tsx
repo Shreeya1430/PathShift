@@ -120,7 +120,9 @@ export function ResearchPage() {
       </p>
       <p>
         We compare linear probes and zero-initialised residual adapters with and without stain augmentation across
-        seeds 42, 123, and 2024. Small-budget curves fit fresh probes on nested patch sets.
+        seeds 42, 123, and 2024. Small-budget curves are reported separately under <strong>Protocol A</strong> (fixed
+        split, 581 source patches → Centre 2, 54 runs) and <strong>Protocol B</strong> (five-centre LOCO, 960
+        candidate patches per fold across C0–C4, 270 runs / 64,800 predictions).
       </p>
 
       {d && <Pipeline d={d} />}

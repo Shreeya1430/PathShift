@@ -93,7 +93,7 @@ export function HomePage() {
       },
       {
         id: 'few-shot',
-        kicker: 'Finding 03 · Label efficiency (patch level)',
+        kicker: 'Finding 03 · Protocol A fixed-split C2 patch budget',
         figure: `${pct(kCurve[0])} → ${pct(kCurve[5])}`,
         metric: (
           <>
@@ -102,8 +102,8 @@ export function HomePage() {
           </>
         ),
         headline: 'Performance climbs sharply from one to thirty-two patches per class.',
-        detail: `Evaluated on the same 240 Centre 2 test patches across seeds 42, 123 and 2024 (Phikon raw linear). Slide-level binary evaluation remains withheld until negative slides are verified.`,
-        cta: { to: `/few-shot?k=${budget}&model=${model}`, label: 'Open few-shot laboratory' },
+        detail: `Protocol A fixed split (Centre 2 only, seeds 42/123/2024, Phikon raw linear). See Few-shot Learning for the full 5-centre LOCO Protocol B benchmark (270 runs, 64,800 predictions). Slide-level evaluation remains withheld.`,
+        cta: { to: `/few-shot?k=${budget}&model=${model}`, label: 'Open five-centre LOCO few-shot' },
         chart: 'curve' as const,
         data: { ks, kCurve, kSd },
       },

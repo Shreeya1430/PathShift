@@ -1,0 +1,44 @@
+{
+  "protocol_id": "five_centre_loco_few_shot",
+  "protocol_label": "Protocol B \u2014 Five-Centre LOCO Patch-Level Few-Shot Evaluation",
+  "dataset": "CAMELYON17 balanced pilot (1,200 patches, 5 centres)",
+  "is_official_wilds_split": false,
+  "unit": "patch",
+  "encoders": [
+    "phikon",
+    "resnet50_imagenet",
+    "densenet121_imagenet"
+  ],
+  "held_out_centres": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "k_values_per_class": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "seeds": [
+    42,
+    123,
+    2024
+  ],
+  "classifier": {
+    "scaler": "StandardScaler (fitted strictly on 2K support rows only)",
+    "model": "LogisticRegression",
+    "C": 0.5,
+    "solver": "lbfgs",
+    "class_weight": "balanced",
+    "max_iter": 1000,
+    "threshold": 0.5
+  },
+  "sampling": "Nested random sampling without replacement per class from pooled 4-centre training set (960 candidates)",
+  "expected_runs": 270,
+  "expected_predictions": 64800
+}

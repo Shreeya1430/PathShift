@@ -1,0 +1,71 @@
+{
+  "all_checks_passed": true,
+  "total_support_sets_verified": 90,
+  "overlapping_image_ids": 0,
+  "overlapping_slide_uids": 0,
+  "overlapping_patients": 0,
+  "held_out_centre_contamination": 0,
+  "nested_support_preserved": true,
+  "identical_support_across_encoders": true,
+  "scaler_fitted_on_2k_only": true,
+  "manifest_audit": {
+    "total_patches": 1200,
+    "total_centres": 5,
+    "total_unique_patients": 43,
+    "total_unique_slides": 50,
+    "per_centre": {
+      "0": {
+        "total": 240,
+        "negative": 120,
+        "positive": 120,
+        "unique_patients": 7,
+        "unique_slides": 10
+      },
+      "1": {
+        "total": 240,
+        "negative": 120,
+        "positive": 120,
+        "unique_patients": 8,
+        "unique_slides": 10
+      },
+      "2": {
+        "total": 240,
+        "negative": 120,
+        "positive": 120,
+        "unique_patients": 9,
+        "unique_slides": 10
+      },
+      "3": {
+        "total": 240,
+        "negative": 120,
+        "positive": 120,
+        "unique_patients": 10,
+        "unique_slides": 10
+      },
+      "4": {
+        "total": 240,
+        "negative": 120,
+        "positive": 120,
+        "unique_patients": 9,
+        "unique_slides": 10
+      }
+    },
+    "manifest_sha256": "532de5ed713f082024746417db553c0323e3806234fa1263f815ed7754f83789"
+  },
+  "feature_caches": {
+    "conch": {
+      "encoder": "conch",
+      "path": "artifacts/protocol_v2/features/fd9dcbe6942eaf5ae58a89a4ab970c1c0d753f758c2609dd507c5322cbcdf6c4/conch/raw.npz",
+      "sha256": "cacb48742cac46b958624cc6e42ef45b91fee1eb26a638be732c1521548a2ff5",
+      "shape": [
+        1200,
+        512
+      ],
+      "dtype": "float32",
+      "finite": true,
+      "unique_feature_rows": 1200,
+      "duplicate_feature_rows": 0,
+      "mean_l2_norm": 22.6561
+    }
+  }
+}
