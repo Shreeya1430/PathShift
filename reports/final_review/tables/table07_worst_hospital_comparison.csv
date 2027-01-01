@@ -1,0 +1,15 @@
+rank_worst_hospital,backbone_name,strategy_id,head,trainable_params,worst_hospital_id,worst_hospital_accuracy,accuracy_mean,best_hospital_id,best_hospital_accuracy,hospital_gap,auroc_mean
+1,Phikon,raw_adapter,adapter,201346,4,0.927778,0.949167,1,0.976389,0.048611,0.993491
+2,Phikon,stain_aug_adapter,adapter,201346,4,0.911111,0.946389,3,0.983333,0.072222,0.991819
+3,CONCH,raw_adapter,adapter,134274,2,0.891667,0.926945,0,0.95,0.058333,0.981898
+4,Phikon,stain_aug_linear,linear_probe,769,4,0.879167,0.9325,3,0.983333,0.104166,0.990208
+5,CONCH,raw_linear,linear_probe,513,4,0.854167,0.915,0,0.95,0.095833,0.975861
+6,Phikon,raw_linear,linear_probe,769,4,0.841667,0.935833,3,0.979167,0.1375,0.994028
+7,ResNet-50 (ImageNet),stain_aug_linear,linear_probe,2049,1,0.841667,0.890833,4,0.933333,0.091666,0.946708
+8,ResNet-50 (ImageNet),raw_linear,linear_probe,2049,1,0.829167,0.880833,4,0.9375,0.108333,0.940972
+9,DenseNet-121 (ImageNet),stain_aug_linear,linear_probe,1025,1,0.829167,0.871667,4,0.9125,0.083333,0.934792
+10,ResNet-50 (ImageNet),raw_adapter,adapter,536706,1,0.827778,0.884167,4,0.940278,0.1125,0.947481
+11,DenseNet-121 (ImageNet),raw_adapter,adapter,268418,1,0.827778,0.874445,3,0.905556,0.077778,0.940694
+12,ResNet-50 (ImageNet),stain_aug_adapter,adapter,536706,1,0.815278,0.888889,4,0.95,0.134722,0.948104
+13,DenseNet-121 (ImageNet),stain_aug_adapter,adapter,268418,1,0.811111,0.879722,4,0.938889,0.127778,0.939164
+14,DenseNet-121 (ImageNet),raw_linear,linear_probe,1025,2,0.795833,0.855833,4,0.9,0.104167,0.935326

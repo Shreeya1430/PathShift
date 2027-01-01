@@ -1,0 +1,36 @@
+{
+  "None": {
+    "phikon": {
+      "macenko_norm": {
+        "identity": "036907504d4711b4daa6b82ebb578996b7d42075e1be3189702259c82546f12c",
+        "held_out": null,
+        "status": "completed",
+        "backbone": "phikon",
+        "stain_mode": "macenko_norm",
+        "n_patches": 1200,
+        "embedding_dim": 768,
+        "device": "cpu",
+        "batch_size": 8,
+        "elapsed_seconds": 843.58,
+        "mean_l2_norm": 48.4299,
+        "aug_seed": null,
+        "command": "C:\\Pathology_Foundation_Model\\ml\\experiments\\extract_features.py --official-only --backbones phikon --stain-modes macenko_norm reinhard_norm --batch-size 8 --device cpu"
+      },
+      "reinhard_norm": {
+        "identity": "cbc0b045b96d0d75a953dd3007520c62235d2f888e33110346dbc0facea83b9c",
+        "held_out": null,
+        "status": "completed",
+        "backbone": "phikon",
+        "stain_mode": "reinhard_norm",
+        "n_patches": 1200,
+        "embedding_dim": 768,
+        "device": "cpu",
+        "batch_size": 8,
+        "elapsed_seconds": 995.52,
+        "mean_l2_norm": 48.4758,
+        "aug_seed": null,
+        "command": "C:\\Pathology_Foundation_Model\\ml\\experiments\\extract_features.py --official-only --backbones phikon --stain-modes macenko_norm reinhard_norm --batch-size 8 --device cpu"
+      }
+    }
+  }
+}

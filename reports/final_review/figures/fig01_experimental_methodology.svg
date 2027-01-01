@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="661.68pt" height="304.528656pt" viewBox="0 0 661.68 304.528656" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-30T15:04:29.113274</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 304.528656 
+L 661.68 304.528656 
+L 661.68 0 
+L 0 0 
+z
+" style="fill: #faf8f5"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 20.685 166.72481 
+L 131.262 166.72481 
+Q 136.656 166.72481 136.656 161.500656 
+L 136.656 70.077964 
+Q 136.656 64.85381 131.262 64.85381 
+L 20.685 64.85381 
+Q 15.291 64.85381 15.291 70.077964 
+L 15.291 161.500656 
+Q 15.291 166.72481 20.685 166.72481 
+z
+" clip-path="url(#p67ee8d3bbc)" style="fill: #f3ece6; stroke: #141212; stroke-width: 1.15; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 152.838 166.72481 
+L 260.718 166.72481 
+Q 266.112 166.72481 266.112 161.500656 
+L 266.112 70.077964 
+Q 266.112 64.85381 260.718 64.85381 
+L 152.838 64.85381 
+Q 147.444 64.85381 147.444 70.077964 
+L 147.444 161.500656 
+Q 147.444 166.72481 152.838 166.72481 
+z
+" clip-path="url(#p67ee8d3bbc)" style="fill: #f3ece6; stroke: #141212; stroke-width: 1.15; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 282.294 128.588487 
+L 444.114 128.588487 
+Q 449.508 128.588487 449.508 123.364333 
+L 449.508 59.629656 
+Q 449.508 54.405502 444.114 54.405502 
+L 282.294 54.405502 
+Q 276.9 54.405502 276.9 59.629656 
+L 276.9 123.364333 
+Q 276.9 128.588487 282.294 128.588487 
+z
+" clip-path="url(#p67ee8d3bbc)" style="fill: #ece3e6; stroke: #141212; stroke-width: 1.15; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 282.294 221.578425 
+L 444.114 221.578425 
+Q 449.508 221.578425 449.508 216.354272 
+L 449.508 152.619595 
+Q 449.508 147.395441 444.114 147.395441 
+L 282.294 147.395441 
+Q 276.9 147.395441 276.9 152.619595 
+L 276.9 216.354272 
+Q 276.9 221.578425 282.294 221.578425 
+z
+" clip-path="url(#p67ee8d3bbc)" style="fill: #e6ece9; stroke: #141212; stroke-width: 1.15; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 467.3082 174.561041 
+L 639.9162 174.561041 
+Q 645.3102 174.561041 645.3102 169.336887 
+L 645.3102 72.690041 
+Q 645.3102 67.465887 639.9162 67.465887 
+L 467.3082 67.465887 
+Q 461.9142 67.465887 461.9142 72.690041 
+L 461.9142 169.336887 
+Q 461.9142 174.561041 467.3082 174.561041 
+z
+" clip-path="url(#p67ee8d3bbc)" style="fill: #f3ece6; stroke: #141212; stroke-width: 1.15; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 19.0668 286.357933 
+L 641.5344 286.357933 
+Q 644.7708 286.357933 644.7708 283.223441 
+L 644.7708 238.295718 
+Q 644.7708 235.161225 641.5344 235.161225 
+L 19.0668 235.161225 
+Q 15.8304 235.161225 15.8304 238.295718 
+L 15.8304 283.223441 
+Q 15.8304 286.357933 19.0668 286.357933 
+z
+" clip-path="url(#p67ee8d3bbc)" style="fill: #ffffff; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #6e1d34; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #141212" transform="translate(47.352094 83.425292)">1. Data Cohort</text>
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #141212" transform="translate(39.356859 91.765717)">(Patch-Level Only)</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 7.5px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #141212" transform="translate(43.536586 114.739356)">CAMELYON17 pilot</text>
+    <text style="font-size: 7.5px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #141212" transform="translate(42.543422 123.740235)">1,200 patches (96x96)</text>
+    <text style="font-size: 7.5px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #141212" transform="translate(46.390688 132.741114)">5 hospitals (C0-C4)</text>
+    <text style="font-size: 7.5px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #141212" transform="translate(41.057484 141.741993)">240/centre (120+/120-)</text>
+    <text style="font-size: 7.5px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #141212" transform="translate(50.978578 150.735841)">0 negative slides</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Times New Roman', 'DejaVu Serif', serif; text-anchor: middle; fill: #141212" x="206.778" y="83.425292" transform="rotate(-0 206.778 83.425292)">2. Frozen Encoders</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 7.5px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #141212" transform="translate(183.967453 109.515202)">Phikon (768-d)</text>
+    <text style="font-size: 7.5px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #141212" transform="translate(181.467258 118.516081)">CONCH (512-d)</text>
+    <text style="font-size: 7.5px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #141212" transform="translate(171.05925 127.51696)">DenseNet-121 (1024-d)</text>
+    <text style="font-size: 7.5px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #141212" transform="translate(176.680734 136.517839)">ResNet-50 (2048-d)</text>
+    <text style="font-size: 7.5px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #141212" transform="translate(175.635422 145.575554)">[UNI: Phase 2 GPU]</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Times New Roman', 'DejaVu Serif', serif; text-anchor: middle; fill: #141212" x="363.204" y="72.085422" transform="rotate(-0 363.204 72.085422)">Protocol A · Fixed Split</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 7.5px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #141212" transform="translate(325.182516 89.723326)">Train: C0,C3,C4 (n=581)</text>
+    <text style="font-size: 7.5px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #141212" transform="translate(330.468844 98.724205)">Held-out: C2 (n=240)</text>
+    <text style="font-size: 7.5px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #141212" transform="translate(326.998336 107.902623)">10 seeds, K=1..32 + full</text>
+    <text style="font-size: 7.5px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #141212" transform="translate(318.83857 116.718932)">Raw / Aug x Linear / Adapter</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Times New Roman', 'DejaVu Serif', serif; text-anchor: middle; fill: #141212" x="363.204" y="165.966923" transform="rotate(-0 363.204 165.966923)">Protocol B · 5-Centre LOCO</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 7.5px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #141212" transform="translate(328.913766 182.713265)">4 train centres (n=960)</text>
+    <text style="font-size: 7.5px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #141212" transform="translate(324.748336 191.714144)">1 held-out centre (n=240)</text>
+    <text style="font-size: 7.5px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #141212" transform="translate(326.998336 200.892562)">10 seeds, K=1..32 + full</text>
+    <text style="font-size: 7.5px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #141212" transform="translate(325.503023 209.715902)">Nested matched supports</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Times New Roman', 'DejaVu Serif', serif; text-anchor: middle; fill: #141212" x="553.6122" y="86.038072" transform="rotate(-0 553.6122 86.038072)">4. Statistical Inference</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 7.5px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #141212" transform="translate(516.22177 110.238917)">10,000-rep bootstrap CIs</text>
+    <text style="font-size: 7.5px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #141212" transform="translate(518.314153 119.239796)">(Hierarchical, Hospital,</text>
+    <text style="font-size: 7.5px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #141212" transform="translate(519.244622 128.240675)">Patient, &amp; Seed levels)</text>
+    <text style="font-size: 7.5px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #141212" transform="translate(520.33388 137.234522)">Wilcoxon signed-rank</text>
+    <text style="font-size: 7.5px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #141212" transform="translate(520.911614 146.237159)">Holm-Bonferroni adj.</text>
+    <text style="font-size: 7.5px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #141212" transform="translate(517.357903 155.243311)">FP/FN &amp; worst-hospital</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 7.8px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #6e1d34" transform="translate(139.657631 257.685359)">Zero-Leakage Barriers Verified Per Run:  No shared image_id  |  No shared slide_uid  |  No shared (centre, patient)</text>
+    <text style="font-weight: 700; font-size: 7.8px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #6e1d34" transform="translate(119.674397 267.437644)">StandardScaler fitted on 2K / train split only  |  Binary slide-level Attention-MIL withheld (0 confirmed-negative slides in pilot)</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 134.343797 116.050518 
+Q 140.434606 116.050518 145.071972 116.050518 
+" style="fill: none; stroke: #141212; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 139.871972 113.450518 
+L 145.071972 116.050518 
+L 139.871972 118.650518 
+z
+" style="fill: #141212; stroke: #141212; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 263.078797 110.339852 
+Q 269.887654 102.206684 275.763518 95.187976 
+" style="fill: none; stroke: #141212; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 270.431928 97.506199 
+L 275.763518 95.187976 
+L 274.419142 100.844181 
+z
+" style="fill: #141212; stroke: #141212; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 262.348908 126.856583 
+Q 269.888633 153.144914 277.027652 178.036128 
+" style="fill: none; stroke: #141212; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 278.093283 172.320848 
+L 277.027652 178.036128 
+L 273.094807 173.754455 
+z
+" style="fill: #141212; stroke: #141212; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 449.806013 93.992944 
+Q 457.598915 102.20642 464.391425 109.365516 
+" style="fill: none; stroke: #141212; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 462.698453 103.803695 
+L 464.391425 109.365516 
+L 458.926186 107.382802 
+z
+" style="fill: #141212; stroke: #141212; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 449.209394 179.507821 
+Q 457.599519 159.670975 465.423461 141.172761 
+" style="fill: none; stroke: #141212; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 461.003203 144.949178 
+L 465.423461 141.172761 
+L 465.79244 146.974817 
+z
+" style="fill: #141212; stroke: #141212; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'Times New Roman', 'DejaVu Serif', serif; text-anchor: middle; fill: #141212" x="330.84" y="15.672656" transform="rotate(-0 330.84 15.672656)">Figure 1. MD6 Experimental Methodology — Strictly Separated Protocols A &amp; B</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p67ee8d3bbc">
+   <rect x="7.2" y="25.672656" width="647.28" height="271.656"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,17 @@
+protocol,backbone_name,strategy_id,head,preprocessing,trainable_params,accuracy_mean,accuracy_sd_seeds,balanced_accuracy_mean,auroc_mean,precision_mean,recall_mean,f1_mean,sensitivity_mean,specificity_mean,fp_mean,fn_mean,n_seeds,n_eval
+Protocol_A_Fixed_Split,Phikon,raw_linear,linear_probe,raw,769,0.95,0.0,0.95,0.99125,0.982143,0.916667,0.948276,0.916667,0.983333,2.0,10.0,3,240
+Protocol_A_Fixed_Split,Phikon,raw_adapter,adapter,raw,201346,0.947222,0.004811,0.947222,0.992361,0.993883,0.9,0.944597,0.9,0.994444,0.666667,12.0,3,240
+Protocol_A_Fixed_Split,CONCH,raw_linear,linear_probe,raw,513,0.929167,0.0,0.929167,0.984931,0.972477,0.883333,0.925764,0.883333,0.975,3.0,14.0,3,240
+Protocol_A_Fixed_Split,Phikon,stain_aug_adapter,adapter,stain_aug,201346,0.923611,0.010486,0.923611,0.987847,0.993555,0.852778,0.9177,0.852778,0.994444,0.666667,17.666667,3,240
+Protocol_A_Fixed_Split,CONCH,raw_adapter,adapter,raw,134274,0.905556,0.002406,0.905556,0.98706,0.968122,0.838889,0.898787,0.838889,0.972222,3.333333,19.333333,3,240
+Protocol_A_Fixed_Split,Phikon,stain_aug_linear,linear_probe,stain_aug,769,0.895833,0.0,0.895833,0.977222,0.970297,0.816667,0.886878,0.816667,0.975,3.0,22.0,3,240
+Protocol_A_Fixed_Split,DenseNet-121 (ImageNet),raw_adapter,adapter,raw,268418,0.883333,0.007217,0.883333,0.933958,0.871082,0.9,0.885276,0.9,0.866667,16.0,12.0,3,240
+Protocol_A_Fixed_Split,ResNet-50 (ImageNet),stain_aug_adapter,adapter,stain_aug,536706,0.880556,0.014633,0.880556,0.955903,0.912613,0.841667,0.875701,0.841667,0.919444,9.666667,19.0,3,240
+Protocol_A_Fixed_Split,ResNet-50 (ImageNet),stain_aug_linear,linear_probe,stain_aug,2049,0.875,0.0,0.875,0.940833,0.875,0.875,0.875,0.875,0.875,15.0,15.0,3,240
+Protocol_A_Fixed_Split,ResNet-50 (ImageNet),raw_adapter,adapter,raw,536706,0.863889,0.018789,0.863889,0.948299,0.860296,0.869444,0.864762,0.869444,0.858333,17.0,15.666667,3,240
+Protocol_A_Fixed_Split,DenseNet-121 (ImageNet),stain_aug_adapter,adapter,stain_aug,268418,0.8625,0.004167,0.8625,0.92588,0.906614,0.808333,0.85462,0.808333,0.916667,10.0,23.0,3,240
+Protocol_A_Fixed_Split,DenseNet-121 (ImageNet),raw_linear,linear_probe,raw,1025,0.845833,0.0,0.845833,0.921944,0.816794,0.891667,0.85259,0.891667,0.8,24.0,13.0,3,240
+Protocol_A_Fixed_Split,DenseNet-121 (ImageNet),stain_aug_linear,linear_probe,stain_aug,1025,0.841667,0.0,0.841667,0.916424,0.872727,0.8,0.834783,0.8,0.883333,14.0,24.0,3,240
+Protocol_A_Fixed_Split,ResNet-50 (ImageNet),raw_linear,linear_probe,raw,2049,0.833333,0.0,0.833333,0.907222,0.8125,0.866667,0.83871,0.866667,0.8,24.0,16.0,3,240
+Protocol_A_Fixed_Split,DenseNet-121 (ImageNet),macenko_linear,linear_probe,macenko_norm,1025,0.833333,0.0,0.833333,0.92375,0.833333,0.833333,0.833333,0.833333,0.833333,20.0,20.0,3,240
+Protocol_A_Fixed_Split,DenseNet-121 (ImageNet),reinhard_linear,linear_probe,reinhard_norm,1025,0.833333,0.0,0.833333,0.927292,0.844828,0.816667,0.830508,0.816667,0.85,18.0,22.0,3,240

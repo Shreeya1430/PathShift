@@ -1,0 +1,6 @@
+encoder_id,name,category,architecture,embedding_dim,input_size,gated,phase1_raw_cache_available,cache_shape,mean_l2_norm,duplicate_feature_rows,cache_sha256_prefix
+phikon,Phikon,pathology_foundation,"ViT-Base/16 (iBOT SSL, 40M+ pan-cancer histology patches)",768,224,False,True,"[1200, 768]",48.4984,0.0,670c5fb80918
+conch,CONCH,pathology_vlm,"ViT-Base/16 + Text Tower (CoCa, 1.17M image-caption pairs)",512,224,True,True,"[1200, 512]",22.6561,0.0,cacb48742cac
+densenet121_imagenet,DenseNet-121 (ImageNet),natural_image_baseline,DenseNet-121 (torchvision IMAGENET1K_V1),1024,224,False,True,"[1200, 1024]",22.8311,0.0,e23a05ee2935
+resnet50_imagenet,ResNet-50 (ImageNet),natural_image_baseline,ResNet-50 (torchvision IMAGENET1K_V2),2048,224,False,True,"[1200, 2048]",13.0286,0.0,920b5edbdb95
+uni,UNI,pathology_foundation,"ViT-Large/16 (DINOv2 SSL, 100M+ patches)",1024,224,True,False,pending_phase2,,,unavailable

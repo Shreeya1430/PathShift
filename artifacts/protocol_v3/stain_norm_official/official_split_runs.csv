@@ -1,0 +1,79 @@
+protocol,backbone,strategy_id,strategy_label,head,stain_mode,seed,trainable_params,val_c1_accuracy,val_c1_auroc,test_c2_accuracy,test_c2_auroc,test_c2_f1,test_c2_ece,test_c2_tp,test_c2_tn,test_c2_fp,test_c2_fn
+fixed_official_split,conch,raw_linear,Raw + Linear Probe,linear_probe,raw,42,513,0.925,0.9792,0.9292,0.9849,0.9258,0.0551,106,117,3,14
+fixed_official_split,conch,raw_linear,Raw + Linear Probe,linear_probe,raw,123,513,0.925,0.9792,0.9292,0.9849,0.9258,0.0551,106,117,3,14
+fixed_official_split,conch,raw_linear,Raw + Linear Probe,linear_probe,raw,2024,513,0.925,0.9792,0.9292,0.9849,0.9258,0.0551,106,117,3,14
+fixed_official_split,conch,raw_adapter,Raw + Residual Adapter,adapter,raw,42,134274,0.9583,0.9888,0.9042,0.9864,0.8978,0.0877,101,116,4,19
+fixed_official_split,conch,raw_adapter,Raw + Residual Adapter,adapter,raw,123,134274,0.9583,0.99,0.9083,0.9883,0.9027,0.0805,102,116,4,18
+fixed_official_split,conch,raw_adapter,Raw + Residual Adapter,adapter,raw,2024,134274,0.9667,0.9898,0.9042,0.9865,0.8959,0.0769,99,118,2,21
+fixed_official_split,phikon,raw_linear,Raw + Linear Probe,linear_probe,raw,42,769,0.9875,0.9986,0.95,0.9912,0.9483,0.0376,110,118,2,10
+fixed_official_split,phikon,raw_linear,Raw + Linear Probe,linear_probe,raw,123,769,0.9875,0.9986,0.95,0.9912,0.9483,0.0376,110,118,2,10
+fixed_official_split,phikon,raw_linear,Raw + Linear Probe,linear_probe,raw,2024,769,0.9875,0.9986,0.95,0.9912,0.9483,0.0376,110,118,2,10
+fixed_official_split,phikon,macenko_linear,Macenko Norm + Linear Probe,linear_probe,macenko_norm,42,769,0.95,0.9962,0.8583,0.9689,0.8396,0.1201,89,117,3,31
+fixed_official_split,phikon,macenko_linear,Macenko Norm + Linear Probe,linear_probe,macenko_norm,123,769,0.95,0.9962,0.8583,0.9689,0.8396,0.1201,89,117,3,31
+fixed_official_split,phikon,macenko_linear,Macenko Norm + Linear Probe,linear_probe,macenko_norm,2024,769,0.95,0.9962,0.8583,0.9689,0.8396,0.1201,89,117,3,31
+fixed_official_split,phikon,reinhard_linear,Reinhard Norm + Linear Probe,linear_probe,reinhard_norm,42,769,0.9708,0.9952,0.9083,0.9858,0.9,0.0823,99,119,1,21
+fixed_official_split,phikon,reinhard_linear,Reinhard Norm + Linear Probe,linear_probe,reinhard_norm,123,769,0.9708,0.9952,0.9083,0.9858,0.9,0.0823,99,119,1,21
+fixed_official_split,phikon,reinhard_linear,Reinhard Norm + Linear Probe,linear_probe,reinhard_norm,2024,769,0.9708,0.9952,0.9083,0.9858,0.9,0.0823,99,119,1,21
+fixed_official_split,phikon,stain_aug_linear,Stain Aug + Linear Probe,linear_probe,stain_aug,42,769,0.975,0.999,0.8958,0.9772,0.8869,0.1025,98,117,3,22
+fixed_official_split,phikon,stain_aug_linear,Stain Aug + Linear Probe,linear_probe,stain_aug,123,769,0.975,0.999,0.8958,0.9772,0.8869,0.1025,98,117,3,22
+fixed_official_split,phikon,stain_aug_linear,Stain Aug + Linear Probe,linear_probe,stain_aug,2024,769,0.975,0.999,0.8958,0.9772,0.8869,0.1025,98,117,3,22
+fixed_official_split,phikon,raw_adapter,Raw + Residual Adapter,adapter,raw,42,201346,0.9792,0.9989,0.9417,0.991,0.9386,0.0442,107,119,1,13
+fixed_official_split,phikon,raw_adapter,Raw + Residual Adapter,adapter,raw,123,201346,0.975,0.9988,0.95,0.9937,0.9474,0.0486,108,120,0,12
+fixed_official_split,phikon,raw_adapter,Raw + Residual Adapter,adapter,raw,2024,201346,0.975,0.9985,0.95,0.9924,0.9478,0.0457,109,119,1,11
+fixed_official_split,phikon,macenko_adapter,Macenko Norm + Residual Adapter,adapter,macenko_norm,42,201346,0.9625,0.9974,0.875,0.9738,0.8649,0.1153,96,114,6,24
+fixed_official_split,phikon,macenko_adapter,Macenko Norm + Residual Adapter,adapter,macenko_norm,123,201346,0.9542,0.9965,0.8583,0.9726,0.8426,0.1169,91,115,5,29
+fixed_official_split,phikon,macenko_adapter,Macenko Norm + Residual Adapter,adapter,macenko_norm,2024,201346,0.9583,0.9979,0.8708,0.9744,0.8571,0.115,93,116,4,27
+fixed_official_split,phikon,reinhard_adapter,Reinhard Norm + Residual Adapter,adapter,reinhard_norm,42,201346,0.9792,0.9963,0.9042,0.9937,0.895,0.0894,98,119,1,22
+fixed_official_split,phikon,reinhard_adapter,Reinhard Norm + Residual Adapter,adapter,reinhard_norm,123,201346,0.975,0.9949,0.9083,0.9945,0.9,0.0863,99,119,1,21
+fixed_official_split,phikon,reinhard_adapter,Reinhard Norm + Residual Adapter,adapter,reinhard_norm,2024,201346,0.9792,0.9919,0.9208,0.9956,0.914,0.0925,101,120,0,19
+fixed_official_split,phikon,stain_aug_adapter,Stain Aug + Residual Adapter,adapter,stain_aug,42,201346,0.975,0.9991,0.9125,0.9868,0.905,0.0809,100,119,1,20
+fixed_official_split,phikon,stain_aug_adapter,Stain Aug + Residual Adapter,adapter,stain_aug,123,201346,0.9792,0.9984,0.9333,0.9875,0.9292,0.0612,105,119,1,15
+fixed_official_split,phikon,stain_aug_adapter,Stain Aug + Residual Adapter,adapter,stain_aug,2024,201346,0.9792,0.9989,0.925,0.9892,0.9189,0.0755,102,120,0,18
+fixed_official_split,densenet121_imagenet,raw_linear,Raw + Linear Probe,linear_probe,raw,42,1025,0.8708,0.9442,0.8458,0.9219,0.8526,0.0967,107,96,24,13
+fixed_official_split,densenet121_imagenet,raw_linear,Raw + Linear Probe,linear_probe,raw,123,1025,0.8708,0.9442,0.8458,0.9219,0.8526,0.0967,107,96,24,13
+fixed_official_split,densenet121_imagenet,raw_linear,Raw + Linear Probe,linear_probe,raw,2024,1025,0.8708,0.9442,0.8458,0.9219,0.8526,0.0967,107,96,24,13
+fixed_official_split,densenet121_imagenet,macenko_linear,Macenko Norm + Linear Probe,linear_probe,macenko_norm,42,1025,0.8083,0.9227,0.8333,0.9237,0.8333,0.1122,100,100,20,20
+fixed_official_split,densenet121_imagenet,macenko_linear,Macenko Norm + Linear Probe,linear_probe,macenko_norm,123,1025,0.8083,0.9227,0.8333,0.9237,0.8333,0.1122,100,100,20,20
+fixed_official_split,densenet121_imagenet,macenko_linear,Macenko Norm + Linear Probe,linear_probe,macenko_norm,2024,1025,0.8083,0.9227,0.8333,0.9237,0.8333,0.1122,100,100,20,20
+fixed_official_split,densenet121_imagenet,reinhard_linear,Reinhard Norm + Linear Probe,linear_probe,reinhard_norm,42,1025,0.8083,0.905,0.8333,0.9273,0.8305,0.1193,98,102,18,22
+fixed_official_split,densenet121_imagenet,reinhard_linear,Reinhard Norm + Linear Probe,linear_probe,reinhard_norm,123,1025,0.8083,0.905,0.8333,0.9273,0.8305,0.1193,98,102,18,22
+fixed_official_split,densenet121_imagenet,reinhard_linear,Reinhard Norm + Linear Probe,linear_probe,reinhard_norm,2024,1025,0.8083,0.905,0.8333,0.9273,0.8305,0.1193,98,102,18,22
+fixed_official_split,densenet121_imagenet,stain_aug_linear,Stain Aug + Linear Probe,linear_probe,stain_aug,42,1025,0.8458,0.9281,0.8417,0.9164,0.8348,0.111,96,106,14,24
+fixed_official_split,densenet121_imagenet,stain_aug_linear,Stain Aug + Linear Probe,linear_probe,stain_aug,123,1025,0.8458,0.9281,0.8417,0.9164,0.8348,0.111,96,106,14,24
+fixed_official_split,densenet121_imagenet,stain_aug_linear,Stain Aug + Linear Probe,linear_probe,stain_aug,2024,1025,0.8458,0.9281,0.8417,0.9164,0.8348,0.111,96,106,14,24
+fixed_official_split,densenet121_imagenet,raw_adapter,Raw + Residual Adapter,adapter,raw,42,268418,0.8667,0.9492,0.8792,0.9292,0.8816,0.0915,108,103,17,12
+fixed_official_split,densenet121_imagenet,raw_adapter,Raw + Residual Adapter,adapter,raw,123,268418,0.8875,0.9483,0.8792,0.9371,0.8816,0.0879,108,103,17,12
+fixed_official_split,densenet121_imagenet,raw_adapter,Raw + Residual Adapter,adapter,raw,2024,268418,0.8792,0.9495,0.8917,0.9356,0.8926,0.0877,108,106,14,12
+fixed_official_split,densenet121_imagenet,macenko_adapter,Macenko Norm + Residual Adapter,adapter,macenko_norm,42,268418,0.7792,0.9198,0.825,0.9185,0.8205,0.1453,96,102,18,24
+fixed_official_split,densenet121_imagenet,macenko_adapter,Macenko Norm + Residual Adapter,adapter,macenko_norm,123,268418,0.75,0.9256,0.8333,0.9274,0.8261,0.1367,95,105,15,25
+fixed_official_split,densenet121_imagenet,macenko_adapter,Macenko Norm + Residual Adapter,adapter,macenko_norm,2024,268418,0.775,0.9303,0.85,0.9289,0.8462,0.1424,99,105,15,21
+fixed_official_split,densenet121_imagenet,reinhard_adapter,Reinhard Norm + Residual Adapter,adapter,reinhard_norm,42,268418,0.8208,0.9379,0.8583,0.9235,0.8547,0.1107,100,106,14,20
+fixed_official_split,densenet121_imagenet,reinhard_adapter,Reinhard Norm + Residual Adapter,adapter,reinhard_norm,123,268418,0.8167,0.934,0.8708,0.9284,0.8658,0.111,100,109,11,20
+fixed_official_split,densenet121_imagenet,reinhard_adapter,Reinhard Norm + Residual Adapter,adapter,reinhard_norm,2024,268418,0.8,0.9339,0.8583,0.9295,0.8534,0.1093,99,107,13,21
+fixed_official_split,densenet121_imagenet,stain_aug_adapter,Stain Aug + Residual Adapter,adapter,stain_aug,42,268418,0.8458,0.9451,0.8625,0.9214,0.8533,0.1246,96,111,9,24
+fixed_official_split,densenet121_imagenet,stain_aug_adapter,Stain Aug + Residual Adapter,adapter,stain_aug,123,268418,0.8542,0.9448,0.8667,0.9317,0.8596,0.1153,98,110,10,22
+fixed_official_split,densenet121_imagenet,stain_aug_adapter,Stain Aug + Residual Adapter,adapter,stain_aug,2024,268418,0.8542,0.9487,0.8583,0.9246,0.8509,0.1224,97,109,11,23
+fixed_official_split,resnet50_imagenet,raw_linear,Raw + Linear Probe,linear_probe,raw,42,2049,0.8583,0.9059,0.8333,0.907,0.8387,0.1064,104,96,24,16
+fixed_official_split,resnet50_imagenet,raw_linear,Raw + Linear Probe,linear_probe,raw,123,2049,0.8583,0.9059,0.8333,0.907,0.8387,0.1064,104,96,24,16
+fixed_official_split,resnet50_imagenet,raw_linear,Raw + Linear Probe,linear_probe,raw,2024,2049,0.8583,0.9059,0.8333,0.907,0.8387,0.1064,104,96,24,16
+fixed_official_split,resnet50_imagenet,macenko_linear,Macenko Norm + Linear Probe,linear_probe,macenko_norm,42,2049,0.7292,0.8626,0.7833,0.8953,0.7547,0.1698,80,108,12,40
+fixed_official_split,resnet50_imagenet,macenko_linear,Macenko Norm + Linear Probe,linear_probe,macenko_norm,123,2049,0.7292,0.8626,0.7833,0.8953,0.7547,0.1698,80,108,12,40
+fixed_official_split,resnet50_imagenet,macenko_linear,Macenko Norm + Linear Probe,linear_probe,macenko_norm,2024,2049,0.7292,0.8626,0.7833,0.8953,0.7547,0.1698,80,108,12,40
+fixed_official_split,resnet50_imagenet,reinhard_linear,Reinhard Norm + Linear Probe,linear_probe,reinhard_norm,42,2049,0.775,0.8629,0.8583,0.9301,0.8571,0.0957,102,104,16,18
+fixed_official_split,resnet50_imagenet,reinhard_linear,Reinhard Norm + Linear Probe,linear_probe,reinhard_norm,123,2049,0.775,0.8629,0.8583,0.9301,0.8571,0.0957,102,104,16,18
+fixed_official_split,resnet50_imagenet,reinhard_linear,Reinhard Norm + Linear Probe,linear_probe,reinhard_norm,2024,2049,0.775,0.8629,0.8583,0.9301,0.8571,0.0957,102,104,16,18
+fixed_official_split,resnet50_imagenet,stain_aug_linear,Stain Aug + Linear Probe,linear_probe,stain_aug,42,2049,0.8167,0.9088,0.875,0.9408,0.875,0.0827,105,105,15,15
+fixed_official_split,resnet50_imagenet,stain_aug_linear,Stain Aug + Linear Probe,linear_probe,stain_aug,123,2049,0.8167,0.9088,0.875,0.9408,0.875,0.0827,105,105,15,15
+fixed_official_split,resnet50_imagenet,stain_aug_linear,Stain Aug + Linear Probe,linear_probe,stain_aug,2024,2049,0.8167,0.9088,0.875,0.9408,0.875,0.0827,105,105,15,15
+fixed_official_split,resnet50_imagenet,raw_adapter,Raw + Residual Adapter,adapter,raw,42,536706,0.8208,0.9053,0.8625,0.9478,0.8642,0.0914,105,102,18,15
+fixed_official_split,resnet50_imagenet,raw_adapter,Raw + Residual Adapter,adapter,raw,123,536706,0.8292,0.9186,0.8458,0.9426,0.8477,0.1049,103,100,20,17
+fixed_official_split,resnet50_imagenet,raw_adapter,Raw + Residual Adapter,adapter,raw,2024,536706,0.8208,0.9186,0.8833,0.9544,0.8824,0.0828,105,107,13,15
+fixed_official_split,resnet50_imagenet,macenko_adapter,Macenko Norm + Residual Adapter,adapter,macenko_norm,42,536706,0.6875,0.8646,0.7917,0.9008,0.7642,0.1548,81,109,11,39
+fixed_official_split,resnet50_imagenet,macenko_adapter,Macenko Norm + Residual Adapter,adapter,macenko_norm,123,536706,0.7167,0.8607,0.8167,0.9052,0.8,0.1486,88,108,12,32
+fixed_official_split,resnet50_imagenet,macenko_adapter,Macenko Norm + Residual Adapter,adapter,macenko_norm,2024,536706,0.7292,0.8651,0.8,0.9075,0.7857,0.1396,88,104,16,32
+fixed_official_split,resnet50_imagenet,reinhard_adapter,Reinhard Norm + Residual Adapter,adapter,reinhard_norm,42,536706,0.725,0.857,0.8667,0.9362,0.8559,0.1048,95,113,7,25
+fixed_official_split,resnet50_imagenet,reinhard_adapter,Reinhard Norm + Residual Adapter,adapter,reinhard_norm,123,536706,0.7583,0.884,0.8792,0.9364,0.8766,0.089,103,108,12,17
+fixed_official_split,resnet50_imagenet,reinhard_adapter,Reinhard Norm + Residual Adapter,adapter,reinhard_norm,2024,536706,0.7417,0.8796,0.8792,0.9431,0.8734,0.0911,100,111,9,20
+fixed_official_split,resnet50_imagenet,stain_aug_adapter,Stain Aug + Residual Adapter,adapter,stain_aug,42,536706,0.8,0.8969,0.8667,0.9546,0.8609,0.0936,99,109,11,21
+fixed_official_split,resnet50_imagenet,stain_aug_adapter,Stain Aug + Residual Adapter,adapter,stain_aug,123,536706,0.8083,0.8986,0.8958,0.955,0.8918,0.0896,103,112,8,17
+fixed_official_split,resnet50_imagenet,stain_aug_adapter,Stain Aug + Residual Adapter,adapter,stain_aug,2024,536706,0.7875,0.8928,0.8792,0.9581,0.8745,0.0866,101,110,10,19

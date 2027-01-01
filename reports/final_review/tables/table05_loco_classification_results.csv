@@ -1,0 +1,15 @@
+protocol,backbone_name,strategy_id,head,preprocessing,trainable_params,accuracy_mean,accuracy_sd_hospitals,accuracy_mean_seed_sd,worst_hospital_id,worst_hospital_accuracy,best_hospital_id,best_hospital_accuracy,hospital_gap,auroc_mean,balanced_accuracy_mean,precision_mean,recall_mean,f1_mean,sensitivity_mean,specificity_mean,fp_mean,fn_mean
+Protocol_B_LOCO_5Centre,Phikon,raw_adapter,adapter,raw,201346,0.949167,0.024406,0.003239,4,0.927778,1,0.976389,0.048611,0.993491,0.949167,0.983422,0.915,0.946875,0.915,0.983333,2.0,10.2
+Protocol_B_LOCO_5Centre,Phikon,stain_aug_adapter,adapter,stain_aug,201346,0.946389,0.032269,0.005763,4,0.911111,3,0.983333,0.072222,0.991819,0.946389,0.991731,0.900556,0.94276,0.900556,0.992222,0.933333,11.933333
+Protocol_B_LOCO_5Centre,CONCH,raw_adapter,adapter,raw,134274,0.926945,0.022601,0.00294,2,0.891667,0,0.95,0.058333,0.981898,0.926945,0.950892,0.903333,0.924361,0.903333,0.950556,5.933333,11.6
+Protocol_B_LOCO_5Centre,Phikon,stain_aug_linear,linear_probe,stain_aug,769,0.9325,0.043641,0.0,4,0.879167,3,0.983333,0.104166,0.990208,0.9325,0.99057,0.873333,0.926415,0.873333,0.991667,1.0,15.2
+Protocol_B_LOCO_5Centre,CONCH,raw_linear,linear_probe,raw,513,0.915,0.038482,0.0,4,0.854167,0,0.95,0.095833,0.975861,0.915,0.950251,0.88,0.910162,0.88,0.95,6.0,14.4
+Protocol_B_LOCO_5Centre,Phikon,raw_linear,linear_probe,raw,769,0.935833,0.055009,0.0,4,0.841667,3,0.979167,0.1375,0.994028,0.935833,0.984913,0.886666,0.928906,0.886666,0.985,1.8,13.6
+Protocol_B_LOCO_5Centre,ResNet-50 (ImageNet),stain_aug_linear,linear_probe,stain_aug,2049,0.890833,0.041916,0.0,1,0.841667,4,0.933333,0.091666,0.946708,0.890833,0.928181,0.848333,0.885205,0.848333,0.933333,8.0,18.2
+Protocol_B_LOCO_5Centre,ResNet-50 (ImageNet),raw_linear,linear_probe,raw,2049,0.880833,0.046919,0.0,1,0.829167,4,0.9375,0.108333,0.940972,0.880833,0.907323,0.85,0.876832,0.85,0.911667,10.6,18.0
+Protocol_B_LOCO_5Centre,DenseNet-121 (ImageNet),stain_aug_linear,linear_probe,stain_aug,1025,0.871667,0.037892,0.0,1,0.829167,4,0.9125,0.083333,0.934792,0.871667,0.915902,0.82,0.864266,0.82,0.923333,9.2,21.6
+Protocol_B_LOCO_5Centre,ResNet-50 (ImageNet),raw_adapter,adapter,raw,536706,0.884167,0.040808,0.010995,1,0.827778,4,0.940278,0.1125,0.947481,0.884167,0.913815,0.85,0.878934,0.85,0.918333,9.8,18.0
+Protocol_B_LOCO_5Centre,DenseNet-121 (ImageNet),raw_adapter,adapter,raw,268418,0.874445,0.033987,0.006663,1,0.827778,3,0.905556,0.077778,0.940694,0.874445,0.9134,0.831111,0.868993,0.831111,0.917778,9.866667,20.266667
+Protocol_B_LOCO_5Centre,ResNet-50 (ImageNet),stain_aug_adapter,adapter,stain_aug,536706,0.888889,0.048362,0.00772,1,0.815278,4,0.95,0.134722,0.948104,0.888889,0.931714,0.839444,0.881128,0.839444,0.938333,7.4,19.266667
+Protocol_B_LOCO_5Centre,DenseNet-121 (ImageNet),stain_aug_adapter,adapter,stain_aug,268418,0.879722,0.048089,0.008303,1,0.811111,4,0.938889,0.127778,0.939164,0.879722,0.935286,0.816111,0.869562,0.816111,0.943333,6.8,22.066667
+Protocol_B_LOCO_5Centre,DenseNet-121 (ImageNet),raw_linear,linear_probe,raw,1025,0.855833,0.04204,0.0,2,0.795833,4,0.9,0.104167,0.935326,0.855833,0.877561,0.84,0.854958,0.84,0.871667,15.4,19.2

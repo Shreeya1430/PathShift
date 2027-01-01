@@ -1,0 +1,327 @@
+{
+  "timestamp_utc": "2026-12-30T09:29:03.537103+00:00",
+  "git_commit": "866c932221cab0a36e65481bae71fb3e0d3e152d",
+  "dataset": "CAMELYON17 balanced pilot (1,200 patches, 5 centres, 43 patient-centre pairs, 50 slides)",
+  "study_unit": "patch-level only (0 negative slides in pilot; binary slide-level MIL withheld)",
+  "manifest_sha256": "532de5ed713f082024746417db553c0323e3806234fa1263f815ed7754f83789",
+  "stages_sha256": "1bf47c5c3b205891210f25cdfd167fb53649f5ae807379e734a50a8ca654b247",
+  "official_split_counts": {
+    "train": 581,
+    "id_val": 139,
+    "val": 240,
+    "test": 240
+  },
+  "loco_split_counts": {
+    "0": {
+      "train": 960,
+      "test": 240
+    },
+    "1": {
+      "train": 960,
+      "test": 240
+    },
+    "2": {
+      "train": 960,
+      "test": 240
+    },
+    "3": {
+      "train": 960,
+      "test": 240
+    },
+    "4": {
+      "train": 960,
+      "test": 240
+    }
+  },
+  "raw_encoder_status": {
+    "phikon": {
+      "available": true,
+      "path": "artifacts/features/phikon/raw.npz",
+      "sha256": "670c5fb80918bf327c91ab80daeb78aef32e53b000c0ec0364685c38c2532582",
+      "shape": [
+        1200,
+        768
+      ],
+      "dtype": "float32",
+      "finite": true,
+      "manifest_aligned": true,
+      "unique_feature_rows": 1200,
+      "duplicate_feature_rows": 0,
+      "mean_l2_norm": 48.4984,
+      "zero_variance_rows": 0
+    },
+    "conch": {
+      "available": true,
+      "path": "artifacts/protocol_v2/features/fd9dcbe6942eaf5ae58a89a4ab970c1c0d753f758c2609dd507c5322cbcdf6c4/conch/raw.npz",
+      "sha256": "cacb48742cac46b958624cc6e42ef45b91fee1eb26a638be732c1521548a2ff5",
+      "shape": [
+        1200,
+        512
+      ],
+      "dtype": "float32",
+      "finite": true,
+      "manifest_aligned": true,
+      "unique_feature_rows": 1200,
+      "duplicate_feature_rows": 0,
+      "mean_l2_norm": 22.6561,
+      "zero_variance_rows": 0
+    },
+    "densenet121_imagenet": {
+      "available": true,
+      "path": "artifacts/features/densenet121_imagenet/raw.npz",
+      "sha256": "e23a05ee29353b8f837755eacd0248f14a7731df49c7285dbc1838d5eb32b5b9",
+      "shape": [
+        1200,
+        1024
+      ],
+      "dtype": "float32",
+      "finite": true,
+      "manifest_aligned": true,
+      "unique_feature_rows": 1200,
+      "duplicate_feature_rows": 0,
+      "mean_l2_norm": 22.8311,
+      "zero_variance_rows": 0
+    },
+    "resnet50_imagenet": {
+      "available": true,
+      "path": "artifacts/features/resnet50_imagenet/raw.npz",
+      "sha256": "920b5edbdb9563db2f09a322407f5523deeadeff0565de642bd709c4ccbca6e1",
+      "shape": [
+        1200,
+        2048
+      ],
+      "dtype": "float32",
+      "finite": true,
+      "manifest_aligned": true,
+      "unique_feature_rows": 1200,
+      "duplicate_feature_rows": 0,
+      "mean_l2_norm": 13.0286,
+      "zero_variance_rows": 0
+    },
+    "uni": {
+      "available": false,
+      "expected_dim": 1024,
+      "reason": "Gated model weights exist locally in .gated/UNI (compressed chunks, SHA-256 verified), but 1,200-patch pilot embedding extraction has not been run on GPU yet (Phase 2)."
+    }
+  },
+  "all_discovered_npz_caches": [
+    {
+      "path": "artifacts/features/densenet121_imagenet/macenko_norm.npz",
+      "backbone": "densenet121_imagenet",
+      "stain_mode": "macenko_norm",
+      "size_bytes": 4544885,
+      "sha256": "17a8d290169646ddb74d6dad351e8457878c23da3d2a2519cf22cd420cd0724d",
+      "held_out": null,
+      "source": "legacy_or_open",
+      "embedding_dim": 1024,
+      "n_patches": 1200
+    },
+    {
+      "path": "artifacts/features/densenet121_imagenet/raw.npz",
+      "backbone": "densenet121_imagenet",
+      "stain_mode": "raw",
+      "size_bytes": 4540027,
+      "sha256": "e23a05ee29353b8f837755eacd0248f14a7731df49c7285dbc1838d5eb32b5b9",
+      "held_out": null,
+      "source": "legacy_or_open",
+      "embedding_dim": 1024,
+      "n_patches": 1200
+    },
+    {
+      "path": "artifacts/features/densenet121_imagenet/reinhard_norm.npz",
+      "backbone": "densenet121_imagenet",
+      "stain_mode": "reinhard_norm",
+      "size_bytes": 4553814,
+      "sha256": "05b3a3a0b24b1dbcb8ae13b1f0d7290574b66a0bcda6f9e827ad34992ae97581",
+      "held_out": null,
+      "source": "legacy_or_open",
+      "embedding_dim": 1024,
+      "n_patches": 1200
+    },
+    {
+      "path": "artifacts/features/densenet121_imagenet/stain_aug.npz",
+      "backbone": "densenet121_imagenet",
+      "stain_mode": "stain_aug",
+      "size_bytes": 4532010,
+      "sha256": "59dab1ea58b289cfee3e640731774f9cd11fb621bd3e9e599fa045a41f2815ff",
+      "held_out": null,
+      "source": "legacy_or_open",
+      "embedding_dim": 1024,
+      "n_patches": 1200
+    },
+    {
+      "path": "artifacts/features/phikon/macenko_norm.npz",
+      "backbone": "phikon",
+      "stain_mode": "macenko_norm",
+      "size_bytes": 3428214,
+      "sha256": "84f9d75447579ec6ce2839638e2c48994fbf212f9a7e852765ba9715b881685d",
+      "held_out": null,
+      "source": "legacy_or_open",
+      "embedding_dim": 768,
+      "n_patches": 1200
+    },
+    {
+      "path": "artifacts/features/phikon/raw.npz",
+      "backbone": "phikon",
+      "stain_mode": "raw",
+      "size_bytes": 3428866,
+      "sha256": "670c5fb80918bf327c91ab80daeb78aef32e53b000c0ec0364685c38c2532582",
+      "held_out": null,
+      "source": "legacy_or_open",
+      "embedding_dim": 768,
+      "n_patches": 1200
+    },
+    {
+      "path": "artifacts/features/phikon/reinhard_norm.npz",
+      "backbone": "phikon",
+      "stain_mode": "reinhard_norm",
+      "size_bytes": 3428712,
+      "sha256": "f205f5c76340c3e25018a8f053983d84a27b9d742333c6587bcd566a1a407429",
+      "held_out": null,
+      "source": "legacy_or_open",
+      "embedding_dim": 768,
+      "n_patches": 1200
+    },
+    {
+      "path": "artifacts/features/phikon/stain_aug.npz",
+      "backbone": "phikon",
+      "stain_mode": "stain_aug",
+      "size_bytes": 3428001,
+      "sha256": "38aafe3001d48905e0df76497468def794aa6fee25527ce46cedd62b94cfd88d",
+      "held_out": null,
+      "source": "legacy_or_open",
+      "embedding_dim": 768,
+      "n_patches": 1200
+    },
+    {
+      "path": "artifacts/features/resnet50_imagenet/macenko_norm.npz",
+      "backbone": "resnet50_imagenet",
+      "stain_mode": "macenko_norm",
+      "size_bytes": 3710633,
+      "sha256": "924873e56b0e5b5f8ea5441f3cb5b3e1a0e716a2cf1b9367c1d21111e7ec5bda",
+      "held_out": null,
+      "source": "legacy_or_open",
+      "embedding_dim": 2048,
+      "n_patches": 1200
+    },
+    {
+      "path": "artifacts/features/resnet50_imagenet/raw.npz",
+      "backbone": "resnet50_imagenet",
+      "stain_mode": "raw",
+      "size_bytes": 3922725,
+      "sha256": "920b5edbdb9563db2f09a322407f5523deeadeff0565de642bd709c4ccbca6e1",
+      "held_out": null,
+      "source": "legacy_or_open",
+      "embedding_dim": 2048,
+      "n_patches": 1200
+    },
+    {
+      "path": "artifacts/features/resnet50_imagenet/reinhard_norm.npz",
+      "backbone": "resnet50_imagenet",
+      "stain_mode": "reinhard_norm",
+      "size_bytes": 4097291,
+      "sha256": "3ec44b962aa9af02f3f7b53647f8658e50f27f2bd09d07e784df43133b01fca0",
+      "held_out": null,
+      "source": "legacy_or_open",
+      "embedding_dim": 2048,
+      "n_patches": 1200
+    },
+    {
+      "path": "artifacts/features/resnet50_imagenet/stain_aug.npz",
+      "backbone": "resnet50_imagenet",
+      "stain_mode": "stain_aug",
+      "size_bytes": 3708198,
+      "sha256": "4a497f74b5fda1a7b36fcfdca0ec8ba5d1aaa12ebc687326189c3ece5ba16a73",
+      "held_out": null,
+      "source": "legacy_or_open",
+      "embedding_dim": 2048,
+      "n_patches": 1200
+    },
+    {
+      "path": "artifacts/protocol_v2/features/02260b91493f8abb13a14b2e1c4cf6afc6fb3fca7d2580cf166061bb44c65c56/resnet50_imagenet/macenko_norm.npz",
+      "backbone": "resnet50_imagenet",
+      "stain_mode": "macenko_norm",
+      "size_bytes": 3620774,
+      "sha256": "2fa4e27686fb150d43f8991f25e7e17030c4dbff8579ddef79c26955701798cf",
+      "held_out": null,
+      "source": "legacy_or_open",
+      "embedding_dim": 2048,
+      "n_patches": 1200
+    },
+    {
+      "path": "artifacts/protocol_v2/features/036907504d4711b4daa6b82ebb578996b7d42075e1be3189702259c82546f12c/phikon/macenko_norm.npz",
+      "backbone": "phikon",
+      "stain_mode": "macenko_norm",
+      "size_bytes": 3428703,
+      "sha256": "d8a02c93d2ef7314777599b609bfe958a2fe1c8b86d5dfc4178e8687a0e2e344",
+      "held_out": null,
+      "source": "legacy_or_open",
+      "embedding_dim": 768,
+      "n_patches": 1200
+    },
+    {
+      "path": "artifacts/protocol_v2/features/22030fc6b40b8fd492cbd18158b81af43b2abda652bf02d09b173429004f70b9/densenet121_imagenet/macenko_norm.npz",
+      "backbone": "densenet121_imagenet",
+      "stain_mode": "macenko_norm",
+      "size_bytes": 4536826,
+      "sha256": "61058338776e40b09743c059153befe16769e95de47fbd28ddec0082e012b0ac",
+      "held_out": null,
+      "source": "legacy_or_open",
+      "embedding_dim": 1024,
+      "n_patches": 1200
+    },
+    {
+      "path": "artifacts/protocol_v2/features/2c2ab4fababad8a1f1ae32fea6e85140b260e41206559ce8bb35826e96250d3e/resnet50_imagenet/reinhard_norm.npz",
+      "backbone": "resnet50_imagenet",
+      "stain_mode": "reinhard_norm",
+      "size_bytes": 3947623,
+      "sha256": "955e3eb0cf747e93fc867ba984b2510d247aed30f73a6ecfec3da6ae41ccb5ce",
+      "held_out": null,
+      "source": "legacy_or_open",
+      "embedding_dim": 2048,
+      "n_patches": 1200
+    },
+    {
+      "path": "artifacts/protocol_v2/features/63a27d7586d63e409925b6a0feb22d4e38d7ec2864f6e5b3bd73c172fffc2fe4/densenet121_imagenet/reinhard_norm.npz",
+      "backbone": "densenet121_imagenet",
+      "stain_mode": "reinhard_norm",
+      "size_bytes": 4549354,
+      "sha256": "296d6462ef4110300d3a2d2f74eda7d21bbbcfa0d52daf3a48e269c7eaf5ce69",
+      "held_out": null,
+      "source": "legacy_or_open",
+      "embedding_dim": 1024,
+      "n_patches": 1200
+    },
+    {
+      "path": "artifacts/protocol_v2/features/cbc0b045b96d0d75a953dd3007520c62235d2f888e33110346dbc0facea83b9c/phikon/reinhard_norm.npz",
+      "backbone": "phikon",
+      "stain_mode": "reinhard_norm",
+      "size_bytes": 3428772,
+      "sha256": "3aa3757431867f6ab1bccb66ef686fb9201818fe869759a2ccb16116d1e9e0d7",
+      "held_out": null,
+      "source": "legacy_or_open",
+      "embedding_dim": 768,
+      "n_patches": 1200
+    },
+    {
+      "path": "artifacts/protocol_v2/features/fd9dcbe6942eaf5ae58a89a4ab970c1c0d753f758c2609dd507c5322cbcdf6c4/conch/raw.npz",
+      "backbone": "conch",
+      "stain_mode": "raw",
+      "size_bytes": 2281122,
+      "sha256": "cacb48742cac46b958624cc6e42ef45b91fee1eb26a638be732c1521548a2ff5",
+      "held_out": null,
+      "source": "local_gated_verified:.gated/CONCH",
+      "embedding_dim": 512,
+      "n_patches": 1200
+    }
+  ],
+  "available_raw_encoders": [
+    "phikon",
+    "conch",
+    "densenet121_imagenet",
+    "resnet50_imagenet"
+  ],
+  "missing_raw_encoders": [
+    "uni"
+  ]
+}

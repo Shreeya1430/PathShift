@@ -1,0 +1,20 @@
+{
+  "source_primary_csv": "artifacts/protocol_v2/runs/20261228_052429_0892c606/results/patch_predictions.csv",
+  "source_primary_sha256": "1d341dd4d5302fe2d659acab741bd69a1dc63b28a83b70087c955e7e3c6fbce3",
+  "source_base_csv": "artifacts/protocol_v2/results/patch_predictions.csv",
+  "source_primary_rows": 61920,
+  "overlap_rows_with_base": 51840,
+  "overlap_max_prob_diff": 0.41883887999999997,
+  "overlap_labels_identical": true,
+  "max_diff_vs_saved_ablations_csv": 6.666666666665932e-05,
+  "best_worst_hospital_config": {
+    "backbone": "phikon",
+    "strategy_id": "raw_adapter",
+    "mean_accuracy": 0.949167,
+    "worst_hospital_id": 4,
+    "worst_hospital_accuracy": 0.927778,
+    "hospital_gap": 0.048611,
+    "is_phikon_adapter": true
+  },
+  "note": "Reconstructed strictly from saved prediction probabilities; seeds aggregated inside each hospital before hospital-level summaries."
+}

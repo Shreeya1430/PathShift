@@ -1,0 +1,15 @@
+protocol,backbone,backbone_name,strategy_id,strategy_label,head,stain_mode,trainable_params,n_seeds,mean_accuracy,sd_across_centres,mean_auroc,mean_f1,mean_ece,worst_centre_id,worst_centre_accuracy,best_centre_id,best_centre_accuracy,centre_gap
+five_centre_loco,conch,CONCH,raw_linear,Raw + Linear Probe,linear_probe,raw,513,3,0.915,0.0385,0.9759,0.9102,0.0726,4,0.8542,0,0.95,0.0958
+five_centre_loco,conch,CONCH,raw_adapter,Raw + Residual Adapter,adapter,raw,134274,3,0.9269,0.0226,0.9819,0.9244,0.0642,2,0.8917,0,0.95,0.0583
+five_centre_loco,phikon,Phikon,raw_linear,Raw + Linear Probe,linear_probe,raw,769,3,0.9358,0.055,0.994,0.9289,0.0665,4,0.8417,3,0.9792,0.1375
+five_centre_loco,phikon,Phikon,stain_aug_linear,Stain Aug + Linear Probe,linear_probe,stain_aug,769,3,0.9325,0.0436,0.9902,0.9264,0.0686,4,0.8792,3,0.9833,0.1041
+five_centre_loco,phikon,Phikon,raw_adapter,Raw + Residual Adapter,adapter,raw,201346,3,0.9492,0.0244,0.9935,0.9469,0.0505,4,0.9278,1,0.9764,0.0486
+five_centre_loco,phikon,Phikon,stain_aug_adapter,Stain Aug + Residual Adapter,adapter,stain_aug,201346,3,0.9464,0.0323,0.9918,0.9428,0.0545,4,0.9111,3,0.9833,0.0722
+five_centre_loco,densenet121_imagenet,DenseNet-121 (ImageNet),raw_linear,Raw + Linear Probe,linear_probe,raw,1025,3,0.8558,0.0421,0.9353,0.855,0.1118,2,0.7958,4,0.9,0.1042
+five_centre_loco,densenet121_imagenet,DenseNet-121 (ImageNet),stain_aug_linear,Stain Aug + Linear Probe,linear_probe,stain_aug,1025,3,0.8717,0.0379,0.9348,0.8643,0.1051,1,0.8292,4,0.9125,0.0833
+five_centre_loco,densenet121_imagenet,DenseNet-121 (ImageNet),raw_adapter,Raw + Residual Adapter,adapter,raw,268418,3,0.8745,0.034,0.9407,0.869,0.1136,1,0.8278,3,0.9056,0.0778
+five_centre_loco,densenet121_imagenet,DenseNet-121 (ImageNet),stain_aug_adapter,Stain Aug + Residual Adapter,adapter,stain_aug,268418,3,0.8797,0.0481,0.9392,0.8696,0.1139,1,0.8111,4,0.9389,0.1277
+five_centre_loco,resnet50_imagenet,ResNet-50 (ImageNet),raw_linear,Raw + Linear Probe,linear_probe,raw,2049,3,0.8808,0.0469,0.941,0.8768,0.0817,1,0.8292,4,0.9375,0.1083
+five_centre_loco,resnet50_imagenet,ResNet-50 (ImageNet),stain_aug_linear,Stain Aug + Linear Probe,linear_probe,stain_aug,2049,3,0.8908,0.0419,0.9467,0.8852,0.0894,1,0.8417,4,0.9333,0.0916
+five_centre_loco,resnet50_imagenet,ResNet-50 (ImageNet),raw_adapter,Raw + Residual Adapter,adapter,raw,536706,3,0.8842,0.0408,0.9475,0.8789,0.0987,1,0.8278,4,0.9403,0.1125
+five_centre_loco,resnet50_imagenet,ResNet-50 (ImageNet),stain_aug_adapter,Stain Aug + Residual Adapter,adapter,stain_aug,536706,3,0.8883,0.0469,0.9478,0.8807,0.098,1,0.8153,4,0.9445,0.1292

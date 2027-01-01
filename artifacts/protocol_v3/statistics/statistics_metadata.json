@@ -1,0 +1,36 @@
+{
+  "bootstrap_reps": 10000,
+  "bootstrap_seed": 20261230,
+  "holm_correction_family": "(protocol, pairing_unit, k, metric) across available predefined comparison pairs",
+  "min_exact_wilcoxon_p_n5": 0.0625,
+  "scipy_version": "1.17.1",
+  "numpy_version": "2.4.6",
+  "active_encoders": [
+    "phikon",
+    "conch",
+    "densenet121_imagenet",
+    "resnet50_imagenet"
+  ],
+  "comparison_pairs_requested": [
+    [
+      "phikon",
+      "resnet50_imagenet"
+    ],
+    [
+      "phikon",
+      "densenet121_imagenet"
+    ],
+    [
+      "phikon",
+      "conch"
+    ],
+    [
+      "phikon",
+      "uni"
+    ],
+    [
+      "conch",
+      "uni"
+    ]
+  ]
+}

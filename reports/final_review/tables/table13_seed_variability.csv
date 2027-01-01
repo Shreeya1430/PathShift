@@ -1,0 +1,49 @@
+protocol,backbone,backbone_name,k,n_seeds,mean_acc,sd_across_seeds,min_seed_acc,max_seed_acc,seed_range,iqr_seeds,mean_within_hospital_seed_sd
+Protocol_A_Fixed_Split,phikon,Phikon,1,10,0.472083,0.107458,0.275,0.6625,0.3875,0.130208,
+Protocol_B_LOCO_5Centre,phikon,Phikon,1,10,0.509417,0.062594,0.410833,0.610833,0.2,0.089167,0.101785
+Protocol_A_Fixed_Split,phikon,Phikon,2,10,0.73625,0.107404,0.5625,0.875,0.3125,0.176042,
+Protocol_B_LOCO_5Centre,phikon,Phikon,2,10,0.726583,0.076126,0.5775,0.8325,0.255,0.067708,0.133722
+Protocol_A_Fixed_Split,phikon,Phikon,4,10,0.77625,0.095945,0.666667,0.9375,0.270833,0.144792,
+Protocol_B_LOCO_5Centre,phikon,Phikon,4,10,0.770833,0.06768,0.643333,0.863333,0.22,0.092083,0.135428
+Protocol_A_Fixed_Split,phikon,Phikon,8,10,0.87875,0.047647,0.783333,0.933333,0.15,0.04375,
+Protocol_B_LOCO_5Centre,phikon,Phikon,8,10,0.884583,0.028916,0.840833,0.924167,0.083333,0.043958,0.068986
+Protocol_A_Fixed_Split,phikon,Phikon,16,10,0.904167,0.035735,0.845833,0.95,0.104167,0.047917,
+Protocol_B_LOCO_5Centre,phikon,Phikon,16,10,0.926667,0.014917,0.908333,0.945833,0.0375,0.026667,0.027801
+Protocol_A_Fixed_Split,phikon,Phikon,32,10,0.921667,0.031842,0.870833,0.958333,0.0875,0.039583,
+Protocol_B_LOCO_5Centre,phikon,Phikon,32,10,0.943167,0.013453,0.924167,0.96,0.035833,0.0225,0.021116
+Protocol_A_Fixed_Split,conch,CONCH,1,10,0.554167,0.144765,0.333333,0.816667,0.483333,0.08125,
+Protocol_B_LOCO_5Centre,conch,CONCH,1,10,0.548667,0.062607,0.429167,0.668333,0.239167,0.037917,0.105078
+Protocol_A_Fixed_Split,conch,CONCH,2,10,0.724167,0.137336,0.45,0.8625,0.4125,0.185417,
+Protocol_B_LOCO_5Centre,conch,CONCH,2,10,0.775833,0.040917,0.69,0.845,0.155,0.027917,0.092672
+Protocol_A_Fixed_Split,conch,CONCH,4,10,0.839167,0.081961,0.704167,0.925,0.220833,0.097917,
+Protocol_B_LOCO_5Centre,conch,CONCH,4,10,0.856917,0.025784,0.818333,0.910833,0.0925,0.03125,0.063607
+Protocol_A_Fixed_Split,conch,CONCH,8,10,0.872917,0.041119,0.791667,0.925,0.133333,0.054167,
+Protocol_B_LOCO_5Centre,conch,CONCH,8,10,0.883667,0.022724,0.856667,0.916667,0.06,0.04125,0.046831
+Protocol_A_Fixed_Split,conch,CONCH,16,10,0.872917,0.031748,0.808333,0.904167,0.095833,0.01875,
+Protocol_B_LOCO_5Centre,conch,CONCH,16,10,0.912,0.01216,0.890833,0.93,0.039167,0.012917,0.028097
+Protocol_A_Fixed_Split,conch,CONCH,32,10,0.874167,0.02912,0.804167,0.908333,0.104167,0.01875,
+Protocol_B_LOCO_5Centre,conch,CONCH,32,10,0.91475,0.013597,0.879167,0.925833,0.046667,0.009583,0.024665
+Protocol_A_Fixed_Split,densenet121_imagenet,DenseNet-121 (ImageNet),1,10,0.504583,0.082949,0.341667,0.616667,0.275,0.115625,
+Protocol_B_LOCO_5Centre,densenet121_imagenet,DenseNet-121 (ImageNet),1,10,0.563083,0.032095,0.514167,0.603333,0.089167,0.056042,0.09295
+Protocol_A_Fixed_Split,densenet121_imagenet,DenseNet-121 (ImageNet),2,10,0.679583,0.079821,0.5625,0.779167,0.216667,0.135417,
+Protocol_B_LOCO_5Centre,densenet121_imagenet,DenseNet-121 (ImageNet),2,10,0.637917,0.05034,0.539167,0.695833,0.156667,0.072083,0.106395
+Protocol_A_Fixed_Split,densenet121_imagenet,DenseNet-121 (ImageNet),4,10,0.741667,0.114075,0.566667,0.8625,0.295833,0.176042,
+Protocol_B_LOCO_5Centre,densenet121_imagenet,DenseNet-121 (ImageNet),4,10,0.740083,0.035585,0.683333,0.795833,0.1125,0.04625,0.067879
+Protocol_A_Fixed_Split,densenet121_imagenet,DenseNet-121 (ImageNet),8,10,0.782083,0.087424,0.570833,0.858333,0.2875,0.091667,
+Protocol_B_LOCO_5Centre,densenet121_imagenet,DenseNet-121 (ImageNet),8,10,0.804917,0.031514,0.725,0.8375,0.1125,0.025,0.064974
+Protocol_A_Fixed_Split,densenet121_imagenet,DenseNet-121 (ImageNet),16,10,0.813333,0.037975,0.7625,0.870833,0.108333,0.057292,
+Protocol_B_LOCO_5Centre,densenet121_imagenet,DenseNet-121 (ImageNet),16,10,0.84775,0.022202,0.795,0.873333,0.078333,0.020625,0.040156
+Protocol_A_Fixed_Split,densenet121_imagenet,DenseNet-121 (ImageNet),32,10,0.826667,0.021445,0.791667,0.866667,0.075,0.023958,
+Protocol_B_LOCO_5Centre,densenet121_imagenet,DenseNet-121 (ImageNet),32,10,0.858083,0.015361,0.828333,0.875,0.046667,0.020833,0.027915
+Protocol_A_Fixed_Split,resnet50_imagenet,ResNet-50 (ImageNet),1,10,0.520833,0.080123,0.35,0.6125,0.2625,0.082292,
+Protocol_B_LOCO_5Centre,resnet50_imagenet,ResNet-50 (ImageNet),1,10,0.505083,0.055996,0.409167,0.583333,0.174167,0.086458,0.090115
+Protocol_A_Fixed_Split,resnet50_imagenet,ResNet-50 (ImageNet),2,10,0.54625,0.069374,0.445833,0.629167,0.183333,0.115625,
+Protocol_B_LOCO_5Centre,resnet50_imagenet,ResNet-50 (ImageNet),2,10,0.534167,0.042947,0.4675,0.5875,0.12,0.055208,0.08983
+Protocol_A_Fixed_Split,resnet50_imagenet,ResNet-50 (ImageNet),4,10,0.589167,0.091355,0.475,0.716667,0.241667,0.160417,
+Protocol_B_LOCO_5Centre,resnet50_imagenet,ResNet-50 (ImageNet),4,10,0.613333,0.047881,0.511667,0.6825,0.170833,0.05125,0.079405
+Protocol_A_Fixed_Split,resnet50_imagenet,ResNet-50 (ImageNet),8,10,0.676667,0.073734,0.541667,0.75,0.208333,0.079167,
+Protocol_B_LOCO_5Centre,resnet50_imagenet,ResNet-50 (ImageNet),8,10,0.695083,0.025653,0.6425,0.721667,0.079167,0.0225,0.0635
+Protocol_A_Fixed_Split,resnet50_imagenet,ResNet-50 (ImageNet),16,10,0.73625,0.075207,0.5625,0.825,0.2625,0.059375,
+Protocol_B_LOCO_5Centre,resnet50_imagenet,ResNet-50 (ImageNet),16,10,0.765583,0.026314,0.741667,0.825833,0.084167,0.030417,0.050943
+Protocol_A_Fixed_Split,resnet50_imagenet,ResNet-50 (ImageNet),32,10,0.830417,0.031917,0.775,0.883333,0.108333,0.026042,
+Protocol_B_LOCO_5Centre,resnet50_imagenet,ResNet-50 (ImageNet),32,10,0.81825,0.021345,0.785,0.851667,0.066667,0.032083,0.03782

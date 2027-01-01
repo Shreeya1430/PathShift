@@ -1,0 +1,15 @@
+protocol,backbone,backbone_name,preprocessing,linear_mean_acc,adapter_mean_acc,delta_mean_acc,linear_worst_hosp_acc,adapter_worst_hosp_acc,delta_worst_hosp_acc,linear_gap,adapter_gap,delta_gap,linear_auroc,adapter_auroc,delta_auroc,linear_params,adapter_params
+Protocol_A_Fixed_Split,conch,CONCH,raw,0.929167,0.905556,-0.023611,,,,,,,0.984931,0.98706,0.002129,513,134274
+Protocol_B_LOCO_5Centre,conch,CONCH,raw,0.915,0.926945,0.011945,0.854167,0.891667,0.0375,0.095833,0.058333,-0.0375,0.975861,0.981898,0.006037,513,134274
+Protocol_A_Fixed_Split,densenet121_imagenet,DenseNet-121 (ImageNet),raw,0.845833,0.883333,0.0375,,,,,,,0.921944,0.933958,0.012014,1025,268418
+Protocol_B_LOCO_5Centre,densenet121_imagenet,DenseNet-121 (ImageNet),raw,0.855833,0.874445,0.018612,0.795833,0.827778,0.031945,0.104167,0.077778,-0.026389,0.935326,0.940694,0.005368,1025,268418
+Protocol_A_Fixed_Split,densenet121_imagenet,DenseNet-121 (ImageNet),stain_aug,0.841667,0.8625,0.020833,,,,,,,0.916424,0.92588,0.009456,1025,268418
+Protocol_B_LOCO_5Centre,densenet121_imagenet,DenseNet-121 (ImageNet),stain_aug,0.871667,0.879722,0.008055,0.829167,0.811111,-0.018056,0.083333,0.127778,0.044445,0.934792,0.939164,0.004372,1025,268418
+Protocol_A_Fixed_Split,phikon,Phikon,raw,0.95,0.947222,-0.002778,,,,,,,0.99125,0.992361,0.001111,769,201346
+Protocol_B_LOCO_5Centre,phikon,Phikon,raw,0.935833,0.949167,0.013334,0.841667,0.927778,0.086111,0.1375,0.048611,-0.088889,0.994028,0.993491,-0.000537,769,201346
+Protocol_A_Fixed_Split,phikon,Phikon,stain_aug,0.895833,0.923611,0.027778,,,,,,,0.977222,0.987847,0.010625,769,201346
+Protocol_B_LOCO_5Centre,phikon,Phikon,stain_aug,0.9325,0.946389,0.013889,0.879167,0.911111,0.031944,0.104166,0.072222,-0.031944,0.990208,0.991819,0.001611,769,201346
+Protocol_A_Fixed_Split,resnet50_imagenet,ResNet-50 (ImageNet),raw,0.833333,0.863889,0.030556,,,,,,,0.907222,0.948299,0.041077,2049,536706
+Protocol_B_LOCO_5Centre,resnet50_imagenet,ResNet-50 (ImageNet),raw,0.880833,0.884167,0.003334,0.829167,0.827778,-0.001389,0.108333,0.1125,0.004167,0.940972,0.947481,0.006509,2049,536706
+Protocol_A_Fixed_Split,resnet50_imagenet,ResNet-50 (ImageNet),stain_aug,0.875,0.880556,0.005556,,,,,,,0.940833,0.955903,0.01507,2049,536706
+Protocol_B_LOCO_5Centre,resnet50_imagenet,ResNet-50 (ImageNet),stain_aug,0.890833,0.888889,-0.001944,0.841667,0.815278,-0.026389,0.091666,0.134722,0.043056,0.946708,0.948104,0.001396,2049,536706

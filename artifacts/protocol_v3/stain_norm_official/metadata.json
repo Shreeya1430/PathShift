@@ -1,0 +1,261 @@
+{
+  "timestamp_utc": "2026-12-30T12:09:33.808265+00:00",
+  "git_commit": "866c932221cab0a36e65481bae71fb3e0d3e152d",
+  "command": "python -m ml.experiments.unified_ablation --out-dir artifacts/protocol_v3/stain_norm_official",
+  "dataset": "CAMELYON17 balanced pilot (1,200 patches, 5 centres, patch-level only)",
+  "seeds": [
+    42,
+    123,
+    2024
+  ],
+  "elapsed_seconds": 674.01,
+  "python": "3.11.9",
+  "torch": "2.16.0+cpu",
+  "official_rows": 26,
+  "loco_rows": 14,
+  "cache_audit": {
+    "conch|raw|official": {
+      "path": "artifacts/protocol_v2/features/fd9dcbe6942eaf5ae58a89a4ab970c1c0d753f758c2609dd507c5322cbcdf6c4/conch/raw.npz",
+      "sha256": "cacb48742cac46b958624cc6e42ef45b91fee1eb26a638be732c1521548a2ff5",
+      "shape": [
+        1200,
+        512
+      ]
+    },
+    "phikon|raw|official": {
+      "path": "artifacts/features/phikon/raw.npz",
+      "sha256": "670c5fb80918bf327c91ab80daeb78aef32e53b000c0ec0364685c38c2532582",
+      "shape": [
+        1200,
+        768
+      ]
+    },
+    "phikon|macenko_norm|official": {
+      "path": "artifacts/protocol_v2/features/036907504d4711b4daa6b82ebb578996b7d42075e1be3189702259c82546f12c/phikon/macenko_norm.npz",
+      "sha256": "d8a02c93d2ef7314777599b609bfe958a2fe1c8b86d5dfc4178e8687a0e2e344",
+      "shape": [
+        1200,
+        768
+      ]
+    },
+    "phikon|reinhard_norm|official": {
+      "path": "artifacts/protocol_v2/features/cbc0b045b96d0d75a953dd3007520c62235d2f888e33110346dbc0facea83b9c/phikon/reinhard_norm.npz",
+      "sha256": "3aa3757431867f6ab1bccb66ef686fb9201818fe869759a2ccb16116d1e9e0d7",
+      "shape": [
+        1200,
+        768
+      ]
+    },
+    "phikon|stain_aug|official": {
+      "path": "artifacts/features/phikon/stain_aug.npz",
+      "sha256": "38aafe3001d48905e0df76497468def794aa6fee25527ce46cedd62b94cfd88d",
+      "shape": [
+        1200,
+        768
+      ]
+    },
+    "densenet121_imagenet|raw|official": {
+      "path": "artifacts/features/densenet121_imagenet/raw.npz",
+      "sha256": "e23a05ee29353b8f837755eacd0248f14a7731df49c7285dbc1838d5eb32b5b9",
+      "shape": [
+        1200,
+        1024
+      ]
+    },
+    "densenet121_imagenet|macenko_norm|official": {
+      "path": "artifacts/protocol_v2/features/22030fc6b40b8fd492cbd18158b81af43b2abda652bf02d09b173429004f70b9/densenet121_imagenet/macenko_norm.npz",
+      "sha256": "61058338776e40b09743c059153befe16769e95de47fbd28ddec0082e012b0ac",
+      "shape": [
+        1200,
+        1024
+      ]
+    },
+    "densenet121_imagenet|reinhard_norm|official": {
+      "path": "artifacts/protocol_v2/features/63a27d7586d63e409925b6a0feb22d4e38d7ec2864f6e5b3bd73c172fffc2fe4/densenet121_imagenet/reinhard_norm.npz",
+      "sha256": "296d6462ef4110300d3a2d2f74eda7d21bbbcfa0d52daf3a48e269c7eaf5ce69",
+      "shape": [
+        1200,
+        1024
+      ]
+    },
+    "densenet121_imagenet|stain_aug|official": {
+      "path": "artifacts/features/densenet121_imagenet/stain_aug.npz",
+      "sha256": "59dab1ea58b289cfee3e640731774f9cd11fb621bd3e9e599fa045a41f2815ff",
+      "shape": [
+        1200,
+        1024
+      ]
+    },
+    "resnet50_imagenet|raw|official": {
+      "path": "artifacts/features/resnet50_imagenet/raw.npz",
+      "sha256": "920b5edbdb9563db2f09a322407f5523deeadeff0565de642bd709c4ccbca6e1",
+      "shape": [
+        1200,
+        2048
+      ]
+    },
+    "resnet50_imagenet|macenko_norm|official": {
+      "path": "artifacts/protocol_v2/features/02260b91493f8abb13a14b2e1c4cf6afc6fb3fca7d2580cf166061bb44c65c56/resnet50_imagenet/macenko_norm.npz",
+      "sha256": "2fa4e27686fb150d43f8991f25e7e17030c4dbff8579ddef79c26955701798cf",
+      "shape": [
+        1200,
+        2048
+      ]
+    },
+    "resnet50_imagenet|reinhard_norm|official": {
+      "path": "artifacts/protocol_v2/features/2c2ab4fababad8a1f1ae32fea6e85140b260e41206559ce8bb35826e96250d3e/resnet50_imagenet/reinhard_norm.npz",
+      "sha256": "955e3eb0cf747e93fc867ba984b2510d247aed30f73a6ecfec3da6ae41ccb5ce",
+      "shape": [
+        1200,
+        2048
+      ]
+    },
+    "resnet50_imagenet|stain_aug|official": {
+      "path": "artifacts/features/resnet50_imagenet/stain_aug.npz",
+      "sha256": "4a497f74b5fda1a7b36fcfdca0ec8ba5d1aaa12ebc687326189c3ece5ba16a73",
+      "shape": [
+        1200,
+        2048
+      ]
+    }
+  },
+  "missing_items": [
+    {
+      "backbone": "uni",
+      "scope": "all",
+      "reason": "raw embedding cache not found"
+    },
+    {
+      "backbone": "conch",
+      "scope": "official",
+      "strategy": "macenko_linear",
+      "reason": "missing macenko_norm cache"
+    },
+    {
+      "backbone": "conch",
+      "scope": "official",
+      "strategy": "reinhard_linear",
+      "reason": "missing reinhard_norm cache"
+    },
+    {
+      "backbone": "conch",
+      "scope": "official",
+      "strategy": "stain_aug_linear",
+      "reason": "missing stain_aug cache"
+    },
+    {
+      "backbone": "conch",
+      "scope": "official",
+      "strategy": "macenko_adapter",
+      "reason": "missing macenko_norm cache"
+    },
+    {
+      "backbone": "conch",
+      "scope": "official",
+      "strategy": "reinhard_adapter",
+      "reason": "missing reinhard_norm cache"
+    },
+    {
+      "backbone": "conch",
+      "scope": "official",
+      "strategy": "stain_aug_adapter",
+      "reason": "missing stain_aug cache"
+    },
+    {
+      "backbone": "conch",
+      "scope": "loco_5centre",
+      "strategy": "macenko_linear",
+      "reason": "requires leak-free per-fold macenko_norm caches for all 5 folds; found 0/5"
+    },
+    {
+      "backbone": "conch",
+      "scope": "loco_5centre",
+      "strategy": "reinhard_linear",
+      "reason": "requires leak-free per-fold reinhard_norm caches for all 5 folds; found 0/5"
+    },
+    {
+      "backbone": "conch",
+      "scope": "loco_5centre",
+      "strategy": "macenko_adapter",
+      "reason": "requires leak-free per-fold macenko_norm caches for all 5 folds; found 0/5"
+    },
+    {
+      "backbone": "conch",
+      "scope": "loco_5centre",
+      "strategy": "reinhard_adapter",
+      "reason": "requires leak-free per-fold reinhard_norm caches for all 5 folds; found 0/5"
+    },
+    {
+      "backbone": "phikon",
+      "scope": "loco_5centre",
+      "strategy": "macenko_linear",
+      "reason": "requires leak-free per-fold macenko_norm caches for all 5 folds; found 0/5"
+    },
+    {
+      "backbone": "phikon",
+      "scope": "loco_5centre",
+      "strategy": "reinhard_linear",
+      "reason": "requires leak-free per-fold reinhard_norm caches for all 5 folds; found 0/5"
+    },
+    {
+      "backbone": "phikon",
+      "scope": "loco_5centre",
+      "strategy": "macenko_adapter",
+      "reason": "requires leak-free per-fold macenko_norm caches for all 5 folds; found 0/5"
+    },
+    {
+      "backbone": "phikon",
+      "scope": "loco_5centre",
+      "strategy": "reinhard_adapter",
+      "reason": "requires leak-free per-fold reinhard_norm caches for all 5 folds; found 0/5"
+    },
+    {
+      "backbone": "densenet121_imagenet",
+      "scope": "loco_5centre",
+      "strategy": "macenko_linear",
+      "reason": "requires leak-free per-fold macenko_norm caches for all 5 folds; found 0/5"
+    },
+    {
+      "backbone": "densenet121_imagenet",
+      "scope": "loco_5centre",
+      "strategy": "reinhard_linear",
+      "reason": "requires leak-free per-fold reinhard_norm caches for all 5 folds; found 0/5"
+    },
+    {
+      "backbone": "densenet121_imagenet",
+      "scope": "loco_5centre",
+      "strategy": "macenko_adapter",
+      "reason": "requires leak-free per-fold macenko_norm caches for all 5 folds; found 0/5"
+    },
+    {
+      "backbone": "densenet121_imagenet",
+      "scope": "loco_5centre",
+      "strategy": "reinhard_adapter",
+      "reason": "requires leak-free per-fold reinhard_norm caches for all 5 folds; found 0/5"
+    },
+    {
+      "backbone": "resnet50_imagenet",
+      "scope": "loco_5centre",
+      "strategy": "macenko_linear",
+      "reason": "requires leak-free per-fold macenko_norm caches for all 5 folds; found 0/5"
+    },
+    {
+      "backbone": "resnet50_imagenet",
+      "scope": "loco_5centre",
+      "strategy": "reinhard_linear",
+      "reason": "requires leak-free per-fold reinhard_norm caches for all 5 folds; found 0/5"
+    },
+    {
+      "backbone": "resnet50_imagenet",
+      "scope": "loco_5centre",
+      "strategy": "macenko_adapter",
+      "reason": "requires leak-free per-fold macenko_norm caches for all 5 folds; found 0/5"
+    },
+    {
+      "backbone": "resnet50_imagenet",
+      "scope": "loco_5centre",
+      "strategy": "reinhard_adapter",
+      "reason": "requires leak-free per-fold reinhard_norm caches for all 5 folds; found 0/5"
+    }
+  ]
+}

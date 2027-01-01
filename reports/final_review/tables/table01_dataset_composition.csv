@@ -1,0 +1,6 @@
+hospital,institution,scanner,official_split,patches_total,patches_tumor,patches_normal,unique_patients,unique_slides,positive_slides_stages_csv,negative_slides_stages_csv,binary_slide_mil_eligible
+Centre 0,Radboud University Medical Center (RUMC),3DHistech Pannoramic Flash II 250,train,240,120,120,7,10,10,0,False
+Centre 1,Canisius Wilhelmina Hospital (CWZ),3DHistech Pannoramic Flash II 250,val_ood,240,120,120,8,10,10,0,False
+Centre 2,University Medical Center Utrecht (UMCU),Hamamatsu NanoZoomer-XR C12000-01,test_ood,240,120,120,9,10,10,0,False
+Centre 3,Rijnstate Hospital (RH),Philips Ultra Fast Scanner,train,240,120,120,10,10,10,0,False
+Centre 4,LabPON (Laboratory of Pathology East Netherlands),Philips Ultra Fast Scanner,train,240,120,120,9,10,10,0,False

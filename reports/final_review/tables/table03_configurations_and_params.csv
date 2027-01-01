@@ -1,0 +1,17 @@
+backbone,backbone_name,strategy_id,head,preprocessing,trainable_params,protocols_evaluated,seeds,optimizer_or_solver,bottleneck_dim
+conch,CONCH,raw_adapter,adapter,raw,134274,"loco,official_test","42,123,2024",AdamW lr=1e-3 wd=1e-2 cosine 30ep,128.0
+conch,CONCH,raw_linear,linear_probe,raw,513,"loco,official_test","42,123,2024",lbfgs C=0.5 balanced,
+densenet121_imagenet,DenseNet-121 (ImageNet),macenko_linear,linear_probe,macenko_norm,1025,official_test,"42,123,2024",lbfgs C=0.5 balanced,
+densenet121_imagenet,DenseNet-121 (ImageNet),raw_adapter,adapter,raw,268418,"loco,official_test","42,123,2024",AdamW lr=1e-3 wd=1e-2 cosine 30ep,128.0
+densenet121_imagenet,DenseNet-121 (ImageNet),raw_linear,linear_probe,raw,1025,"loco,official_test","42,123,2024",lbfgs C=0.5 balanced,
+densenet121_imagenet,DenseNet-121 (ImageNet),reinhard_linear,linear_probe,reinhard_norm,1025,official_test,"42,123,2024",lbfgs C=0.5 balanced,
+densenet121_imagenet,DenseNet-121 (ImageNet),stain_aug_adapter,adapter,stain_aug,268418,"loco,official_test","42,123,2024",AdamW lr=1e-3 wd=1e-2 cosine 30ep,128.0
+densenet121_imagenet,DenseNet-121 (ImageNet),stain_aug_linear,linear_probe,stain_aug,1025,"loco,official_test","42,123,2024",lbfgs C=0.5 balanced,
+phikon,Phikon,raw_adapter,adapter,raw,201346,"loco,official_test","42,123,2024",AdamW lr=1e-3 wd=1e-2 cosine 30ep,128.0
+phikon,Phikon,raw_linear,linear_probe,raw,769,"loco,official_test","42,123,2024",lbfgs C=0.5 balanced,
+phikon,Phikon,stain_aug_adapter,adapter,stain_aug,201346,"loco,official_test","42,123,2024",AdamW lr=1e-3 wd=1e-2 cosine 30ep,128.0
+phikon,Phikon,stain_aug_linear,linear_probe,stain_aug,769,"loco,official_test","42,123,2024",lbfgs C=0.5 balanced,
+resnet50_imagenet,ResNet-50 (ImageNet),raw_adapter,adapter,raw,536706,"loco,official_test","42,123,2024",AdamW lr=1e-3 wd=1e-2 cosine 30ep,128.0
+resnet50_imagenet,ResNet-50 (ImageNet),raw_linear,linear_probe,raw,2049,"loco,official_test","42,123,2024",lbfgs C=0.5 balanced,
+resnet50_imagenet,ResNet-50 (ImageNet),stain_aug_adapter,adapter,stain_aug,536706,"loco,official_test","42,123,2024",AdamW lr=1e-3 wd=1e-2 cosine 30ep,128.0
+resnet50_imagenet,ResNet-50 (ImageNet),stain_aug_linear,linear_probe,stain_aug,2049,"loco,official_test","42,123,2024",lbfgs C=0.5 balanced,

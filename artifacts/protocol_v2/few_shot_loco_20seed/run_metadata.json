@@ -1,0 +1,73 @@
+{
+  "protocol_id": "five_centre_loco_few_shot_v2",
+  "timestamp_utc": "2026-12-30T08:47:40.876772+00:00",
+  "git_commit": "866c932221cab0a36e65481bae71fb3e0d3e152d",
+  "command": "python -m ml.experiments.few_shot_loco_v2 --n-seeds 20 --save-predictions",
+  "dataset": "CAMELYON17 balanced pilot (1,200 patches, 5 centres, patch-level only)",
+  "unit": "patch",
+  "encoders": [
+    "conch",
+    "phikon",
+    "densenet121_imagenet",
+    "resnet50_imagenet"
+  ],
+  "missing_encoders": [
+    {
+      "encoder": "uni",
+      "reason": "Verified raw cache not found under artifacts/protocol_v2/features/*/uni/raw.npz"
+    }
+  ],
+  "k_values": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "seeds": [
+    42,
+    123,
+    2024,
+    7,
+    19,
+    31,
+    57,
+    73,
+    101,
+    137,
+    211,
+    307,
+    409,
+    521,
+    631,
+    743,
+    859,
+    977,
+    1091,
+    1213
+  ],
+  "n_seeds": 20,
+  "total_runs": 2400,
+  "total_predictions_evaluated": 576000,
+  "convergence_warnings": 0,
+  "manifest_sha256": "532de5ed713f082024746417db553c0323e3806234fa1263f815ed7754f83789",
+  "feature_cache_sha256": {
+    "conch": "cacb48742cac46b958624cc6e42ef45b91fee1eb26a638be732c1521548a2ff5",
+    "phikon": "670c5fb80918bf327c91ab80daeb78aef32e53b000c0ec0364685c38c2532582",
+    "densenet121_imagenet": "e23a05ee29353b8f837755eacd0248f14a7731df49c7285dbc1838d5eb32b5b9",
+    "resnet50_imagenet": "920b5edbdb9563db2f09a322407f5523deeadeff0565de642bd709c4ccbca6e1"
+  },
+  "elapsed_seconds": 8223.54,
+  "package_versions": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "scipy": "1.17.1",
+    "sklearn": "1.9.1",
+    "torch": "2.16.0+cpu"
+  },
+  "all_leakage_checks_passed": true,
+  "identical_support_sets_across_encoders": true,
+  "scaler_fitted_on_2k_only": true
+}

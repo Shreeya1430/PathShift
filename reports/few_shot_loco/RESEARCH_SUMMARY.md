@@ -1,5 +1,7 @@
 # Five-Centre LOCO Patch-Level Few-Shot Evaluation — Research Summary
 
+> **Note (Final Review Revision — Protocol v3):** This document preserves the original **3-seed** Protocol B release (`270` primary runs + `90` CONCH supplementary runs). For the expanded **10-seed** Protocol v3 evaluation (`1,440` runs, `345,600` patch predictions; plus `20-seed` supplement), `10,000`-rep cluster-aware 95% confidence intervals, paired Wilcoxon signed-rank tests (Holm-Bonferroni corrected), Macenko/Reinhard stain normalisation, Residual Adapter comparisons, Tables 1–14, and Figures 1–13, see [`reports/final_review/FINAL_REPORT.md`](../final_review/FINAL_REPORT.md). In the original 3-seed run, **CONCH outperformed Phikon at `K = 1, 2, and 4`** (not "three or fewer"); in the 10-seed run, CONCH leads at `K = 1, 2, and 4` (exploratory seed Holm `p = 0.0059` at `K = 4`), while Phikon leads in AUROC from `K = 4` onward and in accuracy at `K = 16` and `K = 32`.
+
 ## 1. Methodology & Experimental Setup
 
 This report documents **Protocol B** (`five_centre_loco_few_shot`), an independent five-centre Leave-One-Centre-Out (LOCO) patch-level few-shot benchmark designed to address the single-hospital limitation of the earlier fixed-split pilot (**Protocol A**, 54 runs evaluated only on Centre 2). Both protocols are preserved separately and must not be merged.
